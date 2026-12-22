@@ -1,0 +1,80 @@
+3746267 Merge pull request #17 from rickyjreyes/agent/ranks29-38-execution-20261015
+6b4e076 Archive recovered ROOT controls and full frozen 1800-row condition sweep
+c749ee0 Freeze detector-condition control matrix before full CMS scoring
+c1e24d1 CMS #9: same-pair G2 precision test and verified full-ROOT H2/G1 CV replay (#16)
+6a126a2 Fix standalone CMS full-ROOT probe import on src-layout checkout (#15)
+3e22172 Cross-link CMS #13 as the pending future ATLAS signal experiment (#14)
+bdcc520 Add full-ROOT numerical drift probe and fail-closed future ATLAS intake (#9 #10) (#12)
+a84015e Trace archived CMS numeric delta and integrate ATLAS route provenance (#9, #10) (#11)
+82a007c Integrate CMS robustness and identifiability audit
+1c580e1 Fix GitHub Markdown math rendering in README
+bd8d3b1 Update README with CMS cross-period and background-kill results
+e00767c Document implemented CMS background kill test
+b72efdb Add CMS background kill-test regression tests
+c4be317 Add executable CMS background kill test
+896e3ac Implement CMS background kill-test core
+314b89a Add background identifiability and detrending kill controls
+35a8f3f Surface ranked CMS kill-test priorities
+5d0a436 Add ranked CMS falsification kill-test program
+4e1a48b Add R publication figure pipeline
+7c507d5 Polish G2 phase-locked figure for publication
+c5d2c31 Add G2 phase-locked fit plotting script
+97e1135 Record Run2016G file-2 phase-locked holdout result
+3e7a9f1 Freeze Run2016G file-2 phase-locked holdout
+685553b Freeze Run2016G file-2 phase-locked holdout
+2e81189 Fix zero-count Poisson deviance edge case
+d01db0d Document empirical five-sigma path
+933d35d Define empirical five-sigma gate in analysis protocol
+20d6858 Add empirical five-sigma validation protocol
+920045a Test empirical significance utilities
+c34ab3a Add empirical five-sigma planning CLI
+b1551e7 Add empirical significance planning utilities
+4c818e3 Freeze WCT-blind H/G background selection protocol
+c8a5907 Test WCT-blind background cross-validation
+5390314 Add H/G WCT-blind background selection runner
+c01ec7a Add WCT-blind blocked background cross-validation
+817684d Localize H/G robustness failures
+e551b71 Test fast coherence null parity
+1c969ab Preserve seeded paired-null draw order
+647abee Record H/G robustness and coherence results
+1b3c512 Add detailed H/G robustness summarizer
+9260493 Use vectorized H/G coherence null
+9646e15 Vectorize paired coherence permutation null
+5f56a32 Cache H/G event selections in robustness envelope
+0e1f2eb Align robustness phase with frozen prediction
+498eaef Freeze H/G robustness and coherence diagnostics
+5d10b7d Fix phase-locked manifest expansion
+52855ea Freeze prospective Run2016F phase-locked replication
+97245d7 Test alternative continuum families
+695370e Test phase-locked and coherence statistics
+bfaaacc Add H/G common-waveform coherence calibration
+3548380 Add frozen H/G robustness envelope
+8b8c3bf Add prospective phase-locked CMS period runner
+aa8c9bf Add alternative continuum background families
+9418f46 Add phase-locked waveform and coherence statistics
+b65314b Promote successful Run2016G frozen replication
+dd475d7 Record successful frozen Run2016G cross-period replication
+662c9a2 Document exact frozen Run2016G execution
+1c254d2 Add frozen Run2016G replication runner
+b4b0ce0 Surface CMS 10.6 sigma local diagnostic in README
+087351a Record 10.6 sigma local frozen-frequency diagnostic
+cc3a2e2 Added paper
+2de48dc Freeze Run2016G cross-period CMS replication
+eeab1a0 Record frozen CMS file-2 replication result
+afa8790 Freeze CMS exploratory candidate for independent replication
+d4c130d Document ln(m) versus ln(q2) frequency mapping
+bdbc855 Document refit parametric bootstrap null
+a8e5fdb Test refit parametric background null
+d0fbc1f Add parametric bootstrap CLI option
+757120b Run refit parametric bootstrap null
+0a58409 Expose parametric bootstrap results in summary
+83db253 Add refit parametric background bootstrap
+feab548 Document resonance masking and frequency-resolution safeguards
+178054a Warn on unresolved or boundary exploratory frequencies
+a533477 Exclude explicit mask windows from spectral scan and report validity diagnostics
+2204485 Add spectral validity diagnostics to analysis summary
+bead5c3 Add regression test for Awkward tight ID masking
+4b8e05f Add regression tests for vectorized spectral null
+0b0efe6 Vectorize spectral scan and permutation null
+8bd2510 Fix Awkward muon ID mask composition
+756df55 first commit
