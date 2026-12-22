@@ -30,3 +30,30 @@ def test_detector_rank():
         profile(2 * s, V + np.outer(s, s), s, X), [2, np.sqrt(1.25)]
     )
     np.testing.assert_allclose(covariance(np.eye(2)), [[1, -1], [-1, 1]])
+
+
+def test_trigger_partition():
+    import csv
+
+    folder = Path(__file__).resolve().parents[1] / "experiments/detector"
+
+    def records(name):
+        with (folder / (name + ".csv")).open() as f:
+            return list(csv.DictReader(f))
+
+    amplitudes = {row["file"]: float(row["A"]) for row in records("bounds")}
+    rows = records("trigger")
+    assert [r["file"] for r in rows] == list(amplitudes)
+    for row in rows:
+        label = row["file"]
+        assert (
+            0
+            < int(row["iso_pairs"])
+            <= int(row["any_inspected_path"])
+            <= int(row["pairs"])
+        )
+        assert (row["proxy_pairs"] == "unavailable") == label.startswith("G")
+        np.testing.assert_allclose(
+            float(row["iso_allocated_A"]) + float(row["rest_allocated_A"]),
+            amplitudes[label],
+        )

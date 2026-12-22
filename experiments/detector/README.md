@@ -91,3 +91,30 @@ python experiments/detector/study.py
 python experiments/detector/components.py
 python -m pytest -q
 ```
+
+## Historical trigger replay
+
+An additional direct CERN read of the four historical prefixes retrieved event identifiers and all stored bits beginning HLT_DoubleMu, HLT_Dimuon, HLT_Mu17_TrkIsoVVL or HLT_Mu17_Mu8. All certified (run, luminosityBlock, event) tuples were unique within and across files. Histograms again matched exactly. This supports disjoint sampling but cannot rule out shared calibration errors.
+
+![Fraction of selected pairs with shared trigger bits by mass](trigger.png)
+
+| File | Retained OS pairs | Either shared isolated path | Three-path simulation proxy | Any inspected bit |
+|---|---:|---:|---:|---:|
+|H1|11908|4436 (37.25%)|4517|7560|
+|H2|21835|7789 (35.67%)|7996|13569|
+|G1|20893|9758 (46.70%)|unavailable|15488|
+|G2|20330|9860 (48.50%)|unavailable|15855|
+
+The two common bits are Mu17_TrkIsoVVL_Mu8_TrkIsoVVL and its DZ variant. DoubleMu0 is absent from both G schemas. Missing values cannot be assigned zero. Even in H, adding DoubleMu0 covers only 81 and 207 extra pairs. The three-bit simulation selection cannot stand in for inclusive DoubleMuon. The inspected paths are a subset. Event bits can fire for other objects, and these conditional fractions give no denominator for estimating efficiency before stream acceptance. Display groups up to eight adjacent retained bins, breaking at gaps.
+
+[Path counts](path_counts.csv) overlap. [Joint summaries](trigger.csv) compare the raw frozen cosine for common-bit pass versus remaining pairs. Pass means are higher in all four files by 0.051 to 0.072. Event-clustered influence differences use the same method as contrasts.csv, with Bonferroni adjustment across these four comparisons only. This diagnostic was developed after inspecting branch availability. Different mass distributions can explain unequal means. These p values cannot be used for signal inference.
+
+For bookkeeping only, allocate each bin's fixed-reference contribution w_i(N_i−B_i)/√B_i in proportion to the observed pass and remaining pair counts. This implicitly shares fractional residuals within a bin by construction. The G2 split of 0.5204 and 0.4504 cannot show separate replication or causal attribution. Without independent trigger efficiencies the split is nonunique. No candidate holdout was accessed.
+
+To reproduce this extension use the environment above and run from the repository root. These commands also populate the historical caches used by study.py.
+
+```bash
+for f in H1 H2 G1 G2; do python experiments/detector/mc.py "$f"; done
+python experiments/detector/triggers.py
+python -m pytest -q
+```

@@ -70,6 +70,18 @@ from concurrent.futures import ThreadPoolExecutor
 
 
 def fetch(record):
+    if record in ("H1", "H2", "G1", "G2"):
+        number = 30555 if record.startswith("H") else 30522
+        prefix = dict(H1="127C", H2="183B", G1="05DD", G2="209D")[record]
+        d = json.loads(Path(f"audit/2026-09-06/baseline/cms{number}.json").read_text())[
+            "metadata"
+        ]
+        f = next(
+            item
+            for item in d["_file_indices"][0]["files"]
+            if item["filename"].startswith(prefix)
+        )
+        return read_events(record, d, f, True)
     path = Path("/tmp") / f"{record}.json"
     if not path.exists():
         subprocess.run(
@@ -84,6 +96,10 @@ def fetch(record):
         )
     d = json.loads(path.read_text())["metadata"]
     f = d["_file_indices"][0]["files"][0]
+    return read_events(record, d, f, False)
+
+
+def read_events(record, d, f, data):
     url = "https://opendata.cern.ch" + f["uri"].split("eospublic.cern.ch/")[1]
     print(record, d["title"], f["filename"], flush=True)
     reader = RangeReader(url, f["size"])
@@ -111,7 +127,17 @@ def fetch(record):
             for k in t.keys()
             if k.startswith("HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL") or k == "HLT_DoubleMu0"
         ]
-        stop = min(t.num_entries, 50000)
+        if data:
+            bits = [
+                k
+                for k in t.keys()
+                if k.startswith(
+                    ("HLT_DoubleMu", "HLT_Dimuon", "HLT_Mu17_TrkIsoVVL", "HLT_Mu17_Mu8")
+                )
+            ]
+            print(bits, flush=True)
+            fields = ["run", "luminosityBlock", "event"] + fields[1:7] + bits
+        stop = min(t.num_entries, 100000 if data else 50000)
         spans = []
         for k in fields:
             br = t[k]
@@ -141,11 +167,11 @@ def fetch(record):
         with ThreadPoolExecutor(5) as pool:
             list(pool.map(pre, [(i, j - i) for i, j in merged]))
         a = t.arrays(fields, entry_stop=stop)
-        ak.to_parquet(a, f"/tmp/mc{record}.ak")
+        ak.to_parquet(a, f"/tmp/cms_{record}.ak" if data else f"/tmp/mc{record}.ak")
         print(record, len(a), a.fields, flush=True)
 
 
 if __name__ == "__main__":
     import sys
 
-    fetch(int(sys.argv[1]))
+    fetch(int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1])
