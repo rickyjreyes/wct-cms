@@ -153,3 +153,9 @@ PAPER.txt is `pdftotext -layout` of arXiv:1812.10529 (SHA-256 of the PDF `1dec6d
 Adler-32 checksums were not verified; names, sizes and entry counts are stored. `verification_receipts.json` lists commits, versions, tests and SHA-256 of every result. Simulation files: the first 34 (M-10to50) and 10 (M-50) of `mc_*.json`; hard-process histograms use 0–3 and 0–1, radiation histograms 0, 4, 5 and 0, 1, 2 (first 700,000 entries).
 
 Figures: `audit/2026-12-26-geometry/figures/`. 1 geometry, 2 residuals, 3 recurrence, 4 sensitivity, 5 unfolded cross section.
+
+## Addendum, same day
+
+The complete manuscript, the non-isolated 87% of the historical selection, geometries beyond the circle and a corrected cross-section test are treated in
+[the Protocol C report](CMS_GEOMETRY_REPORT_C_2026-12-26.md). No verdict above is changed. It supersedes two open points of this report: the last row of section 8 (origin not fully
+reconstructed) and the remark that a wave common to both charges is not excluded.

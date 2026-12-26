@@ -102,3 +102,12 @@ The frozen k0 corresponds to λ₂/λ₁ = 5.981 and a mass ratio of 2.446.
 | G4 phase within π/4 | **fail** (0.88 rad) |
 | G5 √6 from an assigned pair | **fail** |
 | G6 better held-out prediction | **fail** ([report](CMS_GEOMETRY_REPORT_2026-12-26.md), P4 and P5) |
+
+## Addendum, same day: the manuscript
+
+The author supplied the complete manuscript (21 pages, SHA-256 `3ba611c9fdcaa3f01497ebfdc8e407686f89f59d59756998e4a958cac0f00400`) after this derivation was written. It has been read in full. Comparison:
+
+* Operator, factor 2/3, dilation law, k_n and the density-weighted identity agree (its Eqs. 10, 17, 21, 27). Its fixed-loop obstruction (Theorem 4) is the statement used here that one loop cannot give a geometric progression.
+* Weighted frames differ in form. The manuscript weights the columns, V = (w_T + w_N) kappa^2 + (w_N + w_B) tau^2; here a single vector field Q = aT + bN + cB was used. The polarization averages used in Protocol A are the same.
+* The manuscript does not assign J/psi and Upsilon(1S), circles, or a mode pair. That assignment was made here. Its failure is a failure of this assignment only.
+* The manuscript states that loop, polarization, mode and observable map are independent physical inputs, and that no common mechanism is established. Nothing here contradicts it.

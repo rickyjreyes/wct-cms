@@ -10,6 +10,8 @@ Reproducible open-data analysis of a fixed-frequency residual in the CMS Run-2 o
 
 > **Update 2026-12-26:** The residual recurs in 12 further files. With a background from detector simulation and control data the frozen wave has an amplitude of 0.4 ± 0.4 (stat) ± 3 (syst) % in isolated pairs, against 12.3% in the historical residual. Density-weighted geometric rest energy and winding do not predict it. [Report](docs/CMS_GEOMETRY_REPORT_2026-12-26.md), [derivation](docs/CMS_GEOMETRY_DERIVATION_2026-12-26.md), [manuscript section](docs/CMS_GEOMETRY_MANUSCRIPT_SECTION_2026-12-26.md).
 
+> **Update 2026-12-26, Protocol C:** In the full historical selection (12 more files) a frozen test finds no mass wave of the historical size: +0.7 ± 0.2 (stat) ± 2 (syst) % against 12.3%, while an injected 12.3% wave is recovered. A model without any mass structure reproduces the historical residual in both charges. No geometry examined improves the prediction. The dielectron cross-section test is inconclusive by its frozen rule. [Report](docs/CMS_GEOMETRY_REPORT_C_2026-12-26.md).
+
 ## Independent robustness and identifiability audit
 
 The audit first reproduces the historical result and then tests how strongly its interpretation depends on background, selection, binning, frequency, and nuisance assumptions.
