@@ -27,12 +27,12 @@ def circle_levels():
 
 
 def bending(f=None):
-    """Second variation of int f(kappa) ds about a balanced circle, f = kappa f', for l = 2 to 5 in both polarizations."""
+    """Second variation of int f(kappa) ds about a balanced circle, f = kappa f', for l = 2 to 4 in both polarizations."""
     f0, f2 = sp.symbols("f0 f2", positive=True)                               # f0 = f'(1/R), f2 = f''
     out = {}
     for name in ("out", "in"):
         good = True
-        for n in range(2, 6):
+        for n in range(2, 5):                                                  # E2 is quadratic in l^2, so three values fix it
             c = sp.cos(n * th)
             X = sp.Matrix([(R - (e * c if name == "in" else 0)) * sp.cos(th), (R - (e * c if name == "in" else 0)) * sp.sin(th), e * c if name == "out" else 0])
             a, b = X.diff(th), X.diff(th, 2)

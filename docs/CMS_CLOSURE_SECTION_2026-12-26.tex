@@ -1,0 +1,92 @@
+% Manuscript-ready section. Requires amsmath, amssymb, amsthm, graphicx, booktabs. Compiles on its own.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\graphicspath{{../audit/2026-12-26-closure/figures/}}
+\begin{document}
+
+\section{Confinement dynamics and the collider observable}
+
+\subsection{Selected states}
+We start from the closure functional
+\begin{equation}
+F[\psi]=a_4\|\Delta\psi\|^2-a_2\|\nabla\psi\|^2+\tfrac{\beta}{2}\|\psi\|_4^4+\kappa_r\!\int\!\frac{|\Delta\psi|^2}{|\psi|^2+\delta_r^2},
+\qquad \|\psi\|^2=M ,
+\label{eq:F}
+\end{equation}
+which binds a wave of large norm if and only if $\kappa_r a_2^2>2\beta(a_4\delta_r^2+\kappa_r)^2$. Lengths are in units of $k_s^{-1}$, $k_s^2=a_2/2a_4$; two
+numbers remain, $A=\kappa_r/a_4\delta_r^2$ and $b=4\beta\delta_r^2a_4/a_2^2$. The selected thin states are planar rings $\psi_0=U(r,z)e^{in\varphi}$ of radius
+$R\simeq n\lambda_0/2\pi$ and zero torsion. The straight tube supplies four coefficients: $S=\int(\partial_xU)^2$, the norm $\mu$ and phase rate $q$ per
+length, the bending stiffness $B$, and the stretching stiffness $K$.
+
+\subsection{Effective operator}
+Let $\mathcal L$ be the second variation of $F-\nu M$ at $\psi_0$.
+\begin{proposition}
+$\mathcal L$ annihilates $i\psi_0$, $\partial_j\psi_0$ and the tilts of the ring, whereas $H_\gamma=-\partial_s^2+\tfrac23(\kappa^2+\tau^2)$ is strictly positive.
+Hence $H_\gamma$ is not the reduction of $\mathcal L$ on any sector containing the phase or the shape of the loop.
+\end{proposition}
+\begin{proof}
+Differentiate the field equation along the phase, translation and rotation symmetries of $F$, and use $\kappa>0$.
+\end{proof}
+For displacement out of the plane the reduction is
+\begin{equation}
+\mathcal L_{\rm out}=\frac{B}{2S}\left(\partial_s^4+\kappa^2\partial_s^2\right),\qquad \lambda_p=\frac{B}{2S}\,\frac{p^2(p^2-1)}{R^4}.
+\label{eq:out}
+\end{equation}
+If instead the frame-locked field $\Phi=uQ$ is inserted in the quadratic part of Eq.~\eqref{eq:F}, one finds
+\begin{gather}
+\tfrac13\langle F\rangle=\langle u,[(a_4+\kappa_r/\delta_r^2)K_\gamma-a_2H_\gamma]u\rangle,\\
+K_\gamma=\partial_s^4-\partial_s(4\sigma^2\partial_s)+\tfrac23(\sigma^4+\kappa'^2+\tau'^2)-\tfrac43(\sigma^2)'' ,\qquad \sigma^2=\kappa^2+\tau^2 .
+\end{gather}
+On a circle $K_\gamma\to(p^4+4p^2+\tfrac23)/r^4\neq H_\gamma^2$. The operator $H_\gamma$ enters with a negative sign, and dilation covariance is lost because Eq.~\eqref{eq:F} contains a length.
+
+\subsection{Time evolution}
+$F$ has no time derivatives. We \emph{assume} the general law with constant coefficients, at most two time derivatives, no mixed derivatives and a conserved phase charge,
+\begin{equation}
+L=\int \tau|\psi_t|^2+\tfrac{ig}{2}(\psi^*\psi_t-\psi\psi_t^*)-m_0^2|\psi|^2-F .
+\label{eq:L}
+\end{equation}
+Stationary states $\psi_0e^{-i\Omega t}$ are those of $F$ with $\nu=\tau\Omega^2+g\Omega-m_0^2$, and small oscillations obey
+\begin{equation}
+\tau\omega^2x+G\omega\,\sigma_3x=\mathcal Lx,\qquad G=g+2\tau\Omega .
+\end{equation}
+The charge is $GM$ and the angular momentum is $n$ times the charge. States with $G=0$ are neutral, and their norm is selected by $\nu=-m_0^2$. They are unstable when
+$d\nu/dM<0$, since $\langle\partial_M\psi,\mathcal L\,\partial_M\psi\rangle=\tfrac12\,d\nu/dM$. A slowly moving neutral ring has different inertia across and along its axis,
+$M_\perp/M_\parallel=\tfrac12(1+\mu q^2/S)$, which is $2.6$ to $4.2$ in our examples. The energy of the ring is therefore not a relativistic rest mass.
+
+\subsection{Winding and the two mass rules}
+Locking $\partial_s\varphi=\sigma$ on a closed curve with winding $n$ requires $\oint\sigma\,ds=2\pi n$. A planar convex curve has $\oint\kappa\,ds=2\pi$, so the two mass rules
+agree only for $n=1$, and $\langle\partial_s\varphi\rangle=n\langle\sigma\rangle$ on the selected circle. The functional fixes $q=2\pi/\lambda_0$; the curvature $q/n$ is a consequence.
+
+\subsection{Excitation spectrum}
+\begin{proposition}[formal, thin ring]
+For $G=0$ the out-of-plane modes have
+\begin{equation}
+\omega_p=\frac{D}{R^2}\,p\sqrt{p^2-1},\qquad D=\sqrt{B/2S\tau},
+\end{equation}
+so that $\omega_3/\omega_2\to\sqrt6$ as $R\to\infty$. For $G\neq0$, with $P=G\mu q$,
+\begin{equation}
+2S\tau\omega^2\mp\frac{2Pp}{R}\,\omega=\frac{B\,p^2(p^2-1)}{R^4};
+\end{equation}
+the geometric mean of the two branches keeps the ratio $\sqrt6$, while the slow and fast branches tend to the ratios $4$ and $3/2$.
+\end{proposition}
+The full second variation gives $\omega_3/\omega_2=2.188,\,2.292,\,2.360,\,2.404$ for $n=14,20,28,40$ ($A=4$, $b=0.1$), with limit $2.447$.
+The sequence is not geometric, since $\omega_4/\omega_3\to\sqrt{10/3}$.
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig1_modes.pdf}
+\caption{Left: out-of-plane modes $p=2,3$ of a wound ring. Right: frequency ratio from the full second variation of $F$, against the limit $\sqrt6$. No coefficient is adjusted.}\end{figure}
+
+\subsection{Observable}
+A state with one quantum has mass $(E_0+\hbar\omega)/c^2$, so with $E_0>0$
+\begin{equation}
+\frac{M_3}{M_2}=\frac{E_0+\hbar\omega_3}{E_0+\hbar\omega_2}<\frac{\omega_3}{\omega_2}.
+\end{equation}
+The ring is invariant under rotation about its axis combined with a change of phase. A quantum of mode $p$ carries $K=\pm p$ under this symmetry, and a neutral state then has spin $J\ge|K|$.
+A muon pair from one virtual photon has $J=1$. The modes $p=2$ and $p=3$, which give $\sqrt6$, therefore do not decay to muon pairs through one photon.
+
+The relation $k=2\pi n/|\beta\ln(\lambda_2/\lambda_1)|$ holds with $\beta=\tfrac12$ for $G=0$ and $\beta=1$ on the slow branch, but $k$ ranges from $4.5$ to $15.5$ as $G^2/\tau$ varies.
+A prediction for collider data needs four further inputs: a relativistic medium whose static energy is $F$, the constants $(A,b,k_s,m_0,\hbar)$ in physical units, the coupling of $\psi$ to quarks and photons,
+and a state with the correct spin. None is available, so no dimuon frequency is predicted.
+
+\end{document}

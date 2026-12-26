@@ -12,6 +12,8 @@ Reproducible open-data analysis of a fixed-frequency residual in the CMS Run-2 o
 
 > **Update 2026-12-26, Protocol C:** In the full historical selection (12 more files) a frozen test finds no mass wave of the historical size: +0.7 ± 0.2 (stat) ± 2 (syst) % against 12.3%, while an injected 12.3% wave is recovered. A model without any mass structure reproduces the historical residual in both charges. No geometry examined improves the prediction. The dielectron cross-section test is inconclusive by its frozen rule. [Report](docs/CMS_GEOMETRY_REPORT_C_2026-12-26.md).
 
+> **Update 2026-12-26, Protocol D:** The confinement functional of the theory does not yet predict a CMS frequency. With an assumed wave-type time law, a large wound ring has out-of-plane modes with ω₃/ω₂ → √6, but these modes have the wrong spin to decay to a muon pair through one photon, and the constants and couplings have no independent source. Separately, official CMS simulation without any measured spectrum shows the historical wave: 10.8% against 11.4% in data. It agrees less well below 9 GeV and misses the frozen size rule in one of three channels. [Report](docs/CMS_CLOSURE_REPORT_D_2026-12-26.md), [derivation](docs/CMS_CLOSURE_DERIVATION_2026-12-26.md).
+
 ## Independent robustness and identifiability audit
 
 The audit first reproduces the historical result and then tests how strongly its interpretation depends on background, selection, binning, frequency, and nuisance assumptions.
