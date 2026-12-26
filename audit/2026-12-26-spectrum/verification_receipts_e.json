@@ -1,0 +1,41 @@
+{
+ "frozen_commit": "95ecb37",
+ "checks": {
+  "tests": "14 new tests; full suite 110",
+  "identities": "4 groups passed",
+  "latex": "compiled, 3 pages, no undefined references",
+  "opened_cms_files": 0
+ },
+ "sha256": {
+  "audit/2026-12-26-spectrum/comparison.json": "0cb8beca0e44d0847e36e37dd8649f58671c088c7720e23bf4d4a817c62a4d82",
+  "audit/2026-12-26-spectrum/protocol_e_hashes.json": "5ee4778037ee2948026e69ef8b61376b1b77967dd803fd4723f50b486766e4b6",
+  "audit/2026-12-26-spectrum/theory/current_in_plane_2.json": "9a0f313193524cb2520e349052125bc3ed17c2a6abe61a2068046b20a98086d4",
+  "audit/2026-12-26-spectrum/theory/current_in_plane_3.json": "0a096e6b8acb06117c537f0bf5a3e6b657905690b932f18fc22fa4a4488ae90b",
+  "audit/2026-12-26-spectrum/theory/evolution_0.3_1.csv": "4300303c42374a18a876a7028f6b18a89096eef5378baf32e196072d4e7495d5",
+  "audit/2026-12-26-spectrum/theory/evolution_0.3_1.json": "0466d27241e49c8d43be9e55e1a0a753afb81aa7095aaacdd5e51f1ff8a686bd",
+  "audit/2026-12-26-spectrum/theory/evolution_1.5_1.csv": "088e06eca856afeb736d5542a8230058e3642eabb37ea29cf4f8ff6a95625374",
+  "audit/2026-12-26-spectrum/theory/evolution_1.5_1.json": "bd81d4ad0fad97626addc44c99d149f3a43272bb93719379223410d3beeb7781",
+  "audit/2026-12-26-spectrum/theory/ladder.json": "4994023463b1737303a6f8cfaa6659ffb62c97ad61d9e3d0778e360f10a19bb0",
+  "audit/2026-12-26-spectrum/theory/loops.json": "026f4e3fbbb839e46d65bf5d514c913b7e7570c59d39a46f503aa43eed0f3164",
+  "audit/2026-12-26-spectrum/theory/predictions.json": "212058bcac3c84ecdbe181362c18940723817e70eb131d673dc7aa0304848b02",
+  "audit/2026-12-26-spectrum/theory/ring_law.json": "ba8fa3644678d0ed2bfd9764e7ea18c40354c1e08af9363b9324aaf0236de386",
+  "audit/2026-12-26-spectrum/theory/tube_a.json": "0f6f25723e035feadb68cfaacbd743e2372bc7c96e96c1f21e029e846cfa9d10",
+  "audit/2026-12-26-spectrum/theory/tube_b.json": "f6c58837845faa3095ce467bb4b1602bbe80afb85956cc8826057f6d2ab63db6",
+  "audit/2026-12-26-spectrum/theory/tube_c.json": "416d47b52c2e0c8b4f823435d7347709f34add3d05e448816c9deb3cfb71e127",
+  "docs/CMS_SPECTRUM_DERIVATION_2026-12-26.md": "7339bf22e08e993706c1a2c8a8646e67d6535b0e7b86f7a357972ce67ab31bd8",
+  "docs/CMS_SPECTRUM_PROTOCOL_E_2026-12-26.md": "9f4d8a2376939b09085a7f36bb9ba6dc843f7b8db7661d81c9886f4071fc1d67",
+  "docs/CMS_SPECTRUM_REPORT_E_2026-12-26.md": "054e77d5758a7e5177342d8d3bb706eeb94edee5b6d5f8754b46a2d38138b717",
+  "docs/CMS_SPECTRUM_SECTION_2026-12-26.tex": "fc1aa791f342236d34380a054dfc2145976ce694fe875fc7224304a9fa3bf08e",
+  "experiments/wct_spectrum/collective_operator.py": "47b34ce8ecf981602e4579690cb7c6d0b618267212e83dc7120f041004cf73ac",
+  "experiments/wct_spectrum/compare.py": "521ede68bee008a2c57ac1d0dd9be2b6e4faa94e258342cdf070272870cce245",
+  "experiments/wct_spectrum/current_check.py": "fda09765f18bf47dbc0e2cbd978c9ae8dcaff093ff88f5cc501937cdb8c0bc6a",
+  "experiments/wct_spectrum/evolve.py": "f20729653d34e213df7b5be814fdde48a3a1b36bc1aa2bbcadcf3bedb8bb4d69",
+  "experiments/wct_spectrum/identities.py": "b8c9d3c223a2084b2773695b552f3d656f87fed693b91d57ddedc1a95e8b4bda",
+  "experiments/wct_spectrum/ladder.py": "0cef2a152d87e61ac92889ea818444810ce4da339c5bf0fdfb72ed8eebaa50a0",
+  "experiments/wct_spectrum/loop_geometry.py": "7d2db9e1d7bef5712c91f9976277976cc48b813bb5a368581ad4791822dd728e",
+  "experiments/wct_spectrum/ring_law.py": "7473ea0579b823ad93cbe09dc9777066c2a11c97da86a1f3f7dad0ef9df044a2",
+  "experiments/wct_spectrum/spectrum_figures.py": "572a95017d896589d98d86d4d21265d8d481cfa9da4d81493707624014b17300",
+  "experiments/wct_spectrum/transitions.py": "1711255ba13a611d7b1c6656ac40fcba8b4db79aa17bae704418d35000303da9",
+  "experiments/wct_spectrum/tube_series.py": "e0ba468a6f261650127d6be80ccfb56b4120a6926c0dcf5f41b602c3064a61ee"
+ }
+}

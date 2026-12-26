@@ -1,0 +1,57 @@
+{
+ "isolated_share_of_historical_selection": {
+  "12-15": 0.04357815003390036,
+  "15-20": 0.03793727983694087,
+  "20-30": 0.035858206092227424,
+  "30-40": 0.07720093582779473,
+  "40-50": 0.14798526868538373,
+  "50-60": 0.18384051575271498,
+  "60-80": 0.34077432954942566,
+  "80-100": 0.8239460190807225,
+  "100-120": 0.6320447261334582
+ },
+ "share_in_fit_range": 0.1315128514552568,
+ "historical_pipeline": {
+  "data": {
+   "locked_q": 26705.742330281897,
+   "locked_fraction": 0.12316750899055381,
+   "quadrature_fraction": 0.004660029941367907,
+   "phase": -0.12920272032720778,
+   "best_k": 7.249999999999888
+  },
+  "isolated_part_replaced_by_waveless_model": {
+   "locked_q": 27083.712772959683,
+   "locked_fraction": 0.12368573898792416,
+   "quadrature_fraction": 0.00952070413565706,
+   "phase": -0.09096689913685378,
+   "best_k": 7.2299999999998885
+  },
+  "data_above_12": {
+   "locked_q": 26705.742330281897,
+   "locked_fraction": 0.14161714118013166,
+   "quadrature_fraction": -0.014877711750310437,
+   "phase": -0.12920272032720778,
+   "best_k": 7.249999999999888
+  },
+  "replaced_above_12": {
+   "locked_q": 27083.712772959683,
+   "locked_fraction": 0.14080731501926622,
+   "quadrature_fraction": -0.00951090627918385,
+   "phase": -0.09096689913685378,
+   "best_k": 7.2299999999998885
+  }
+ },
+ "polynomial_7_on_isolated": {
+  "data": {
+   "joint_fit_locked": 0.31133835493620704,
+   "residual_locked": 0.04246278180000306,
+   "residual_quadrature": 0.06014133896680682
+  },
+  "waveless model": {
+   "joint_fit_locked": 0.33504371860230237,
+   "residual_locked": 0.04556853834592685,
+   "residual_quadrature": 0.06185478807344818
+  },
+  "correlation_of_residuals": 0.9606283491202294
+ }
+}

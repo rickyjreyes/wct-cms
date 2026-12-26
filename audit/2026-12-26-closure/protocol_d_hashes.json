@@ -1,0 +1,8 @@
+{
+ "docs/CMS_CLOSURE_PROTOCOL_D_2026-12-26.md": "1781c6733c19095d61c691ffa66e5d0176fcb0ae229e2e200e7be5b8d2047feb",
+ "experiments/wct_closure/simulated.py": "444576a256e44156160e08ff08d02197b5f3751e6be706895ab4b4e4cc05f0df",
+ "experiments/wct_geometry/extract.py": "14b5398f6e7969427852f37c17513d2013bd80f9c19aadddf2d3e9125063c7ae",
+ "experiments/wct_geometry/events.py": "31b9080898ac67e8b304380a3d9098d03899968bb8a07949724e1bd0661261a8",
+ "experiments/wct_geometry/collective.py": "0eee427d9e0de43fe76f753d6d97734b7c72c4b10e54fa713047122064db311f",
+ "experiments/wct_geometry/spectra.py": "8d54956cb03d831441b8e41994ff0ffa0fb314c9d3339e45641ed2c6751705a1"
+}

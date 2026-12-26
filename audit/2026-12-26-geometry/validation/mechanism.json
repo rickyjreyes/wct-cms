@@ -1,0 +1,72 @@
+{
+ "ss": {
+  "models": {
+   "full model": {
+    "locked": 0.09301621981163284,
+    "quadrature": -0.030879626550693366,
+    "size": 0.09968174672784894,
+    "best_k": 7.079999999999934
+   },
+   "smooth momentum part": {
+    "locked": 0.009059808446686458,
+    "quadrature": -0.0036653509878806665,
+    "size": 0.015234780892487747,
+    "best_k": 6.309999999999951
+   },
+   "smooth angular part": {
+    "locked": -0.026647285637881123,
+    "quadrature": -0.06362370891023161,
+    "size": 0.09528541071983469,
+    "best_k": 4.0
+   },
+   "both smooth": {
+    "locked": 0.01148387688139525,
+    "quadrature": -0.08970565272260614,
+    "size": 0.11925493698751943,
+    "best_k": 5.629999999999965
+   }
+  },
+  "share_of_pairs_from_model": 0.8603140492158483,
+  "with_injected_wave": {
+   "data": 0.20018751320191885,
+   "model": 0.10975220946828934,
+   "correlation": 0.902830645202437,
+   "would_pass_Q2": false
+  }
+ },
+ "os": {
+  "models": {
+   "full model": {
+    "locked": 0.09600433333365044,
+    "quadrature": -0.05050218983796982,
+    "size": 0.1096457498963345,
+    "best_k": 7.389999999999928
+   },
+   "smooth momentum part": {
+    "locked": 0.040494694713710346,
+    "quadrature": 0.0041479554862778436,
+    "size": 0.043445698767874075,
+    "best_k": 6.309999999999951
+   },
+   "smooth angular part": {
+    "locked": 0.1307725303863179,
+    "quadrature": -0.015118522070500379,
+    "size": 0.14786202382790187,
+    "best_k": 4.0
+   },
+   "both smooth": {
+    "locked": 0.07168755184406518,
+    "quadrature": -0.0872533097917602,
+    "size": 0.13102940719558065,
+    "best_k": 4.0
+   }
+  },
+  "share_of_pairs_from_model": 0.4285466020661281,
+  "with_injected_wave": {
+   "data": 0.2200140612545759,
+   "model": 0.1192920227741166,
+   "correlation": 0.7982311036039863,
+   "would_pass_Q2": false
+  }
+ }
+}

@@ -1,0 +1,104 @@
+% Manuscript-ready section. Requires amsmath, amssymb, amsthm, graphicx, booktabs. Compiles on its own.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\graphicspath{{../audit/2026-12-26-spectrum/figures/}}
+\begin{document}
+
+\section{Collective spectrum of wound states}
+
+\subsection{Setting}
+We use the closure functional $F$ in units of $k_s^{-1}$ and $\delta_r$, with the two numbers $A$ and $b$, and \emph{assume} the time law
+\begin{equation}
+L=\int \tau|\psi_t|^2+\tfrac{ig}{2}(\psi^*\psi_t-\psi\psi_t^*)-m_0^2|\psi|^2-F,\qquad G=g+2\tau\Omega .
+\end{equation}
+A state with $G=0$ is called neutral. A selected ring has $n$ turns of phase, radius $R$, zero net tension and zero torsion. The straight tube supplies
+$g(\mu,q)=e-\nu\mu$, the sideways inertia $S$ and the bending stiffness $B$.
+
+\subsection{Complete operator}
+Let the ring move by $\xi$ in its plane and $\zeta$ out of it, with phase change $\chi$ and density change $m$, all $\propto e^{i(p\varphi-\omega t)}$. To second order
+\begin{equation}
+(\omega^2K+\omega W-H)\,(\xi,\chi,m,\zeta)^T=0,\qquad K=2\tau R\,\mathrm{diag}(S,\mu,S_m,S),
+\end{equation}
+\begin{equation}
+H=\begin{pmatrix}
+\dfrac{Bj^2-2qB_qj}{R^3}+\dfrac{q^2g_{qq}}{R} & ip\Big(\dfrac{B_qj}{R^3}-\dfrac{qg_{qq}}{R}\Big) & \dfrac{B_\mu j}{R^2}-qg_{q\mu} & 0\\[2mm]
+\cdot & p^2g_{qq}/R & -ipg_{q\mu} & 0\\
+\cdot & \cdot & Rg_{\mu\mu} & 0\\
+0&0&0& Bp^2(p^2-1)/R^3
+\end{pmatrix},\qquad j=p^2-1 ,
+\end{equation}
+where dots denote complex conjugates, and with $P=G\mu q$ the first-order terms are $W_{\xi\xi}=W_{\zeta\zeta}=-2Pp$, $W_{\xi\chi}=iG\mu$, $W_{\chi m}=-iGR$ and conjugates.
+$H$ annihilates the phase, the in-plane shift and the tilt.
+
+\subsection{Finite winding}
+\begin{theorem}[formal expansion in $1/R^2$]\label{th:winding}
+Let the out-of-plane sector of a neutral ring have one soft branch, and let the bending mode of the straight tube be $\lambda(k)=(B/2S)k^4(1+\alpha k^2+\dots)$. Then
+\begin{equation}
+\frac{\omega_p}{\omega_{p'}}=\sqrt{\frac{p^2(p^2-1)}{p'^2(p'^2-1)}}\left[1+\frac{\alpha(p^2-p'^2)}{2R^2}+O(R^{-4})\right].
+\end{equation}
+\end{theorem}
+\begin{proof}[Derivation]
+All other modes are gapped, so the reduced operator is local and its eigenvalue at relative order $R^{-2}$ is an even polynomial of degree six in $p$. Shift and tilt cost no energy at any $R$, so $p^2(p^2-1)$ divides it and
+leaves $\alpha p^2+\gamma$. The limit $R\to\infty$ at fixed $p/R$ identifies $\alpha$, and $\gamma$ cancels in ratios.
+\end{proof}
+In particular $\omega_3/\omega_2=\sqrt6\,(1+5\alpha/2R^2)$, and the logarithmic shortfalls of $\omega_4/\omega_3$ and $\omega_3/\omega_2$ stand as $7:5$ for every coupling. The tube gives $\alpha=-40.7$, $-42.7$ and $-56.0$ in three examples.
+At $n=40$ this predicts $2.4005$, $2.3958$, $2.3309$; the full second variation gives $2.4040$, $2.3991$, $2.3443$. A nonlinear evolution in three dimensions of a ring with $n=14$ gives $\omega_2=0.02387$ and $\omega_3=0.05202$, against $0.02386$ and $0.05220$.
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig1_ring_law.pdf}
+\caption{Left: frequency ratio of finite rings (symbols, full second variation) and the prediction of Theorem~\ref{th:winding} from the straight tube (lines). Right: nonlinear evolution (symbols) and linear spectrum (lines; amplitudes fitted).}\end{figure}
+
+The limit $\sqrt6$ uses only locality, shift and tilt symmetry, equilibrium without applied tension, and second-order inertia. It is a property of the class of such rings and not of $F$ alone.
+
+\subsection{Selection of the circle}
+At fixed length the shape minimizes $\tfrac12B\oint\kappa^2ds$. For a planar loop the slope $y=w'$ of an out-of-plane displacement obeys
+\begin{equation}
+M=-\partial_s^2-\tfrac32\kappa^2+\Lambda,\qquad \oint y\,ds=0,\qquad M\cos\theta=M\sin\theta=0 .
+\end{equation}
+\begin{theorem}
+A planar elastic loop whose tangent turns $|m|\ge2$ times is unstable.
+\end{theorem}
+\begin{proof}
+The two zero modes have $2|m|\ge4$ zeros, so by Sturm oscillation $M$ has at least three negative eigenvalues. The constraint removes at most one.
+\end{proof}
+In three dimensions the single circle is the only stable closed elastic loop (Langer and Singer) unless the loop touches itself.
+
+\subsection{Current and self-field}
+A net current splits each mode, $2S\tau\omega^2\mp(2Pp/R)\omega=Bp^2(p^2-1)/R^4$. Only the product of the two branches keeps the ratio. For minimal coupling, the magnetic self-energy changes a neutral ring to
+\begin{equation}
+\omega_p^2\propto p^2(p^2-1)+\chi w_p,\quad \chi=\frac{(eIR)^2}{4\pi B},\quad w_p=\Big(2p^2-\frac32\Big)\sum_{j=1}^p\frac1{2j-1}-\frac{p^2}2 ,
+\end{equation}
+so $\omega_3/\omega_2$ falls from $\sqrt6$ to $\sqrt{78/25}=1.766$ as $\chi$ grows.
+
+\subsection{Rest energy, inertia and the second polarization}
+Zero net tension gives $E_0=F+m_0^2M=2\pi nI$ for a neutral ring, with $I=\partial e/\partial q$ its current. With $X=\mu q^2/S$ the in-plane modes follow $\omega_p\propto(p^2-1)/\sqrt{1+X/p^2}$, and the inertia has
+$M_\perp/M_\parallel=(1+X)/2$. A relativistic mass requires $X=1$, which would force $\omega_3/\omega_2\to2\sqrt2$ in the plane. The computed rings have $X=4.2$ to $7.5$.
+
+\subsection{Ball states}
+\begin{proposition}[formal]
+Real spherical states have a weakly bound mode for every spin $l$. Its distance $\varepsilon_l$ from the threshold obeys $\varepsilon_{l+1}/\varepsilon_l\to e^{-2\theta}$ with $\cosh\theta=m_0\sqrt{1+A}$.
+\end{proposition}
+This is the only geometric sequence found. It runs in spin and in distance from a threshold, not in mass, and at fixed spin only finitely many modes are bound.
+
+\section{Observables}
+\subsection{Admissible maps}
+With one-photon exchange, pair masses are either the energy of a spin-1 state or the difference of two levels. A quantum of mode $p$ has $J\ge p$, and its lowest state has $J^P=2^-,3^+,\dots$ out of the plane and $2^+,3^-,\dots$ in the plane.
+Modes $p\ge2$ therefore do not decay to a muon pair through one photon. They do reach the ground state by photons of order $M_p$ (out of plane) and $E_p$ (in plane), and the pair mass then ends at $\hbar\omega_p$ with
+\begin{equation}
+\frac{dN}{d\ln m}\propto\Big(1-\frac{m^2}{m_p^2}\Big)^{p+1/2},\qquad \frac{\Gamma(M3)}{\Gamma(M2)}=\frac{72}{7}\Big(\frac{\omega_2R}{c}\Big)^2 .
+\end{equation}
+This is the only map that turns $\omega_3/\omega_2$ into a ratio of pair masses. It has $\beta=\tfrac12$ and $k=2\pi/\ln\sqrt6=7.0134$ for the first two end points, and $10.44$ and $13.71$ for the next.
+
+\subsection{Comparison with the CMS record}
+The comparison is retrospective, since $k=7.0258$ was known. Rules were fixed before it was made.
+\begin{center}\begin{tabular}{lll}\toprule
+Property & Transition map & Record\\\midrule
+Frequency & $7.0134$ in the limit, turns not fixed & $7.0258$\\
+Same-sign pairs & no wave & $9.9\pm0.7\%$\\
+Size & at most $0.74\%$ & $11.4\%$\\
+Spacing in $\ln m$ & $0.90,\ 0.60,\ 0.46,\dots$ & $0.89$ throughout\\\bottomrule
+\end{tabular}\end{center}
+The map does not explain the recorded feature. The mode spectrum is not affected by this. A prediction for collider data requires a relativistic medium with static energy $F$, a rule for $n$, physical values of the constants, and a coupling to quarks.
+
+\end{document}
