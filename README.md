@@ -14,6 +14,8 @@ Reproducible open-data analysis of a fixed-frequency residual in the CMS Run-2 o
 
 > **Update 2026-12-26, Protocol D:** The confinement functional of the theory does not yet predict a CMS frequency. With an assumed wave-type time law, a large wound ring has out-of-plane modes with ω₃/ω₂ → √6, but these modes have the wrong spin to decay to a muon pair through one photon, and the constants and couplings have no independent source. Separately, official CMS simulation without any measured spectrum shows the historical wave: 10.8% against 11.4% in data. It agrees less well below 9 GeV and misses the frozen size rule in one of three channels. [Report](docs/CMS_CLOSURE_REPORT_D_2026-12-26.md), [derivation](docs/CMS_CLOSURE_DERIVATION_2026-12-26.md).
 
+> **Update 2026-12-26, Protocol E:** For neutral wound rings with an assumed wave-type time law, ω₃/ω₂ → √6 is now derived with its finite-size, current and self-field corrections, and confirmed by a 3D evolution. One observable map is admissible: transitions that emit a muon pair, with end points in the ratio √6 (k → 7.0134). It does not explain the CMS feature: it allows no same-sign wave and at most 0.74% against 11.4%, and its spacings are unequal. √6 is generic to such rings, not specific to WCT. [Report](docs/CMS_SPECTRUM_REPORT_E_2026-12-26.md), [derivation](docs/CMS_SPECTRUM_DERIVATION_2026-12-26.md).
+
 ## Independent robustness and identifiability audit
 
 The audit first reproduces the historical result and then tests how strongly its interpretation depends on background, selection, binning, frequency, and nuisance assumptions.

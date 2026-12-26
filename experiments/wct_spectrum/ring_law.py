@@ -22,10 +22,11 @@ def main():
             x = t["alpha"] * np.array([5, 7, 9]) / 2 / r["R"] ** 2
             rows.append(dict(case=r["case"], n=r["n"], R=r["R"], shortfall=y.tolist(), predicted=x.tolist(), ratio32=6 ** .5 * np.exp(y[0]), ratio32_predicted=6 ** .5 * (1 + x[0]),
                              ratio43=(10 / 3) ** .5 * np.exp(y[1]), seven_fifths=y[1] / y[0], nine_fifths=y[2] / y[0], E0=r["E"] - r["nu"] * r["M"], E0_from_current=2 * np.pi * r["n"] * t["current"]))
-    (OUT / "ring_law.json").write_text(json.dumps(rows, indent=1) + "\n")
     return rows
 
 
 if __name__ == "__main__":
-    for r in main():
+    rows = main()
+    (OUT / "ring_law.json").write_text(json.dumps(rows, indent=1) + "\n")
+    for r in rows:
         print(r["case"], r["n"], *(f"{k} {np.round(r[k], 4)}" for k in ("shortfall", "predicted", "ratio32", "ratio32_predicted", "seven_fifths", "nine_fifths", "E0", "E0_from_current")))

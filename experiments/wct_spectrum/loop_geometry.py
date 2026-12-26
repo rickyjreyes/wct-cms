@@ -63,10 +63,11 @@ def main():
     k8, f8 = figure_eight()
     r = dict(circle={m: circle(m).round(9).tolist() for m in (1, 2, 3)}, figure_eight=dict(modulus=k8, levels=f8.round(7).tolist()),
              field={p: field_number(p) for p in range(1, 7)}, odd_sums={p: str(odd_sum(p)) for p in range(1, 7)})
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "loops.json").write_text(json.dumps(r, indent=1) + "\n")
     return r
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), indent=1))
+    r = main()
+    if not (OUT / "loops.json").exists():                              # frozen by Protocol E: never overwritten
+        (OUT / "loops.json").write_text(json.dumps(r, indent=1) + "\n")
+    print(json.dumps(r, indent=1))
