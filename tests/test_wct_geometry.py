@@ -72,3 +72,17 @@ def test_protocol_hashes():
     h = json.loads((AUDIT / "protocol_b_hashes.json").read_text())["files"]
     for name, want in h.items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == want, name
+
+
+def test_stored_evaluation_is_reproduced():
+    old = json.loads((AUDIT / "prospective/result.json").read_text())
+    new = prospective.evaluate(old["files"], ("H1", "H2", "G1", "G2"), first=True, mass=True, folder=AUDIT / "prospective")
+    for p in ("P1", "P2", "P3", "P4", "P5"):
+        assert new[p]["result"] == old[p]["result"], p
+    assert new["P2"]["fits"]["d=2"]["amplitude"] == pytest.approx(old["P2"]["fits"]["d=2"]["amplitude"], abs=1e-4)
+    assert new["P3"]["data"] == pytest.approx(old["P3"]["data"], abs=1e-6)
+
+
+def test_ratio_six_is_impossible_for_spin_one_on_a_circle():
+    for num, den in ((2, 3), (1, 2), (1, 1)):  # curvature weight w
+        assert not any(den * m * m + num == 6 * (den * k * k + num) for m in range(400) for k in range(170))

@@ -8,6 +8,8 @@ Reproducible open-data analysis of a fixed-frequency residual in the CMS Run-2 o
 
 > **Current status — 2026-09-07:** **Reproducible residual; significance background-dependent; physical origin unresolved.** The fixed-frequency structure reproduces across the historical H2 and G1 tests and on the prospectively phase-locked G2 holdout. The independent audit also reproduces those results. However, the previously quoted extreme significance is not robust to reasonable smooth-background uncertainty: alternative smooth generating means with no explicitly injected sinusoid exceed the observed H2/G1 pair score in **359–442 of 1,000 trials** when the original selection, fitting, and scoring pipeline is rerun. The audit therefore assigns **Category C: suggestive only / insufficiently robust** to the **discovery-significance and physical-attribution claim**, not to the empirical fact that the residual is reproducibly returned by the declared historical pipeline.
 
+> **Update 2026-12-26:** The residual recurs in 12 further files. With a background from detector simulation and control data the frozen wave has an amplitude of 0.4 ± 0.4 (stat) ± 3 (syst) % in isolated pairs, against 12.3% in the historical residual. Density-weighted geometric rest energy and winding do not predict it. [Report](docs/CMS_GEOMETRY_REPORT_2026-12-26.md), [derivation](docs/CMS_GEOMETRY_DERIVATION_2026-12-26.md), [manuscript section](docs/CMS_GEOMETRY_MANUSCRIPT_SECTION_2026-12-26.md).
+
 ## Independent robustness and identifiability audit
 
 The audit first reproduces the historical result and then tests how strongly its interpretation depends on background, selection, binning, frequency, and nuisance assumptions.
