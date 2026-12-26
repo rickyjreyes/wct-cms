@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from observable import all_rings, k_of, load
-from study import OUT
+from ring_study import OUT
 
 FIG = OUT.parent / "figures"
 BLUE, ORANGE, AQUA, INK, GRID, SOFT = "#257de0", "#f47230", "#00b894", "#333333", "#e6e6e6", "#777777"

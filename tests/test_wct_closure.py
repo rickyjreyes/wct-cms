@@ -40,7 +40,7 @@ def lowest(s, v, o, p, odd):
 def test_ring_solves_the_field_equation(ring):
     s, v, o = ring
     assert o["res"] < 1e-10
-    assert o["E"] / o["M"] == pytest.approx(-0.29842, abs=2e-5)          # finer grid of study.py
+    assert o["E"] / o["M"] == pytest.approx(-0.29842, abs=2e-5)          # finer grid of ring_study.py
     assert filament.bulk(4.0, 0.1)["e"] < o["E"] / o["M"] < filament.bulk(4.0, 0.1)["spread"]
 
 

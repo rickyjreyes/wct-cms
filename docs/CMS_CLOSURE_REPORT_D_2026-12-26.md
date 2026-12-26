@@ -111,12 +111,12 @@ pip install -e .[dev]
 ```
 
 ```bash
-cd experiments/wct_closure && python study.py list
+cd experiments/wct_closure && python ring_study.py list
 ```
 
 | Command | Time |
 |---|---|
-| `python study.py JOB` | 30 s to 2.5 min per job |
+| `python ring_study.py JOB` | 30 s to 2.5 min per job |
 | `python symbolic.py` | 30 s |
 | `python observable.py` and `python figures.py` | seconds |
 | `python simulated.py evaluate CHANNEL`, then `combine` | 1 to 2 min per channel, from the stored histograms |

@@ -1,11 +1,11 @@
 """From ring modes to what a muon-pair spectrum could show: exponents, selection rules, inertia, mass ratios.
-python observable.py     reads the stored results of study.py and writes observable.json (one second)"""
+python observable.py     reads the stored results of ring_study.py and writes observable.json (one second)"""
 import itertools
 import json
 
 import numpy as np
 
-from study import OUT
+from ring_study import OUT
 
 SQ6 = 6 ** .5
 

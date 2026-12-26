@@ -1,4 +1,4 @@
-"""Every number of the closure derivation.  python study.py JOB [JOB ...] writes JOB.json; python study.py list names the jobs.
+"""Every number of the closure derivation.  python ring_study.py JOB [JOB ...] writes JOB.json; python ring_study.py list names the jobs.
 No measured particle property enters. The couplings are examples from the region where the theory confines, not fits."""
 import json
 import sys
