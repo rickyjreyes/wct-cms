@@ -522,3 +522,17 @@ The repository preserves both the positive replication chain and the independent
 - [CMS–ATLAS integration](docs/CMS_ATLAS_INTEGRATION_20261015.md): `scripts/screen_future_atlas_handoff.py --out results/atlas_handoff_not_run.json` gives a fail-closed status; any eventual final-result handoff requires prospectively frozen source/freeze commits, digest receipts, explicit selection and coordinate mapping, and independent verification. **No final ATLAS result exists, no final holdout was accessed, and the NO-GO rule remains in force.**
 
 **Issue handoff:** historical documentation ticket [CMS #10](https://github.com/rickyjreyes/wct-cms/issues/10) is closed as superseded; its original *future valid independent ATLAS signal result* acceptance criteria are preserved in open [CMS #13](https://github.com/rickyjreyes/wct-cms/issues/13). No ATLAS final signal test was performed or authorized by this handoff.
+
+## Licence
+
+**All rights reserved.** You may run this repository for non-commercial scientific review,
+verification and replication, and publish what you find, including criticism. Any other use,
+including commercial use and redistribution, needs the author's written permission, and no patent
+licence is granted. The [LICENSE](LICENSE) has the full terms. It is a custom licence that legal
+counsel has not yet reviewed.
+
+CMS and CERN Open Data material keeps its own terms. Third-party material and works published
+elsewhere keep their own licences.
+
+Versions before this licence was introduced were released under the [MIT
+License](LICENSES/MIT-earlier-versions.txt). Rights already granted under it are not withdrawn.
