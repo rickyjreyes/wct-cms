@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "sympy>=1.12"]
 
 [project.scripts]
 cms-wct = "cms_wct.cli:main"

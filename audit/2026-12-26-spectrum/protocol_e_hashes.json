@@ -1,0 +1,11 @@
+{
+ "docs/CMS_SPECTRUM_PROTOCOL_E_2026-12-26.md": "9f4d8a2376939b09085a7f36bb9ba6dc843f7b8db7661d81c9886f4071fc1d67",
+ "experiments/wct_spectrum/compare.py": "521ede68bee008a2c57ac1d0dd9be2b6e4faa94e258342cdf070272870cce245",
+ "experiments/wct_spectrum/transitions.py": "1711255ba13a611d7b1c6656ac40fcba8b4db79aa17bae704418d35000303da9",
+ "experiments/wct_spectrum/collective_operator.py": "47b34ce8ecf981602e4579690cb7c6d0b618267212e83dc7120f041004cf73ac",
+ "audit/2026-12-26-spectrum/theory/predictions.json": "212058bcac3c84ecdbe181362c18940723817e70eb131d673dc7aa0304848b02",
+ "audit/2026-12-26-spectrum/theory/tube_a.json": "0f6f25723e035feadb68cfaacbd743e2372bc7c96e96c1f21e029e846cfa9d10",
+ "audit/2026-12-26-spectrum/theory/tube_b.json": "f6c58837845faa3095ce467bb4b1602bbe80afb85956cc8826057f6d2ab63db6",
+ "audit/2026-12-26-spectrum/theory/tube_c.json": "416d47b52c2e0c8b4f823435d7347709f34add3d05e448816c9deb3cfb71e127",
+ "audit/2026-12-26-spectrum/theory/loops.json": "026f4e3fbbb839e46d65bf5d514c913b7e7570c59d39a46f503aa43eed0f3164"
+}

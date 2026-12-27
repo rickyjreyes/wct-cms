@@ -1,0 +1,913 @@
+{
+ "k0": 7.025825825825827,
+ "similarity": {
+  "size_ratio": 2.2,
+  "expected": 7.968960178489209,
+  "minimum": 7.968960178459079,
+  "maximum": 7.968960178510135,
+  "cases": 48
+ },
+ "orbits": {
+  "cornell": {
+   "states": {
+    "J/psi": {
+     "mass": 3.9296629735884823,
+     "pdg": 3.0969,
+     "mean_radius_fm": 0.33479106392851976,
+     "turning_fm": [
+      0.047103312330871755,
+      0.4770449294750454
+     ],
+     "curvature_max_over_min": 22.254282518416083,
+     "equal_eigenvalue": 0.8083155177868092,
+     "equal_dwell": 1.7155981428761045,
+     "tangent_eigenvalue": 0.9189646887283951,
+     "tangent_dwell": 2.1011700268564435,
+     "normal_eigenvalue": 0.9189646887283951,
+     "normal_dwell": 2.1011700268564435,
+     "transverse_eigenvalue": 0.7342589529508433,
+     "transverse_dwell": 1.4857515744161114
+    },
+    "psi(2S)": {
+     "mass": 4.5249254339203535,
+     "pdg": 3.686097,
+     "mean_radius_fm": 0.6966902414795678,
+     "turning_fm": [
+      0.039355255619638034,
+      1.016467802402611
+     ],
+     "curvature_max_over_min": 463.7246598719676,
+     "equal_eigenvalue": 0.45488402940683026,
+     "equal_dwell": 3.3580674172718266,
+     "tangent_eigenvalue": 0.49258272930541264,
+     "tangent_dwell": 4.112775847090869,
+     "normal_eigenvalue": 0.49258272930541264,
+     "normal_dwell": 4.112775847090869,
+     "transverse_eigenvalue": 0.42777572602319625,
+     "transverse_dwell": 2.9081716909782003
+    },
+    "Upsilon(1S)": {
+     "mass": 10.180273703070936,
+     "pdg": 9.4604,
+     "mean_radius_fm": 0.17125053494157041,
+     "turning_fm": [
+      0.019009314423562938,
+      0.23717182515188157
+     ],
+     "curvature_max_over_min": 12.076555888038534,
+     "equal_eigenvalue": 1.749014750688377,
+     "equal_dwell": 2.8013047055484948,
+     "tangent_eigenvalue": 1.991992192508008,
+     "tangent_dwell": 3.4308835713256447,
+     "normal_eigenvalue": 1.991992192508008,
+     "normal_dwell": 3.4308835713256447,
+     "transverse_eigenvalue": 1.579445034646445,
+     "transverse_dwell": 2.4260010387458832
+    },
+    "Upsilon(2S)": {
+     "mass": 10.777588416196734,
+     "pdg": 10.0234,
+     "mean_radius_fm": 0.4377968714226661,
+     "turning_fm": [
+      0.017161439618020607,
+      0.6237291403346717
+     ],
+     "curvature_max_over_min": 277.0752224707608,
+     "equal_eigenvalue": 0.8424443320372528,
+     "equal_dwell": 4.544399440766607,
+     "tangent_eigenvalue": 0.890061335381807,
+     "tangent_dwell": 5.565729908633707,
+     "normal_eigenvalue": 0.890061335381807,
+     "normal_dwell": 5.565729908633707,
+     "transverse_eigenvalue": 0.8030112590748947,
+     "transverse_dwell": 3.9355653606476775
+    },
+    "Upsilon(3S)": {
+     "mass": 11.12366705682917,
+     "pdg": 10.3551,
+     "mean_radius_fm": 0.6500762978544304,
+     "turning_fm": [
+      0.01636158751208776,
+      0.940693379868952
+     ],
+     "curvature_max_over_min": 1543.0240357255857,
+     "equal_eigenvalue": 0.5881353492217222,
+     "equal_dwell": 6.741434185550556,
+     "tangent_eigenvalue": 0.6108192935102618,
+     "tangent_dwell": 8.256536944576979,
+     "normal_eigenvalue": 0.6108192935102618,
+     "normal_dwell": 8.256536944576979,
+     "transverse_eigenvalue": 0.5682798152387708,
+     "transverse_dwell": 5.838253262627639
+    }
+   },
+   "pairs": {
+    "equal_eigenvalue": {
+     "J/psi | psi(2S)": 10.928990017000647,
+     "J/psi | Upsilon(1S)": 8.140365448141889,
+     "J/psi | Upsilon(2S)": 151.93249880534984,
+     "J/psi | Upsilon(3S)": 19.758732202934354,
+     "psi(2S) | Upsilon(1S)": 4.665389602711185,
+     "psi(2S) | Upsilon(2S)": 10.195588746661109,
+     "psi(2S) | Upsilon(3S)": 24.45631847988365,
+     "Upsilon(1S) | Upsilon(2S)": 8.60120811096466,
+     "Upsilon(1S) | Upsilon(3S)": 5.765179323556028,
+     "Upsilon(2S) | Upsilon(3S)": 17.484839145178608
+    },
+    "equal_dwell": {
+     "J/psi | psi(2S)": 9.3554933674678,
+     "J/psi | Upsilon(1S)": 12.81436748469937,
+     "J/psi | Upsilon(2S)": 6.450022945610394,
+     "J/psi | Upsilon(3S)": 4.5912570480885755,
+     "psi(2S) | Upsilon(1S)": 34.66004426531541,
+     "psi(2S) | Upsilon(2S)": 20.768804402110227,
+     "psi(2S) | Upsilon(3S)": 9.015815333721577,
+     "Upsilon(1S) | Upsilon(2S)": 12.986877721994924,
+     "Upsilon(1S) | Upsilon(3S)": 7.15472028309179,
+     "Upsilon(2S) | Upsilon(3S)": 15.931922007418441
+    },
+    "tangent_eigenvalue": {
+     "J/psi | psi(2S)": 10.075903932882198,
+     "J/psi | Upsilon(1S)": 8.121558346108516,
+     "J/psi | Upsilon(2S)": 196.6117624186431,
+     "J/psi | Upsilon(3S)": 15.383127836800686,
+     "psi(2S) | Upsilon(1S)": 4.49689305168466,
+     "psi(2S) | Upsilon(2S)": 10.620163041499758,
+     "psi(2S) | Upsilon(3S)": 29.20527211154768,
+     "Upsilon(1S) | Upsilon(2S)": 7.7993845557217725,
+     "Upsilon(1S) | Upsilon(3S)": 5.315321774560255,
+     "Upsilon(2S) | Upsilon(3S)": 16.68888518905004
+    },
+    "tangent_dwell": {
+     "J/psi | psi(2S)": 9.3554933674678,
+     "J/psi | Upsilon(1S)": 12.814367484699366,
+     "J/psi | Upsilon(2S)": 6.450022945610392,
+     "J/psi | Upsilon(3S)": 4.591257048088575,
+     "psi(2S) | Upsilon(1S)": 34.66004426531544,
+     "psi(2S) | Upsilon(2S)": 20.768804402110217,
+     "psi(2S) | Upsilon(3S)": 9.015815333721573,
+     "Upsilon(1S) | Upsilon(2S)": 12.986877721994924,
+     "Upsilon(1S) | Upsilon(3S)": 7.15472028309179,
+     "Upsilon(2S) | Upsilon(3S)": 15.931922007418438
+    },
+    "normal_eigenvalue": {
+     "J/psi | psi(2S)": 10.075903932882198,
+     "J/psi | Upsilon(1S)": 8.121558346108516,
+     "J/psi | Upsilon(2S)": 196.6117624186431,
+     "J/psi | Upsilon(3S)": 15.383127836800686,
+     "psi(2S) | Upsilon(1S)": 4.49689305168466,
+     "psi(2S) | Upsilon(2S)": 10.620163041499758,
+     "psi(2S) | Upsilon(3S)": 29.20527211154768,
+     "Upsilon(1S) | Upsilon(2S)": 7.7993845557217725,
+     "Upsilon(1S) | Upsilon(3S)": 5.315321774560255,
+     "Upsilon(2S) | Upsilon(3S)": 16.68888518905004
+    },
+    "normal_dwell": {
+     "J/psi | psi(2S)": 9.3554933674678,
+     "J/psi | Upsilon(1S)": 12.814367484699366,
+     "J/psi | Upsilon(2S)": 6.450022945610392,
+     "J/psi | Upsilon(3S)": 4.591257048088575,
+     "psi(2S) | Upsilon(1S)": 34.66004426531544,
+     "psi(2S) | Upsilon(2S)": 20.768804402110217,
+     "psi(2S) | Upsilon(3S)": 9.015815333721573,
+     "Upsilon(1S) | Upsilon(2S)": 12.986877721994924,
+     "Upsilon(1S) | Upsilon(3S)": 7.15472028309179,
+     "Upsilon(2S) | Upsilon(3S)": 15.931922007418438
+    },
+    "transverse_eigenvalue": {
+     "J/psi | psi(2S)": 11.629870420971441,
+     "J/psi | Upsilon(1S)": 8.202944563986515,
+     "J/psi | Upsilon(2S)": 70.19771959890943,
+     "J/psi | Upsilon(3S)": 24.519954852070594,
+     "psi(2S) | Upsilon(1S)": 4.810168522316677,
+     "psi(2S) | Upsilon(2S)": 9.976957436784508,
+     "psi(2S) | Upsilon(3S)": 22.122733111790378,
+     "Upsilon(1S) | Upsilon(2S)": 9.28833118700323,
+     "Upsilon(1S) | Upsilon(3S)": 6.146638407728932,
+     "Upsilon(2S) | Upsilon(3S)": 18.172373057727253
+    },
+    "transverse_dwell": {
+     "J/psi | psi(2S)": 9.355493367467801,
+     "J/psi | Upsilon(1S)": 12.81436748469937,
+     "J/psi | Upsilon(2S)": 6.450022945610394,
+     "J/psi | Upsilon(3S)": 4.5912570480885755,
+     "psi(2S) | Upsilon(1S)": 34.66004426531544,
+     "psi(2S) | Upsilon(2S)": 20.768804402110217,
+     "psi(2S) | Upsilon(3S)": 9.015815333721573,
+     "Upsilon(1S) | Upsilon(2S)": 12.986877721994926,
+     "Upsilon(1S) | Upsilon(3S)": 7.154720283091792,
+     "Upsilon(2S) | Upsilon(3S)": 15.931922007418441
+    }
+   },
+   "collective": {
+    "equal_eigenvalue": 18.201999999998215,
+    "equal_dwell": 13.668999999998714,
+    "tangent_eigenvalue": 16.862999999998365,
+    "tangent_dwell": 13.668999999998714,
+    "normal_eigenvalue": 16.862999999998365,
+    "normal_dwell": 13.668999999998714,
+    "transverse_eigenvalue": 19.00099999999813,
+    "transverse_dwell": 13.668999999998714
+   }
+  },
+  "martin": {
+   "states": {
+    "J/psi": {
+     "mass": 3.1032295903501765,
+     "pdg": 3.0969,
+     "mean_radius_fm": 0.3389117644411015,
+     "turning_fm": [
+      0.061542242098715234,
+      0.4830613591824269
+     ],
+     "curvature_max_over_min": 29.21806328793898,
+     "equal_eigenvalue": 0.6198988550787127,
+     "equal_dwell": 1.8588402560637205,
+     "tangent_eigenvalue": 0.6773225852592285,
+     "tangent_dwell": 2.27660507035027,
+     "normal_eigenvalue": 0.6773225852592285,
+     "normal_dwell": 2.27660507035027,
+     "transverse_eigenvalue": 0.5818706040130451,
+     "transverse_dwell": 1.6098028833283529
+    },
+    "psi(2S)": {
+     "mass": 3.704400669221257,
+     "pdg": 3.686097,
+     "mean_radius_fm": 0.7448373656523837,
+     "turning_fm": [
+      0.05010724139315189,
+      1.0636101099019208
+     ],
+     "curvature_max_over_min": 333.44573463619946,
+     "equal_eigenvalue": 0.3121750573750065,
+     "equal_dwell": 2.8972682430419967,
+     "tangent_eigenvalue": 0.32962251450200614,
+     "tangent_dwell": 3.5484144217114055,
+     "normal_eigenvalue": 0.32962251450200614,
+     "normal_dwell": 3.5484144217114055,
+     "transverse_eigenvalue": 0.3018377573768467,
+     "transverse_dwell": 2.5091079000522765
+    },
+    "Upsilon(1S)": {
+     "mass": 9.480163295056563,
+     "pdg": 9.4604,
+     "mean_radius_fm": 0.20498762104927343,
+     "turning_fm": [
+      0.037223251374195396,
+      0.292175159513396
+     ],
+     "curvature_max_over_min": 29.218063292093102,
+     "equal_eigenvalue": 1.024896106842926,
+     "equal_dwell": 3.073272561281629,
+     "tangent_eigenvalue": 1.119836365247773,
+     "tangent_dwell": 3.763974807818168,
+     "normal_eigenvalue": 1.119836365247773,
+     "normal_dwell": 3.763974807818168,
+     "transverse_eigenvalue": 0.9620229362558338,
+     "transverse_dwell": 2.6615321108235586
+    },
+    "Upsilon(2S)": {
+     "mass": 10.051855378687701,
+     "pdg": 10.0234,
+     "mean_radius_fm": 0.45050793637643843,
+     "turning_fm": [
+      0.030306897806110712,
+      0.6433146589217174
+     ],
+     "curvature_max_over_min": 333.4457346794321,
+     "equal_eigenvalue": 0.5161277493430273,
+     "equal_dwell": 4.790134555614282,
+     "tangent_eigenvalue": 0.5449741179986065,
+     "tangent_dwell": 5.86669273026422,
+     "normal_eigenvalue": 0.5449741179986065,
+     "normal_dwell": 5.86669273026422,
+     "transverse_eigenvalue": 0.49903680223304603,
+     "transverse_dwell": 4.148378212707652
+    },
+    "Upsilon(3S)": {
+     "mass": 10.38593434730248,
+     "pdg": 10.3551,
+     "mean_radius_fm": 0.6895556806754197,
+     "turning_fm": [
+      0.027818325275619,
+      0.983556068272011
+     ],
+     "curvature_max_over_min": 1256.904919946932,
+     "equal_eigenvalue": 0.3473314445734518,
+     "equal_dwell": 6.113256014679046,
+     "tangent_eigenvalue": 0.36522210297387486,
+     "tangent_dwell": 7.487178951481947,
+     "normal_eigenvalue": 0.36522210297387486,
+     "normal_dwell": 7.487178951481947,
+     "transverse_eigenvalue": 0.33719502767327897,
+     "transverse_dwell": 5.29423500855007
+    }
+   },
+   "pairs": {
+    "equal_eigenvalue": {
+     "J/psi | psi(2S)": 9.15926618541463,
+     "J/psi | Upsilon(1S)": 12.496634408287509,
+     "J/psi | Upsilon(2S)": 34.29648549293966,
+     "J/psi | Upsilon(3S)": 10.84660210780535,
+     "psi(2S) | Upsilon(1S)": 5.285395565613347,
+     "psi(2S) | Upsilon(2S)": 12.496634413338159,
+     "psi(2S) | Upsilon(3S)": 58.8779712411432,
+     "Upsilon(1S) | Upsilon(2S)": 9.159266182701426,
+     "Upsilon(1S) | Upsilon(3S)": 5.806650719576034,
+     "Upsilon(2S) | Upsilon(3S)": 15.863632485006672
+    },
+    "equal_dwell": {
+     "J/psi | psi(2S)": 14.157200101719251,
+     "J/psi | Upsilon(1S)": 12.496634403060026,
+     "J/psi | Upsilon(2S)": 6.637594859438224,
+     "J/psi | Upsilon(3S)": 5.277740153949548,
+     "psi(2S) | Upsilon(1S)": 106.54041209269603,
+     "psi(2S) | Upsilon(2S)": 12.496634542840026,
+     "psi(2S) | Upsilon(3S)": 8.41470358375901,
+     "Upsilon(1S) | Upsilon(2S)": 14.157200281115612,
+     "Upsilon(1S) | Upsilon(3S)": 9.136300782683467,
+     "Upsilon(2S) | Upsilon(3S)": 25.76120873348549
+    },
+    "tangent_eigenvalue": {
+     "J/psi | psi(2S)": 8.724228347108086,
+     "J/psi | Upsilon(1S)": 12.496634408873533,
+     "J/psi | Upsilon(2S)": 28.900253660879617,
+     "J/psi | Upsilon(3S)": 10.172859830867097,
+     "psi(2S) | Upsilon(1S)": 5.137561719662404,
+     "psi(2S) | Upsilon(2S)": 12.49663441167287,
+     "psi(2S) | Upsilon(3S)": 61.2649615189311,
+     "Upsilon(1S) | Upsilon(2S)": 8.724228345743745,
+     "Upsilon(1S) | Upsilon(3S)": 5.607822956023551,
+     "Upsilon(2S) | Upsilon(3S)": 15.698833069739289
+    },
+    "tangent_dwell": {
+     "J/psi | psi(2S)": 14.157200101719251,
+     "J/psi | Upsilon(1S)": 12.49663440306003,
+     "J/psi | Upsilon(2S)": 6.6375948594382255,
+     "J/psi | Upsilon(3S)": 5.277740153949548,
+     "psi(2S) | Upsilon(1S)": 106.54041209269641,
+     "psi(2S) | Upsilon(2S)": 12.496634542840026,
+     "psi(2S) | Upsilon(3S)": 8.41470358375901,
+     "Upsilon(1S) | Upsilon(2S)": 14.157200281115612,
+     "Upsilon(1S) | Upsilon(3S)": 9.136300782683465,
+     "Upsilon(2S) | Upsilon(3S)": 25.76120873348549
+    },
+    "normal_eigenvalue": {
+     "J/psi | psi(2S)": 8.724228347108086,
+     "J/psi | Upsilon(1S)": 12.496634408873533,
+     "J/psi | Upsilon(2S)": 28.900253660879617,
+     "J/psi | Upsilon(3S)": 10.172859830867097,
+     "psi(2S) | Upsilon(1S)": 5.137561719662404,
+     "psi(2S) | Upsilon(2S)": 12.49663441167287,
+     "psi(2S) | Upsilon(3S)": 61.2649615189311,
+     "Upsilon(1S) | Upsilon(2S)": 8.724228345743745,
+     "Upsilon(1S) | Upsilon(3S)": 5.607822956023551,
+     "Upsilon(2S) | Upsilon(3S)": 15.698833069739289
+    },
+    "normal_dwell": {
+     "J/psi | psi(2S)": 14.157200101719251,
+     "J/psi | Upsilon(1S)": 12.49663440306003,
+     "J/psi | Upsilon(2S)": 6.6375948594382255,
+     "J/psi | Upsilon(3S)": 5.277740153949548,
+     "psi(2S) | Upsilon(1S)": 106.54041209269641,
+     "psi(2S) | Upsilon(2S)": 12.496634542840026,
+     "psi(2S) | Upsilon(3S)": 8.41470358375901,
+     "Upsilon(1S) | Upsilon(2S)": 14.157200281115612,
+     "Upsilon(1S) | Upsilon(3S)": 9.136300782683465,
+     "Upsilon(2S) | Upsilon(3S)": 25.76120873348549
+    },
+    "transverse_eigenvalue": {
+     "J/psi | psi(2S)": 9.57279567672822,
+     "J/psi | Upsilon(1S)": 12.496634408073248,
+     "J/psi | Upsilon(2S)": 40.91461212486939,
+     "J/psi | Upsilon(3S)": 11.516384670979782,
+     "psi(2S) | Upsilon(1S)": 5.4205173117560745,
+     "psi(2S) | Upsilon(2S)": 12.496634415303351,
+     "psi(2S) | Upsilon(3S)": 56.72186749150999,
+     "Upsilon(1S) | Upsilon(2S)": 9.572795672485578,
+     "Upsilon(1S) | Upsilon(3S)": 5.993250930346934,
+     "Upsilon(2S) | Upsilon(3S)": 16.02778305708998
+    },
+    "transverse_dwell": {
+     "J/psi | psi(2S)": 14.157200101719246,
+     "J/psi | Upsilon(1S)": 12.496634403060026,
+     "J/psi | Upsilon(2S)": 6.637594859438222,
+     "J/psi | Upsilon(3S)": 5.277740153949547,
+     "psi(2S) | Upsilon(1S)": 106.54041209269641,
+     "psi(2S) | Upsilon(2S)": 12.49663454284002,
+     "psi(2S) | Upsilon(3S)": 8.41470358375901,
+     "Upsilon(1S) | Upsilon(2S)": 14.157200281115609,
+     "Upsilon(1S) | Upsilon(3S)": 9.136300782683465,
+     "Upsilon(2S) | Upsilon(3S)": 25.76120873348549
+    }
+   },
+   "collective": {
+    "equal_eigenvalue": 10.845999999999027,
+    "equal_dwell": 15.104999999998556,
+    "tangent_eigenvalue": 10.471999999999067,
+    "tangent_dwell": 15.104999999998556,
+    "normal_eigenvalue": 10.471999999999067,
+    "normal_dwell": 15.104999999998556,
+    "transverse_eigenvalue": 11.189999999998989,
+    "transverse_dwell": 15.104999999998556
+   }
+  },
+  "logarithmic": {
+   "states": {
+    "J/psi": {
+     "mass": 3.0739269566844234,
+     "pdg": 3.0969,
+     "mean_radius_fm": 0.3679358620651958,
+     "turning_fm": [
+      0.06457730372201814,
+      0.5224144118151288
+     ],
+     "curvature_max_over_min": 26.465834197903458,
+     "equal_eigenvalue": 0.5822988586263134,
+     "equal_dwell": 1.662670130941263,
+     "tangent_eigenvalue": 0.6413465503549081,
+     "tangent_dwell": 2.0363467156862938,
+     "normal_eigenvalue": 0.6413465503549081,
+     "normal_dwell": 2.0363467156862938,
+     "transverse_eigenvalue": 0.5436645984735615,
+     "transverse_dwell": 1.4399145715087327
+    },
+    "psi(2S)": {
+     "mass": 3.6583737442146647,
+     "pdg": 3.686097,
+     "mean_radius_fm": 0.838212629216521,
+     "turning_fm": [
+      0.05334254957733323,
+      1.1903330272632495
+     ],
+     "curvature_max_over_min": 296.9223395890408,
+     "equal_eigenvalue": 0.2876570407628646,
+     "equal_dwell": 2.4815462574349287,
+     "tangent_eigenvalue": 0.306775453904106,
+     "tangent_dwell": 3.039261051914421,
+     "normal_eigenvalue": 0.306775453904106,
+     "normal_dwell": 3.039261051914421,
+     "transverse_eigenvalue": 0.27629985157627085,
+     "transverse_dwell": 2.1490820996048465
+    },
+    "Upsilon(1S)": {
+     "mass": 9.451626715157062,
+     "pdg": 9.4604,
+     "mean_radius_fm": 0.2034482588387362,
+     "turning_fm": [
+      0.03570769081655386,
+      0.2888663852474559
+     ],
+     "curvature_max_over_min": 26.46583420041492,
+     "equal_eigenvalue": 1.0530865869327148,
+     "equal_dwell": 3.006936364615037,
+     "tangent_eigenvalue": 1.159874246277149,
+     "tangent_dwell": 3.682729891163136,
+     "normal_eigenvalue": 1.159874246277149,
+     "normal_dwell": 3.682729891163136,
+     "transverse_eigenvalue": 0.9832165870767735,
+     "transverse_dwell": 2.6040832793198496
+    },
+    "Upsilon(2S)": {
+     "mass": 10.036073502687303,
+     "pdg": 10.0234,
+     "mean_radius_fm": 0.4634853993223756,
+     "turning_fm": [
+      0.029495490797716212,
+      0.6581885779749054
+     ],
+     "curvature_max_over_min": 296.9223396085382,
+     "equal_eigenvalue": 0.5202273141842515,
+     "equal_dwell": 4.4878725766092895,
+     "tangent_eigenvalue": 0.5548029348448661,
+     "tangent_dwell": 5.496498921661184,
+     "normal_eigenvalue": 0.5548029348448661,
+     "normal_dwell": 5.496498921661184,
+     "transverse_eigenvalue": 0.4996878550732497,
+     "transverse_dwell": 3.8866116602911687
+    },
+    "Upsilon(3S)": {
+     "mass": 10.35907385803629,
+     "pdg": 10.3551,
+     "mean_radius_fm": 0.723853144236325,
+     "turning_fm": [
+      0.027311240421662438,
+      1.0264134864085495
+     ],
+     "curvature_max_over_min": 1114.5807498920585,
+     "equal_eigenvalue": 0.34678053766340444,
+     "equal_dwell": 5.60263725491058,
+     "tangent_eigenvalue": 0.36876435413645614,
+     "tangent_dwell": 6.861801244219184,
+     "normal_eigenvalue": 0.36876435413645614,
+     "normal_dwell": 6.861801244219184,
+     "transverse_eigenvalue": 0.3340939387794231,
+     "transverse_dwell": 4.852026190941674
+    }
+   },
+   "pairs": {
+    "equal_eigenvalue": {
+     "J/psi | psi(2S)": 8.909604002067898,
+     "J/psi | Upsilon(1S)": 10.604587310894573,
+     "J/psi | Upsilon(2S)": 55.74253922471097,
+     "J/psi | Upsilon(3S)": 12.122874755200773,
+     "psi(2S) | Upsilon(1S)": 4.8417416858398745,
+     "psi(2S) | Upsilon(2S)": 10.60458731020966,
+     "psi(2S) | Upsilon(3S)": 33.61372935355572,
+     "Upsilon(1S) | Upsilon(2S)": 8.909604002551363,
+     "Upsilon(1S) | Upsilon(3S)": 5.65650856337137,
+     "Upsilon(2S) | Upsilon(3S)": 15.492091233998105
+    },
+    "equal_dwell": {
+     "J/psi | psi(2S)": 15.69003606512804,
+     "J/psi | Upsilon(1S)": 10.60458731406967,
+     "J/psi | Upsilon(2S)": 6.327771079080247,
+     "J/psi | Upsilon(3S)": 5.172143665614275,
+     "psi(2S) | Upsilon(1S)": 32.71812686715691,
+     "psi(2S) | Upsilon(2S)": 10.604587307729556,
+     "psi(2S) | Upsilon(3S)": 7.715530599197142,
+     "Upsilon(1S) | Upsilon(2S)": 15.690036051249066,
+     "Upsilon(1S) | Upsilon(3S)": 10.096459835071457,
+     "Upsilon(2S) | Upsilon(3S)": 28.320668688503535
+    },
+    "tangent_eigenvalue": {
+     "J/psi | psi(2S)": 8.520105974367393,
+     "J/psi | Upsilon(1S)": 10.604587310817228,
+     "J/psi | Upsilon(2S)": 43.345174720929606,
+     "J/psi | Upsilon(3S)": 11.353537638443244,
+     "psi(2S) | Upsilon(1S)": 4.72437420853112,
+     "psi(2S) | Upsilon(2S)": 10.604587310003435,
+     "psi(2S) | Upsilon(3S)": 34.139995359674835,
+     "Upsilon(1S) | Upsilon(2S)": 8.520105974892704,
+     "Upsilon(1S) | Upsilon(3S)": 5.483144915685342,
+     "Upsilon(2S) | Upsilon(3S)": 15.382803679914897
+    },
+    "tangent_dwell": {
+     "J/psi | psi(2S)": 15.69003606512804,
+     "J/psi | Upsilon(1S)": 10.60458731406967,
+     "J/psi | Upsilon(2S)": 6.3277710790802475,
+     "J/psi | Upsilon(3S)": 5.172143665614275,
+     "psi(2S) | Upsilon(1S)": 32.71812686715691,
+     "psi(2S) | Upsilon(2S)": 10.604587307729556,
+     "psi(2S) | Upsilon(3S)": 7.715530599197142,
+     "Upsilon(1S) | Upsilon(2S)": 15.690036051249066,
+     "Upsilon(1S) | Upsilon(3S)": 10.096459835071457,
+     "Upsilon(2S) | Upsilon(3S)": 28.320668688503535
+    },
+    "normal_eigenvalue": {
+     "J/psi | psi(2S)": 8.520105974367393,
+     "J/psi | Upsilon(1S)": 10.604587310817228,
+     "J/psi | Upsilon(2S)": 43.345174720929606,
+     "J/psi | Upsilon(3S)": 11.353537638443244,
+     "psi(2S) | Upsilon(1S)": 4.72437420853112,
+     "psi(2S) | Upsilon(2S)": 10.604587310003435,
+     "psi(2S) | Upsilon(3S)": 34.139995359674835,
+     "Upsilon(1S) | Upsilon(2S)": 8.520105974892704,
+     "Upsilon(1S) | Upsilon(3S)": 5.483144915685342,
+     "Upsilon(2S) | Upsilon(3S)": 15.382803679914897
+    },
+    "normal_dwell": {
+     "J/psi | psi(2S)": 15.69003606512804,
+     "J/psi | Upsilon(1S)": 10.60458731406967,
+     "J/psi | Upsilon(2S)": 6.3277710790802475,
+     "J/psi | Upsilon(3S)": 5.172143665614275,
+     "psi(2S) | Upsilon(1S)": 32.71812686715691,
+     "psi(2S) | Upsilon(2S)": 10.604587307729556,
+     "psi(2S) | Upsilon(3S)": 7.715530599197142,
+     "Upsilon(1S) | Upsilon(2S)": 15.690036051249066,
+     "Upsilon(1S) | Upsilon(3S)": 10.096459835071457,
+     "Upsilon(2S) | Upsilon(3S)": 28.320668688503535
+    },
+    "transverse_eigenvalue": {
+     "J/psi | psi(2S)": 9.283037831561526,
+     "J/psi | Upsilon(1S)": 10.60458731106349,
+     "J/psi | Upsilon(2S)": 74.4904271714443,
+     "J/psi | Upsilon(3S)": 12.90419462184344,
+     "psi(2S) | Upsilon(1S)": 4.949951766020968,
+     "psi(2S) | Upsilon(2S)": 10.60458731014946,
+     "psi(2S) | Upsilon(3S)": 33.080624175646264,
+     "Upsilon(1S) | Upsilon(2S)": 9.283037832261938,
+     "Upsilon(1S) | Upsilon(3S)": 5.820959118036855,
+     "Upsilon(2S) | Upsilon(3S)": 15.608017082558195
+    },
+    "transverse_dwell": {
+     "J/psi | psi(2S)": 15.69003606512804,
+     "J/psi | Upsilon(1S)": 10.604587314069665,
+     "J/psi | Upsilon(2S)": 6.3277710790802475,
+     "J/psi | Upsilon(3S)": 5.172143665614274,
+     "psi(2S) | Upsilon(1S)": 32.718126867156876,
+     "psi(2S) | Upsilon(2S)": 10.604587307729556,
+     "psi(2S) | Upsilon(3S)": 7.715530599197142,
+     "Upsilon(1S) | Upsilon(2S)": 15.690036051249074,
+     "Upsilon(1S) | Upsilon(3S)": 10.096459835071457,
+     "Upsilon(2S) | Upsilon(3S)": 28.320668688503535
+    }
+   },
+   "collective": {
+    "equal_eigenvalue": 10.1699999999991,
+    "equal_dwell": 10.695999999999042,
+    "tangent_eigenvalue": 9.883999999999132,
+    "tangent_dwell": 10.695999999999042,
+    "normal_eigenvalue": 9.883999999999132,
+    "normal_dwell": 10.695999999999042,
+    "transverse_eigenvalue": 10.426999999999072,
+    "transverse_dwell": 10.695999999999042
+   }
+  }
+ },
+ "collective": {
+  "circle, equal frame": {
+   "levels": [
+    0.816496580927726,
+    1.2909944487358056,
+    2.160246899469287,
+    3.1091263510296048
+   ],
+   "first_pair_k": 13.714392361752124,
+   "pairs": {
+    "0-1": 13.714392361752124,
+    "0-2": 6.457837028323124,
+    "0-3": 4.69920421852915,
+    "1-2": 12.20486949319853,
+    "1-3": 7.148683911755781,
+    "2-3": 17.255844902396042
+   },
+   "second_difference": 0.056664342653501676,
+   "geometric": false
+  },
+  "circle, transverse frame": {
+   "levels": [
+    0.7071067811865476,
+    1.224744871391589,
+    2.1213203435596424,
+    3.082207001484488
+   ],
+   "first_pair_k": 11.438403469520512,
+   "pairs": {
+    "0-1": 11.438403469520512,
+    "0-2": 5.719201734760255,
+    "0-3": 4.267831903895209,
+    "1-2": 11.43840346952051,
+    "1-3": 6.807990522103969,
+    "2-3": 16.817623674783576
+   },
+   "second_difference": 2.220446049250313e-16,
+   "geometric": false
+  },
+  "circle, longitudinal frame": {
+   "levels": [
+    1.0,
+    1.4142135623730951,
+    2.23606797749979,
+    3.1622776601683795
+   ],
+   "first_pair_k": 18.129440567308773,
+   "pairs": {
+    "0-1": 18.129440567308773,
+    "0-2": 7.807925063324685,
+    "0-3": 5.457505415367365,
+    "1-2": 13.714392361752124,
+    "1-3": 7.807925063324685,
+    "2-3": 18.129440567308773
+   },
+   "second_difference": 0.11157177565710485,
+   "geometric": false
+  },
+  "vortex loop (binormal flow)": {
+   "levels": [
+    3.4641016151377544,
+    8.485281374238571,
+    15.491933384829668,
+    24.49489742783178
+   ],
+   "first_pair_k": 7.013424977055179,
+   "pairs": {
+    "0-1": 7.013424977055179,
+    "0-2": 4.194757564049954,
+    "0-3": 3.212243536636325,
+    "1-2": 10.437420653695465,
+    "1-3": 5.926796551376091,
+    "2-3": 13.714392361752124
+   },
+   "second_difference": -0.29389333245105953,
+   "geometric": false
+  },
+  "elastic ring (inextensional)": {
+   "levels": [
+    2.6832815729997477,
+    7.58946638440411,
+    14.552137502179978,
+    23.533936216582084
+   ],
+   "first_pair_k": 6.043146855769592,
+   "pairs": {
+    "0-1": 6.043146855769592,
+    "0-2": 3.7163275888252256,
+    "0-3": 2.8936063092497473,
+    "1-2": 9.651937175555426,
+    "1-3": 5.5520758063901585,
+    "2-3": 13.070755826095068
+   },
+   "second_difference": -0.3887441644968481,
+   "geometric": false
+  },
+  "tension loop / closed string": {
+   "levels": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "first_pair_k": 9.064720283654388,
+   "pairs": {
+    "0-1": 9.064720283654388,
+    "0-2": 5.7192017347602535,
+    "0-3": 4.532360141827194,
+    "1-2": 15.496241677849737,
+    "1-3": 9.064720283654388,
+    "2-3": 21.840725957064034
+   },
+   "second_difference": -0.2876820724517808,
+   "geometric": false
+  },
+  "rotating string (linear trajectory)": {
+   "levels": [
+    1.0,
+    1.4142135623730951,
+    1.7320508075688772,
+    2.0
+   ],
+   "first_pair_k": 18.129440567308773,
+   "pairs": {
+    "0-1": 18.129440567308773,
+    "0-2": 11.43840346952051,
+    "0-3": 9.064720283654388,
+    "1-2": 30.992483355699488,
+    "1-3": 18.129440567308777,
+    "2-3": 43.68145191412802
+   },
+   "second_difference": -0.14384103622589062,
+   "geometric": false
+  },
+  "rigid rotor": {
+   "levels": [
+    1.4142135623730951,
+    2.449489742783178,
+    3.4641016151377544,
+    4.47213595499958
+   ],
+   "first_pair_k": 11.438403469520512,
+   "pairs": {
+    "0-1": 11.438403469520512,
+    "0-2": 7.01342497705518,
+    "0-3": 5.457505415367366,
+    "1-2": 18.129440567308773,
+    "1-3": 10.437420653695462,
+    "2-3": 24.600117984911076
+   },
+   "second_difference": -0.20273255405408186,
+   "geometric": false
+  },
+  "drop surface": {
+   "levels": [
+    2.8284271247461903,
+    5.477225575051661,
+    8.48528137423857,
+    11.832159566199232
+   ],
+   "first_pair_k": 9.50733125909795,
+   "pairs": {
+    "0-1": 9.50733125909795,
+    "0-2": 5.719201734760255,
+    "0-3": 4.390457252000559,
+    "1-2": 14.353877046873164,
+    "1-3": 8.15762346615929,
+    "2-3": 18.89747130304621
+   },
+   "second_difference": -0.2231435513142097,
+   "geometric": false
+  },
+  "bubble surface": {
+   "levels": [
+    3.4641016151377544,
+    6.324555320336759,
+    9.486832980505138,
+    12.96148139681572
+   ],
+   "first_pair_k": 10.437420653695462,
+   "pairs": {
+    "0-1": 10.437420653695462,
+    "0-2": 6.236712380815839,
+    "0-3": 4.7616891354880835,
+    "1-2": 15.496241677849737,
+    "1-3": 8.75653690978635,
+    "2-3": 20.13343564514196
+   },
+   "second_difference": -0.19652129405480356,
+   "geometric": false
+  },
+  "bag, quark levels": {
+   "levels": [
+    2.0427869427384135,
+    3.2039187672675813,
+    3.8115386477795954,
+    5.396016117856196
+   ],
+   "first_pair_k": 13.960783392436056,
+   "pairs": {
+    "0-1": 13.960783392436056,
+    "0-2": 10.07376094638744,
+    "0-3": 6.46853535699158,
+    "1-2": 36.18131782662147,
+    "1-3": 12.053234297376827,
+    "2-3": 18.074452553330417
+   },
+   "second_difference": -0.27640137459295744,
+   "geometric": false
+  },
+  "bag, gluon modes": {
+   "levels": [
+    2.7437072699922695,
+    3.870238580222165,
+    4.493409457909085,
+    5.76345919689455
+   ],
+   "first_pair_k": 18.26474811310495,
+   "pairs": {
+    "0-1": 18.26474811310495,
+    "0-2": 12.737002267656896,
+    "0-3": 8.465305520513821,
+    "1-2": 42.08553443649559,
+    "1-3": 15.778108966071166,
+    "2-3": 25.241168086968063
+   },
+   "second_difference": -0.1947105250707677,
+   "geometric": false
+  }
+ },
+ "sqrt6": {
+  "k": 7.01342497705518,
+  "exact": {
+   "vortex loop (binormal flow)": [
+    "0-1"
+   ],
+   "rigid rotor": [
+    "0-2"
+   ]
+  },
+  "pairs": 72,
+  "within": {
+   "0.002": 2,
+   "0.01": 2,
+   "0.05": 4
+  },
+  "first_pairs_within": {
+   "0.002": 1,
+   "0.01": 1,
+   "0.05": 1
+  },
+  "chance_that_a_random_target_is_hit": {
+   "0.002": 0.09787588504789671,
+   "0.01": 0.46897126197417743,
+   "0.05": 0.9429404414827155
+  },
+  "ellipse_crossings": [
+   {
+    "levels": [
+     0,
+     3
+    ],
+    "eccentricity": 0.8415267164736218
+   },
+   {
+    "levels": [
+     1,
+     4
+    ],
+    "eccentricity": 0.9302665109232737
+   },
+   {
+    "levels": [
+     1,
+     5
+    ],
+    "eccentricity": 0.32858165981071463
+   },
+   {
+    "levels": [
+     1,
+     6
+    ],
+    "eccentricity": 0.32826361852038605
+   },
+   {
+    "levels": [
+     2,
+     7
+    ],
+    "eccentricity": 0.8921120596578529
+   }
+  ],
+  "ellipse_first_pair_max_ratio": 1.581138830084886
+ }
+}

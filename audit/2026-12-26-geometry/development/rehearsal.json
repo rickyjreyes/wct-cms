@@ -1,0 +1,100 @@
+{
+ "files": [
+  "H2",
+  "G2"
+ ],
+ "pairs": 105832,
+ "P2": {
+  "fits": {
+   "d=1": {
+    "chi2": 181.50581331945412,
+    "ndf": 175,
+    "amplitude": 0.00729569268568235,
+    "statistical": 0.005898647653273949,
+    "total": 0.030574401778897885,
+    "z_wave": 0.23862094632110697,
+    "z_exclusion": 3.7843522876112488,
+    "polynomial7_model": 0.3331556631828131
+   },
+   "d=2": {
+    "chi2": 178.8163622278057,
+    "ndf": 174,
+    "amplitude": 0.006550232617980729,
+    "statistical": 0.005897442289778106,
+    "total": 0.030574169253820505,
+    "z_wave": 0.21424073908932853,
+    "z_exclusion": 3.808763090675567,
+    "polynomial7_model": 0.33442665254768167
+   },
+   "d=3": {
+    "chi2": 169.7912635079936,
+    "ndf": 173,
+    "amplitude": 0.007022366327902877,
+    "statistical": 0.005943530257593773,
+    "total": 0.03058309258271525,
+    "z_wave": 0.2296159653870888,
+    "z_exclusion": 3.7922140593997544,
+    "polynomial7_model": 0.33214096114843555
+   },
+   "d=4": {
+    "chi2": 169.49698842250726,
+    "ndf": 172,
+    "amplitude": 0.005142643575816301,
+    "statistical": 0.006541625400806703,
+    "total": 0.03070493222406588,
+    "z_wave": 0.1674859119794964,
+    "z_exclusion": 3.8383851677031084,
+    "polynomial7_model": 0.3307209380734792
+   }
+  },
+  "result": "HISTORICAL SIZE EXCLUDED"
+ },
+ "P3": {
+  "data": 0.31739408150693305,
+  "error": 0.014350325711285562,
+  "conventional_prediction": 0.3364107568899931,
+  "result": "PREDICTED BY CONVENTIONAL PHYSICS"
+ },
+ "P4": {
+  "deviance": {
+   "conventional": 271.90130667240203,
+   "conventional + frozen wave": 270.69104441605475,
+   "conventional + frozen frequency, free phase": 257.3888186977655,
+   "conventional + geometric wave": 265.1139248896842,
+   "polynomial, degree 7": 3315.8882183734313,
+   "spline, 16 intervals": 204.10263152273342,
+   "spline, 24 intervals": 181.45731196421997
+  },
+  "bins": 178,
+  "gain_over_conventional": {
+   "conventional": 0.0,
+   "conventional + frozen wave": 1.2102622563472778,
+   "conventional + frozen frequency, free phase": 14.512487974636542,
+   "conventional + geometric wave": 6.78738178271783,
+   "polynomial, degree 7": -3043.9869117010294,
+   "spline, 16 intervals": 67.79867514966861,
+   "spline, 24 intervals": 90.44399470818206
+  },
+  "control_frequencies": 160,
+  "best_control": 5.3,
+  "control_gain_quantiles": [
+   -3.940199150090052,
+   -0.1492887829008538,
+   2.229475794248714,
+   13.961127972417756,
+   34.31879827060186
+  ],
+  "fraction_of_controls_at_least_as_good": 0.275,
+  "result": "GEOMETRY ADDS NO INFORMATION"
+ },
+ "P5": {
+  "chi2": 23.57996310275268,
+  "ndf": 24,
+  "height_over_background": -0.02162337698529809,
+  "error": 0.014849221098636714,
+  "z": -1.4561960416417599,
+  "yield_over_jpsi": -0.001103493343660051,
+  "yield_over_jpsi_error": 0.0007577917478857715,
+  "result": "NO LINE"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "E1_frequency": {
+  "closest": "out3/out2",
+  "k": 7.01342497705518,
+  "relative": -0.0017650378870854855,
+  "families": 13,
+  "chance_of_one_this_close": 0.028933886753942373,
+  "independent_value_of_turns": false,
+  "turns_that_would_give_it": {
+   "a": {
+    "R": 253.79768471442,
+    "n": 142.7938271911881
+   },
+   "b": {
+    "R": 297.5974876314389,
+    "n": 223.2523079603654
+   },
+   "c": {
+    "R": 259.6757976695078,
+    "n": 149.57575836524396
+   }
+  },
+  "passed": false
+ },
+ "E2_charge": {
+  "predicted_same_sign": 0.0,
+  "measured_same_sign": 0.09912472334467136,
+  "spread": 0.007256808551812881,
+  "sigma": 13.65954780768031,
+  "passed": false
+ },
+ "E3_size": {
+  "largest_possible": 0.007449837654994765,
+  "measured": 0.11428333415779492,
+  "passed": false
+ },
+ "E4_regularity": {
+  "predicted_spacings": [
+   0.8958797346140275,
+   0.601986402162968,
+   0.45814536593707755,
+   0.37096867236468856
+  ],
+  "recorded_spacing": 0.8942984729401615,
+  "periods_in_window": 4.578275247145656,
+  "passed": false
+ },
+ "map_explains_recurrence": false
+}

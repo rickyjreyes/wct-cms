@@ -1,0 +1,100 @@
+{
+ "prescale": {
+  "HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL": 1.0,
+  "HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ": 1.0,
+  "HLT_Mu17_TrkIsoVVL_TkMu8_TrkIsoVVL": 1.0,
+  "HLT_Mu17_TrkIsoVVL_TkMu8_TrkIsoVVL_DZ": 1.0,
+  "HLT_TkMu17_TrkIsoVVL_TkMu8_TrkIsoVVL": 0.0309,
+  "HLT_TkMu17_TrkIsoVVL_TkMu8_TrkIsoVVL_DZ": 1.0,
+  "HLT_Mu17_Mu8": 0.02283,
+  "HLT_Mu17_Mu8_DZ": 0.02243,
+  "HLT_Mu17_Mu8_SameSign": 0.44415,
+  "HLT_Mu17_Mu8_SameSign_DZ": 1.0,
+  "HLT_Mu17_TkMu8_DZ": 0.02635,
+  "HLT_Mu20_Mu10": 0.04579,
+  "HLT_Mu20_Mu10_DZ": 0.04496,
+  "HLT_Mu20_Mu10_SameSign": 0.46303,
+  "HLT_Mu20_Mu10_SameSign_DZ": 1.0,
+  "HLT_Mu27_TkMu8": 0.49531,
+  "HLT_Mu30_TkMu11": 1.0,
+  "HLT_Mu40_TkMu11": 1.0,
+  "HLT_TripleMu_5_3_3": 0.01765,
+  "HLT_TripleMu_12_10_5": 1.0,
+  "HLT_TripleMu_5_3_3_DZ_Mass3p8": 0.0,
+  "HLT_Mu8": 6e-05,
+  "HLT_Mu17": 0.00165,
+  "HLT_Mu20": 0.00189,
+  "HLT_Mu8_TrkIsoVVL": 0.0001,
+  "HLT_Mu17_TrkIsoVVL": 0.00191,
+  "HLT_TkMu17": 0.0002,
+  "HLT_TkMu20": 0.00187,
+  "HLT_DoubleMu8_Mass8_PFHT250": 0.0,
+  "HLT_DoubleMu8_Mass8_PFHT300": 1.0,
+  "HLT_DiMu9_Ele9_CaloIdL_TrackIdL": 1.0,
+  "HLT_DoubleMu18NoFiltersNoVtx": 0.0264,
+  "HLT_L2DoubleMu23_NoVertex": 0.02947,
+  "HLT_TrkMu15_DoubleTrkMu5NoFiltersNoVtx": 0.69541,
+  "HLT_TrkMu17_DoubleTrkMu8NoFiltersNoVtx": 0.69522,
+  "HLT_DoubleMu33NoFiltersNoVtx": 1.0,
+  "HLT_DoubleMu38NoFiltersNoVtx": 1.0,
+  "HLT_DoubleMu23NoFiltersNoVtxDisplaced": 0.40746,
+  "HLT_DoubleMu28NoFiltersNoVtxDisplaced": 0.40893
+ },
+ "reference_events": {
+  "data": 440055,
+  "simulation_weighted": 126.51956959373938
+ },
+ "generated": {
+  "015": 4529975,
+  "020": 30853571,
+  "030": 35474172,
+  "050": 21491325,
+  "080": 22005632,
+  "120": 19772747,
+  "170": 34183334,
+  "300": 29824712
+ },
+ "cross_section_pb": {
+  "015": 2803000.0,
+  "020": 2529000.0,
+  "030": 1367000.0,
+  "050": 377800.0,
+  "080": 88970.0,
+  "120": 21180.0,
+  "170": 7011.0,
+  "300": 620.3
+ },
+ "dy_events": {
+  "dy10": 600000,
+  "dy50": 400000
+ },
+ "data_files": [
+  "G06_full.npz",
+  "G07_full.npz",
+  "G08_full.npz",
+  "G09_full.npz",
+  "G10_full.npz",
+  "G11_full.npz",
+  "H06_full.npz",
+  "H07_full.npz",
+  "H08_full.npz",
+  "H09_full.npz",
+  "H10_full.npz",
+  "H11_full.npz"
+ ],
+ "effective": {
+  "ss": 36594.727380090364,
+  "os_non": 53864.50388607474,
+  "os": 53975.314546805035
+ },
+ "simulated_pairs_per_pb": {
+  "ss": 1053.5103518412054,
+  "os_non": 1598.849494463171,
+  "os": 1698.4945435192685
+ },
+ "data_pairs": {
+  "ss": 2985588,
+  "os_non": 4818748,
+  "os": 7969877
+ }
+}
