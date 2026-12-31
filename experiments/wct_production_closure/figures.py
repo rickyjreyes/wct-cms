@@ -108,11 +108,13 @@ def charged(out):
 def stability(out):
     r = load("verdicts/stability.json")
     fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.5))
-    n = sorted(int(k) for k in r["axial"] if int(k) > 1)
-    a.plot(n, [r["axial"][str(k)] / k for k in n], "-o", color=BLUE, ms=6, mec="white", mew=1, lw=1.8, label="ring")
-    q = [v for k, v in r["G7"].items() if k.startswith("lump") and v["s"] == 1 and v["h"] == .2]
-    a.plot([v["n"] for v in q], [v["per_turn"] for v in q], "s", color=ORANGE, ms=7, mec="white", mew=1, label="lightest state found from a compact start")
-    a.set(xlabel="winding number n", ylabel="energy per turn (F/g)", title="Splitting costs energy")
+    G = [(int(n), v) for n, v in r["refined"]["G7"].items()]             # both on the mesh 0.2: absolute energies move with the mesh, differences much less
+    one = [w["lump"] for w in G[0][1]["compact"] if w["h"] == .2]
+    ring = one + [v["ring"]["0.2"] / n for n, v in G[1:]]
+    a.plot([n for n, _ in G], ring, "-o", color=BLUE, ms=6, mec="white", mew=1, lw=1.8, label="ring")
+    q = [(n, w) for n, v in G if n > 2 for w in v["compact"] if w["h"] == .2]
+    a.plot([n for n, w in q], [w["lump"] / n for n, w in q], "s", color=ORANGE, ms=7, mec="white", mew=1, label="other state, from a compact start")
+    a.set(xlabel="turns n", ylabel="energy per turn (F/g), mesh 0.2", title="Splitting costs energy, other shapes too")
     a.legend()
     for k, col, lab in (("kick10", ORANGE, "10% of the rest energy"), ("kick03", AQUA, "3%"), ("kick01", BLUE, "1%")):
         fine = f"stability/{k}_h.2.json"

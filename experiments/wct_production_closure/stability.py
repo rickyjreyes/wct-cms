@@ -76,6 +76,11 @@ def main(out, case, **o):
             E.append([float(q) for q in e])
             if i > 8 and abs(E[-1][1] + E[-1][0] - E[-6][1] - E[-6][0]) < 2e-5 * E[-1][1]:
                 break
+        for i in range(v("gentle", 0)):                               # weak friction: strong friction holds soft motions back (rate omega^2 / friction)
+            b.run(v("dt", .05), 40, friction=.1)
+            E.append([float(q) for q in b.energies()])
+            if i > 15 and abs(E[-1][1] + E[-1][0] - E[-11][1] - E[-11][0]) < 1e-5 * E[-1][1]:
+                break
         rest = [E[-1][1]]                                             # then momenta removed at every maximum of the kinetic energy, until the energy stands still
         while v("settle", 0) and len(rest) < 1 + v("settle", 0):
             b.relax(12., v("dt", .05))

@@ -60,6 +60,9 @@
 | G1 on the amended meshes, 4 of 6 ratios | failed; passes only with a rule chosen afterwards (Amendment 4) |
 | G2 without charge under Amendment 2 | failed; passes with one finer mesh (Amendment 3) |
 | G6b at h = 0.25 | failed: the lattice ring number and, for the 3% kick, the energy drift beyond the limits |
+| G6b at h = 0.2, 3% kick | failed again: energy drift 1.5 × 10⁻⁴ against 10⁻⁴, and the lattice ring number drifts no less. The 1% kick passes |
+| Sector count on one mesh is safe | wrong: at s = 0.1 the mesh 0.125 hid two negative directions |
+| No negative direction for ten turns at s = 0.3 on mesh 0.1 | predicted, failed; none on mesh 0.075 |
 | Frozen solver with charge | wrong: missing face on the axis (Amendment 1) |
 | Historical √6 map to the CMS residual | unchanged: failed in Protocols C and E |
 

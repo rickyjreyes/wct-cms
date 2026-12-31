@@ -212,6 +212,9 @@ def test_stability_scores_keep_the_frozen_failure():
     for q in r["G6b"].values():
         assert q["passed"] == all(q["conditions"].values())
         assert q["turns"] == [-6] and q["gap"] == 0                    # whole ring, integer ring number at every sample
+    assert r["G6b"]["kick01"]["passed"]
+    k = r["G6b"]["kick03"]                                            # the amended test fails too: energy drift and lattice degree
+    assert not k["passed"] and [a for a, b in k["conditions"].items() if not b] == ["energy", "ratio"]
     assert set(r["G6a"]) == {"mode_in", "mode_out"} and all(q["passed"] for q in {**v["G6a"], **r["G6a"]}.values())
 
 

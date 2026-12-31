@@ -66,6 +66,9 @@ def main(out):
           "| Extrapolation rule of Amendment 2, no charge | `verdicts/amended.json`, G2 | h = 0.2 is too coarse for 20 turns |",
           "| G1 on the amended runs | `verdicts/amended.json`, G1 | it divides by those same uncharged levels |",
           "| G6b, both kicks | `verdicts/stability.json`, G6b; `stability_frozen.json` | a lattice integral used as ring number; time step too long |",
+          "| G6b on the finer mesh, 3% kick | `verdicts/stability.json`, refined | energy drift 1.5 × 10⁻⁴ (integrator step), and the two meshes got different kicks |",
+          "| Prediction: no negative direction at s = 0.3, ten turns | `stability/full_n10_s.3_e.json` | mesh 0.1 is too coarse next to the boundary; none on 0.075 |",
+          "| Sector count at s = 0.1 | `stability/full_n10_s.1_*.json` | mesh 0.125 hid the two-wave direction, see `boundary/low_n10_m.1.json` |",
           f"| First G5 score for 10 turns with charge | `verdicts/stability_frozen.json` ({'incomplete' if not all(v['passed'] for v in was.values()) else 'complete'} there) | sectors 129 to 192 had not been counted yet |",
           "| One turn at s = 0.3, h = 0.2 | `stability/lump1_s.3.json` | unwound through the mesh; void |", "",
           "No test was dropped. Every number above is recomputed from stored runs by the test suite."]

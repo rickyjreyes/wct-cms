@@ -29,7 +29,9 @@ This is a statement about the mesh. In a finite-dimensional system a strict mini
 
 @@FULL@@
 
-At s = 0.3 the rings with six and ten turns have one or two negative directions on coarser meshes and none on the finest. They are stable in the limit of a fine mesh; a coarse mesh softens the oval 2⁺. For ten turns I had predicted none already at h = 0.1. That prediction failed and is recorded in [Amendment 5](PROTOCOL_G_AMENDMENT_5.md). At s = 0.1 the ten-turn ring has negative directions with three to six waves in both planes, as the negative bending stiffness demands.
+At s = 0.3 the rings with six and ten turns have one or two negative directions on coarser meshes and none on the finest. They are stable in the limit of a fine mesh; a coarse mesh softens the oval 2⁺. For ten turns I had predicted none already at h = 0.1. That prediction failed and is recorded in [Amendment 5](PROTOCOL_G_AMENDMENT_5.md). At s = 0.1 the ten-turn ring is unstable, as the negative bending stiffness demands. The count finds negative directions with three to six waves in both planes. **It missed two waves:** on finer meshes they are negative too (section 3.3), and the mesh of 0.125 had hidden them.
+
+So a count on one mesh can err both ways. @@FINE@@
 
 ## 3.3 Where rings buckle: the admissible region
 
@@ -68,9 +70,16 @@ No symmetry imposed. Hidden gauge field included, photon left out (below 1% of t
 
 **G6b fails and stays failed.** Two reasons, found afterwards ([Amendment 4](PROTOCOL_G_AMENDMENT_4.md)): the "ring number" was a lattice integral that is not an integer and moves with the ring, and the time step was too long for the 3% kick.
 
-### As amended (mesh 0.2, half the step, integer ring number)
+### As amended (mesh 0.2, step 0.03 instead of 0.05, integer ring number)
 
 @@G6R@@
+
+**G6b passes for the 1% kick and fails again for the 3% kick.** The ring stays whole in both, with ring number −6 at every sample. What fails after the 3% kick:
+
+- **Energy** drifts by more than the 10⁻⁴ allowed. @@DIAG@@
+- **The lattice ring number** did not drift less on the finer mesh. That condition was badly designed: the kick is drawn site by site, so the two meshes show two different motions.
+
+Neither says that the ring breaks. Still, the test is not passed, and there is no third version of it ([Amendment 5](PROTOCOL_G_AMENDMENT_5.md)).
 
 ### Box and wall
 
