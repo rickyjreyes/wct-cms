@@ -133,17 +133,20 @@ def boundary(out):
     a.text(.0013, .255, "large rings stiff (B > 0)", fontsize=8)
     a.text(.0013, .155, "large rings buckle (B < 0)", fontsize=8)
     a.set(xscale="log", ylim=(.14, .27), xlabel="m₂, mass term", ylabel="s where the bending stiffness vanishes", title="Boundary for large rings")
-    for (n, col, mk) in ((6, ORANGE, "s"), (10, BLUE, "o"), (20, AQUA, "^")):
-        f = A / f"boundary/n{n}_m.1.json"
-        if f.exists():
-            r = json.loads(f.read_text())["rows"]
-            y = [min(v["limit"][k] / abs(v["thin"][k]) * abs(v["B"]) for k in v["limit"]) for v in r]
-            b.plot([v["s"] for v in r], y, "-" + mk, color=col, lw=1.6, ms=6, mec="white", mew=1, label=f"{n} turns")
-    s = [.1, .15, .2, .25, .3]
+    for d in load("boundary/summary.json"):
+        if d["m2"] != .1:
+            continue
+        col, mk = {4: (INK, "D"), 6: (ORANGE, "s"), 10: (BLUE, "o"), 20: (AQUA, "^")}[d["n"]]
+        a_p = {"2+": 7.2, "2-": 12., "3+": 72., "3-": 57.6, "4-": 240., "4+": 3600 / 17}
+        r = [v for v in d["rows"] if v["s"] >= .19]
+        unit = [next(q["thin"]["2+"] for f in ("", "fine_") if (A / f"boundary/{f}n{d['n']}_m.1.json").exists() for q in load(f"boundary/{f}n{d['n']}_m.1.json")["rows"] if q["s"] == v["s"]) / 7.2 / v["B"] for v in r]
+        y = [min(v["levels"][k][0] / (a_p[k] * u) for k in a_p) for v, u in zip(r, unit)]
+        b.plot([v["s"] for v in r], y, "-" + mk, color=col, lw=1.6, ms=6, mec="white", mew=1, label=f"{d['n']} turns")
+    s = [.2, .25, .3, .4]
     q = {(v["s"], v["m2"], v["mesh"], v["box"]): v["B"] for v in load("theory/stiffness.json")}
-    b.plot(s, [q[.1, .1, 300, 5.], q[.15, .1, 200, 12.], q[.2, .1, 200, 12.], q[.25, .1, 200, 12.], .597], color=INK, lw=1.2, ls=(0, (4, 3)), label="infinite ring: B")
+    b.plot(s, [q[.2, .1, 200, 12.], q[.25, .1, 200, 12.], .597, 1.117], color=INK, lw=1.2, ls=(0, (4, 3)), label="infinite ring")
     b.axhline(0, color=SOFT, lw=1)
-    b.set(xlabel="s (m₂ = 0.1)", ylabel="softest level, as a bending stiffness", title="Solved rings")
+    b.set(xlabel="s (m₂ = 0.1)", ylabel="softest level, as a bending stiffness", title="Solved rings, m₂ = 0.1: below zero they buckle")
     b.legend()
     save(fig, out, "boundary")
 

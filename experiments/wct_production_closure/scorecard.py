@@ -30,7 +30,7 @@ def main(out):
     charged, neutral = ([v for k, v in am["G2"].items() if k.startswith("x=0") == z] for z in (False, True))
     rc, rn = ([v for k, v in re["G2"].items() if k.startswith("x=0") == z] for z in (False, True))
     R = st["refined"]
-    lumps = [w["difference"] for q in R["G7"].values() for w in q["compact"] if w["difference"] is not None and w["at_rest"]]
+    lumps = [w["difference"] for n, q in R["G7"].items() for w in q["compact"] if int(n) > 2 and w["difference"] is not None and w["at_rest"]]
     T = ["# 6. Scorecard of Protocol G", "",
          "Written by `scorecard.py` from the stored verdicts. Each column is scored on its own. **A pass on the right does not undo a failure further left.**", "",
          "- **Frozen:** settings and rules of [Protocol G](PROTOCOL_G.md), fixed before any run.",
@@ -47,7 +47,7 @@ def main(out):
          f"| G6a | vibration in time evolution within 8% of the linear value | {count(st['G6a'].values())} | – | {count(R['G6a'].values())} (finer mesh) |",
          f"| G6b | kicked ring stays whole, ring number and energy conserved | {count(st['G6b'].values())} | – | {count(R['G6b'].values())} (finer mesh, integer ring number) |",
          "| G6c | strong disturbance | recorded, no prediction | – | – |",
-         f"| G7 | compact lumps against rings, n = 1 to 6 | recorded, no prediction | – | every compact state at rest lies above the ring, by {100 * min(lumps):.1f} to {100 * max(lumps):.1f}% |", ""]
+         f"| G7 | compact lumps against rings, n = 1 to 6 | recorded, no prediction | – | n = 1, 2: a compact start ends in the ring itself. n = 3 to 6: every other state at rest lies above the ring, by {100 * min(lumps):.1f} to {100 * max(lumps):.1f}% |", ""]
     if "holdout" in re:
         h = re["holdout"]
         T += ["## Holdout: 17 turns at x = 2", "",

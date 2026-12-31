@@ -2,9 +2,11 @@
 
 omega^2 of the levels with two, three and four waves at three meshes, line in h^2. Negative: the ring at rest is a saddle and buckles.
 python boundary_rings.py out.json n m2 s1,s2,... [factor on all three meshes]
+python boundary_rings.py summary folder                       # limits with errors and the s where the first level crosses zero -> folder/summary.json
 """
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.sparse.linalg import LinearOperator, eigsh
@@ -45,5 +47,42 @@ def main(out, n, m2, ss, finer=1.):
         json.dump(dict(n=n, m2=m2, rows=rows), open(out, "w"), indent=1)
 
 
+def limits(row):
+    """Limit h -> 0 of every level: line through three meshes; error: distance to the line through the two finest."""
+    x = np.array([m["h"] for m in row["meshes"]]) ** 2
+    out = {}
+    for k in LEVELS:
+        y = [m[k] for m in row["meshes"]]
+        a, b = np.polyfit(x, y, 1)[1], np.polyfit(x[-2:], y[-2:], 1)[1]
+        out[k] = (float(a), float(abs(a - b)))
+    return out
+
+
+def summary(folder):
+    out, best = [], {}
+    for f in sorted(Path(folder).glob("*_m*.json"), key=lambda f: f.name.startswith("fine")):                            # finer meshes replace the coarser ones
+        d = json.loads(f.read_text())
+        for r in d["rows"]:
+            best[d["n"], d["m2"], r["s"]] = dict(s=r["s"], B=r["B"], h=[m["h"] for m in r["meshes"]], levels=limits(r), finest={k: r["meshes"][-1][k] for k in LEVELS})
+    for n, m2 in sorted({k[:2] for k in best}):
+        rows = [best[k] for k in sorted(best) if k[:2] == (n, m2)]
+        cross = None
+        for a, b in zip(rows, rows[1:]):
+            low = min(LEVELS, key=lambda k: a["levels"][k][0])        # the level that is still negative at the smaller s
+            (u, du), (v, dv) = a["levels"][low], b["levels"][low]
+            if u < 0 <= v and all(q[0] > 0 for q in b["levels"].values()):
+                w = b["s"] - a["s"]
+                cross = dict(level=low, s=a["s"] - u * w / (v - u), error=w * (abs(v) * du + abs(u) * dv) / (v - u) ** 2, between=[a["s"], b["s"]])
+        out.append(dict(n=n, m2=m2, rows=rows, crossing=cross))
+    (Path(folder) / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[1] == "summary":
+        for d in summary(sys.argv[2]):
+            print(d["n"], d["m2"], d["crossing"])
+            for r in d["rows"]:
+                print("   s", r["s"], "B %+.3f" % r["B"], {k: "%.3f +- %.3f" % (1e3 * a, 1e3 * b) for k, (a, b) in r["levels"].items()})
+    else:
+        main(*sys.argv[1:])

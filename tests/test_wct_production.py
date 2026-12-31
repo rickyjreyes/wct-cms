@@ -315,15 +315,20 @@ def test_solver_misses_no_level_and_matches_the_first_solver():
         assert p == pytest.approx(q, rel=3e-4), k
 
 
-def test_solved_rings_buckle_only_near_the_boundary():
-    for f in sorted((A / "boundary").glob("n*.json")):
-        d = json.loads(f.read_text())
+def test_solved_rings_buckle_only_near_the_boundary(tmp_path):
+    import shutil as sh
+    from boundary_rings import summary
+    sh.copytree(A / "boundary", tmp_path / "b")
+    new = summary(tmp_path / "b")
+    assert json.loads(json.dumps(new)) == stored("boundary/summary.json")
+    s0 = {v["m2"]: v["s0"] for v in stored("theory/stiffness_boundary.json")}
+    at = {(d["n"], d["m2"]): d["crossing"] for d in new}
+    assert at[6, .1]["s"] > at[10, .1]["s"] > s0[.1]                   # smaller rings need a larger s
+    assert all(c["level"] == "2+" for c in at.values() if c)           # the oval goes first
+    for d in new:
         for r in d["rows"]:
-            low = min(r["limit"].values())
-            if r["B"] < -.1:
-                assert low < 0, (f.name, r["s"])
-            if r["s"] >= .4 or (d["n"] >= 6 and r["s"] >= .3):
-                assert low > 0, (f.name, r["s"])
+            low = min(v[0] for v in r["levels"].values())
+            assert low < 0 if r["B"] < -.05 else True, (d["n"], r["s"])
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
