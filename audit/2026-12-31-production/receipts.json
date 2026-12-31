@@ -1,0 +1,1332 @@
+{
+ "date": "2026-12-31",
+ "frozen_run": {
+  "G1": {
+   "x=1 2-": false,
+   "x=1 3-": false,
+   "x=1 3+": false,
+   "x=3 2-": false,
+   "x=3 3-": false,
+   "x=3 3+": false
+  },
+  "G2": {
+   "x=0": {
+    "r+": false,
+    "r-": false
+   },
+   "x=1": {
+    "r+": false,
+    "r-": false
+   },
+   "x=3": {
+    "r+": false,
+    "r-": false
+   }
+  },
+  "note": "failed at the frozen mesh; kept"
+ },
+ "amended_run": {
+  "G1": {
+   "x=1 2-": {
+    "extrapolated": 0.8917830881896655,
+    "passed": false,
+    "change_passed": null
+   },
+   "x=1 3-": {
+    "extrapolated": 0.9443292325148664,
+    "passed": false,
+    "change_passed": null
+   },
+   "x=1 3+": {
+    "extrapolated": 0.9453894137750796,
+    "passed": false,
+    "change_passed": null
+   },
+   "x=3 2-": {
+    "extrapolated": 0.8979102134373805,
+    "passed": false,
+    "change_passed": null
+   },
+   "x=3 3-": {
+    "extrapolated": 0.9509341030623074,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=3 3+": {
+    "extrapolated": 0.9511739584240175,
+    "passed": true,
+    "change_passed": null
+   }
+  },
+  "G1b": {
+   "x=1 2+": {
+    "extrapolated": 0.9973965556397396,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=1 2-": {
+    "extrapolated": 1.0016134603441127,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=1 3-": {
+    "extrapolated": 0.9961550585590997,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=1 3+": {
+    "extrapolated": 0.9975208073092228,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=3 2+": {
+    "extrapolated": 0.9950013970654722,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=3 2-": {
+    "extrapolated": 0.9990272409034916,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=3 3-": {
+    "extrapolated": 0.9933591088815322,
+    "passed": true,
+    "change_passed": null
+   },
+   "x=3 3+": {
+    "extrapolated": 0.9948943772910599,
+    "passed": true,
+    "change_passed": null
+   }
+  },
+  "G2": {
+   "x=0 r+": {
+    "extrapolated": 0.023573548336000814,
+    "passed": false,
+    "change_passed": null
+   },
+   "x=0 r-": {
+    "extrapolated": 0.02142533588308381,
+    "passed": false,
+    "change_passed": null
+   },
+   "x=1 r+": {
+    "extrapolated": 0.014165518400080459,
+    "passed": true,
+    "change_passed": true
+   },
+   "x=1 r-": {
+    "extrapolated": 0.01211572773427158,
+    "passed": true,
+    "change_passed": true
+   },
+   "x=3 r+": {
+    "extrapolated": 0.004201407193575349,
+    "passed": true,
+    "change_passed": true
+   },
+   "x=3 r-": {
+    "extrapolated": 0.0027459864521001552,
+    "passed": true,
+    "change_passed": true
+   }
+  },
+  "G3": {
+   "0-": {
+    "extrapolated": -2.234631258488078e-07,
+    "passed": true,
+    "change_passed": null
+   },
+   "0+": {
+    "extrapolated": 1.3545134533457344e-06,
+    "passed": true,
+    "change_passed": null
+   },
+   "1-": {
+    "extrapolated": 4.887552786911266e-07,
+    "passed": true,
+    "change_passed": null
+   },
+   "1+": {
+    "extrapolated": 6.040755498935474e-07,
+    "passed": true,
+    "change_passed": null
+   }
+  },
+  "G4": {
+   "2-": {
+    "extrapolated": 0.9646705363335522,
+    "passed": true,
+    "change_passed": null
+   },
+   "3-": {
+    "extrapolated": 0.9722292372192766,
+    "passed": true,
+    "change_passed": null
+   },
+   "3+": {
+    "extrapolated": 0.9737232737889622,
+    "passed": true,
+    "change_passed": null
+   }
+  }
+ },
+ "refined_run": {
+  "status": "retrospective: the rule was chosen after these runs had been seen",
+  "G1": {
+   "x=1 2-": true,
+   "x=1 3-": true,
+   "x=1 3+": true,
+   "x=3 2-": true,
+   "x=3 3-": true,
+   "x=3 3+": true
+  },
+  "G1b": {
+   "x=1 2-": true,
+   "x=1 2+": true,
+   "x=1 3-": true,
+   "x=1 3+": true,
+   "x=3 2-": true,
+   "x=3 2+": true,
+   "x=3 3-": true,
+   "x=3 3+": true
+  },
+  "G2": {
+   "x=0 r+": true,
+   "x=0 r-": true,
+   "x=1 r+": true,
+   "x=1 r-": true,
+   "x=3 r+": true,
+   "x=3 r-": true
+  }
+ },
+ "holdout_prospective": {
+  "shift 2-": true,
+  "shift 2+": true,
+  "shift 3-": true,
+  "shift 3+": true,
+  "r+": true,
+  "r-": true,
+  "r+ x=0": true,
+  "r- x=0": true
+ },
+ "stability": {
+  "frozen": {
+   "G5": {
+    "n=6 x=0 even": true,
+    "n=6 x=0 odd": true,
+    "n=10 x=0 even": true,
+    "n=10 x=0 odd": true,
+    "n=6 x=1 even": true,
+    "n=6 x=1 odd": true,
+    "n=10 x=1 even": true,
+    "n=10 x=1 odd": true
+   },
+   "G6a": {
+    "mode_in": true,
+    "mode_out": true
+   },
+   "G6b": {
+    "kick01": false,
+    "kick03": false
+   }
+  },
+  "first_scoring": {
+   "G5": {
+    "n=6 x=0 even": true,
+    "n=6 x=0 odd": true,
+    "n=10 x=0 even": true,
+    "n=10 x=0 odd": true,
+    "n=6 x=1 even": true,
+    "n=6 x=1 odd": true,
+    "n=10 x=1 even": false,
+    "n=10 x=1 odd": false
+   },
+   "G6a": {
+    "mode_in": true,
+    "mode_out": true
+   },
+   "G6b": {
+    "kick01": false,
+    "kick03": false
+   }
+  },
+  "refined": {
+   "G6b": {
+    "kick01": true,
+    "kick03": false
+   },
+   "G6a": {
+    "mode_in": true,
+    "mode_out": true
+   }
+  },
+  "box": {
+   "vibration": {
+    "h": 0.25,
+    "reached": 300.0,
+    "added": 0.004052467221775764,
+    "energy_change_max": 0.0003700232182588664,
+    "degree_change": 0.028790467570858347,
+    "turns": [
+     -6
+    ],
+    "gap": 0,
+    "gauss": 2.565773842090613e-06,
+    "radius": [
+     3.662345066719709,
+     3.812083659926186
+    ],
+    "omega": 0.06403684874653402,
+    "small_box": 0.06406949608137667,
+    "change": -0.0005095612864066679
+   },
+   "absorbing wall, displaced by 30%": {
+    "h": 0.25,
+    "reached": 300.0,
+    "added": 0.08472792600960886,
+    "energy_change_max": 0.07455371116143175,
+    "degree_change": 0.18868265152359154,
+    "turns": [
+     -6
+    ],
+    "gap": 0,
+    "gauss": 0.052941716887564605,
+    "radius": [
+     3.2395379123233,
+     4.1664343999216875
+    ],
+    "omega": 0.06294597764456845,
+    "hard_wall": 0.06380589766913118
+   }
+  },
+  "sectors_at_other_couplings": {
+   "full_n10_m10_e": {
+    "n": 10,
+    "s": 1.0,
+    "m2": 10.0,
+    "h": 0.1,
+    "B": 3.560089977962597,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_m10_o": {
+    "n": 10,
+    "s": 1.0,
+    "m2": 10.0,
+    "h": 0.1,
+    "B": 3.560089977962597,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_s.1_e": {
+    "n": 10,
+    "s": 0.1,
+    "m2": 0.1,
+    "h": 0.125,
+    "B": -0.8284003329605603,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    }
+   },
+   "full_n10_s.1_o": {
+    "n": 10,
+    "s": 0.1,
+    "m2": 0.1,
+    "h": 0.125,
+    "B": -0.8284003329605603,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    }
+   },
+   "full_n10_s.3_e": {
+    "n": 10,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.1,
+    "B": 0.5965402700202715,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {
+     "2": 1
+    }
+   },
+   "full_n10_s.3_e_h.075": {
+    "n": 10,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.075,
+    "B": 0.5965402700202715,
+    "p0": 128,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_s.3_o": {
+    "n": 10,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.1,
+    "B": 0.5965402700202715,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_s10_e": {
+    "n": 10,
+    "s": 10.0,
+    "m2": 0.1,
+    "h": 0.2,
+    "B": 21.322418337975975,
+    "p0": 192,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_s10_o": {
+    "n": 10,
+    "s": 10.0,
+    "m2": 0.1,
+    "h": 0.2,
+    "B": 21.322418337975975,
+    "p0": 192,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_s3_m3_e": {
+    "n": 10,
+    "s": 3.0,
+    "m2": 3.0,
+    "h": 0.2,
+    "B": 7.953337533548747,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n10_s3_m3_o": {
+    "n": 10,
+    "s": 3.0,
+    "m2": 3.0,
+    "h": 0.2,
+    "B": 7.953337533548747,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_m1_e": {
+    "n": 6,
+    "s": 1.0,
+    "m2": 1.0,
+    "h": 0.2,
+    "B": 3.905034946274569,
+    "p0": 48,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_m1_o": {
+    "n": 6,
+    "s": 1.0,
+    "m2": 1.0,
+    "h": 0.2,
+    "B": 3.905034946274569,
+    "p0": 48,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s.3_e": {
+    "n": 6,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.2,
+    "B": 0.5965402700202715,
+    "p0": 48,
+    "every_sector": true,
+    "negative": {
+     "1": 1,
+     "2": 1
+    }
+   },
+   "full_n6_s.3_e_h.1": {
+    "n": 6,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.1,
+    "B": 0.5965402700202715,
+    "p0": 96,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s.3_e_h.125": {
+    "n": 6,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.125,
+    "B": 0.5965402700202715,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {
+     "2": 1
+    }
+   },
+   "full_n6_s.3_o": {
+    "n": 6,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.2,
+    "B": 0.5965402700202715,
+    "p0": 48,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s.3_o_h.125": {
+    "n": 6,
+    "s": 0.3,
+    "m2": 0.1,
+    "h": 0.125,
+    "B": 0.5965402700202715,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s1.8_e": {
+    "n": 6,
+    "s": 1.8,
+    "m2": 0.9,
+    "h": 0.2,
+    "B": 6.300052569562454,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s1.8_o": {
+    "n": 6,
+    "s": 1.8,
+    "m2": 0.9,
+    "h": 0.2,
+    "B": 6.300052569562454,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s3_e": {
+    "n": 6,
+    "s": 3.0,
+    "m2": 0.1,
+    "h": 0.25,
+    "B": 8.787557746349936,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {}
+   },
+   "full_n6_s3_o": {
+    "n": 6,
+    "s": 3.0,
+    "m2": 0.1,
+    "h": 0.25,
+    "B": 8.787557746349936,
+    "p0": 64,
+    "every_sector": true,
+    "negative": {}
+   }
+  },
+  "compact_against_ring": {
+   "1": [
+    {
+     "run": "lump1_h.16",
+     "h": 0.16,
+     "lump": 112.71174205075819,
+     "kinetic": 0.0,
+     "turns": [
+      -1,
+      -1
+     ],
+     "at_rest": true,
+     "moments": [
+      0.6856341417560677,
+      1.4850050635846188,
+      1.485005065415885
+     ],
+     "ring": null,
+     "difference": null
+    },
+    {
+     "run": "lump1_h.2",
+     "h": 0.2,
+     "lump": 111.81971522714866,
+     "kinetic": 0.0,
+     "turns": [
+      -1,
+      -1
+     ],
+     "at_rest": true,
+     "moments": [
+      0.6829655787281868,
+      1.4726835633323714,
+      1.4726835640183074
+     ],
+     "ring": null,
+     "difference": null
+    },
+    {
+     "run": "lump1_h.25",
+     "h": 0.25,
+     "lump": 110.47685628367053,
+     "kinetic": 1.1190475342482402e-06,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      0.7166715307181566,
+      1.5180776130174911,
+      1.5180777338854174
+     ],
+     "ring": null,
+     "difference": null
+    }
+   ],
+   "2": [
+    {
+     "run": "lump2_h.2",
+     "h": 0.2,
+     "lump": 203.2657484604251,
+     "kinetic": 0.0,
+     "turns": [
+      -2,
+      -2
+     ],
+     "at_rest": true,
+     "moments": [
+      0.6722637473222841,
+      2.6755567493614305,
+      2.6755567494989054
+     ],
+     "ring": 203.3499380054372,
+     "difference": -0.00041401313340871937
+    },
+    {
+     "run": "lump2_h.25",
+     "h": 0.25,
+     "lump": 201.21376521869053,
+     "kinetic": 2.476147597773455e-06,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      0.6290118039595471,
+      2.486319223777036,
+      2.4863192387248283
+     ],
+     "ring": 201.234905305367,
+     "difference": -0.00010505178832864726
+    }
+   ],
+   "3": [
+    {
+     "run": "lump3_h.16",
+     "h": 0.16,
+     "lump": 302.9996872896454,
+     "kinetic": 0.00014021500499351625,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      1.5948094654042455,
+      4.200059891359422,
+      4.200060201328224
+     ],
+     "ring": 300.5658031384604,
+     "difference": 0.008097674871095695
+    },
+    {
+     "run": "lump3_h.2",
+     "h": 0.2,
+     "lump": 300.9503205447364,
+     "kinetic": 8.696424819616607e-05,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      1.581264151221946,
+      4.157463188204643,
+      4.157463250970752
+     ],
+     "ring": 298.74807065120746,
+     "difference": 0.007371595367054784
+    },
+    {
+     "run": "lump3_h.25",
+     "h": 0.25,
+     "lump": 297.241150993958,
+     "kinetic": 2.605410937651351e-05,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      1.4064138671286606,
+      3.963357408386986,
+      3.9633583323126094
+     ],
+     "ring": 295.75115255197693,
+     "difference": 0.0050380139827830295
+    }
+   ],
+   "4": [
+    {
+     "run": "lump4_h.2",
+     "h": 0.2,
+     "lump": 440.4259061236882,
+     "kinetic": 4.409536903380054e-05,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      4.102533579024831,
+      4.102533648627522,
+      4.1025341858022975
+     ],
+     "ring": 395.37079636001295,
+     "difference": 0.11395659512153089
+    },
+    {
+     "run": "lump4_h.25",
+     "h": 0.25,
+     "lump": 434.5317522248919,
+     "kinetic": 9.150828068167369e-06,
+     "turns": null,
+     "at_rest": true,
+     "moments": [
+      3.9655075870826195,
+      3.965507663116297,
+      3.9655079084984544
+     ],
+     "ring": 391.46168290736017,
+     "difference": 0.11002371674707256
+    }
+   ],
+   "5": [
+    {
+     "run": "lump5_h.2_gentle",
+     "h": 0.2,
+     "lump": 523.671022098859,
+     "kinetic": 0.0,
+     "turns": [
+      -5,
+      -5
+     ],
+     "at_rest": true,
+     "moments": [
+      5.423737060189254,
+      5.423737843612361,
+      11.933255742801872
+     ],
+     "ring": 492.49264345970613,
+     "difference": 0.06330729819663539
+    },
+    {
+     "run": "lump5_h.25",
+     "h": 0.25,
+     "lump": 519.0649882152255,
+     "kinetic": 0.010851433352815477,
+     "turns": null,
+     "at_rest": false,
+     "moments": [
+      5.524568340947647,
+      5.524569295815073,
+      9.445474095466185
+     ],
+     "ring": 487.68539101608604,
+     "difference": 0.06434393520330906
+    },
+    {
+     "run": "lump5_h.25_gentle",
+     "h": 0.25,
+     "lump": 517.5815201952372,
+     "kinetic": 0.0,
+     "turns": [
+      -5,
+      -5
+     ],
+     "at_rest": true,
+     "moments": [
+      5.49827848290661,
+      5.498279110426773,
+      12.459849130235623
+     ],
+     "ring": 487.68539101608604,
+     "difference": 0.061302080664878966
+    }
+   ],
+   "6": [
+    {
+     "run": "lump6_h.2_gentle",
+     "h": 0.2,
+     "lump": 617.5901668247003,
+     "kinetic": 0.0,
+     "turns": [
+      -6,
+      -6
+     ],
+     "at_rest": true,
+     "moments": [
+      6.500900590941919,
+      6.500901062825167,
+      13.224929889971277
+     ],
+     "ring": 589.8716260459629,
+     "difference": 0.04699080198947825
+    },
+    {
+     "run": "lump6_h.25",
+     "h": 0.25,
+     "lump": 612.3002184977245,
+     "kinetic": 0.009961973833784962,
+     "turns": null,
+     "at_rest": false,
+     "moments": [
+      6.665563798439263,
+      6.665564546958278,
+      9.89323786866112
+     ],
+     "ring": 584.1862851515438,
+     "difference": 0.04812494586189686
+    },
+    {
+     "run": "lump6_h.25_gentle",
+     "h": 0.25,
+     "lump": 610.5001574893818,
+     "kinetic": 0.0,
+     "turns": [
+      -6,
+      -6
+     ],
+     "at_rest": true,
+     "moments": [
+      6.656004243446009,
+      6.6560050015860766,
+      13.824948339633458
+     ],
+     "ring": 584.1862851515438,
+     "difference": 0.045043632496459374
+    }
+   ]
+  },
+  "void": [
+   "stability/lump1_s.3.json (unwound through the mesh)"
+  ]
+ },
+ "stiffness_boundary": {
+  "0.001": 0.20468030155255268,
+  "0.01": 0.20452428024544267,
+  "0.03": 0.20418334247441697,
+  "0.1": 0.20304895926256594,
+  "0.3": 0.20023343347184216,
+  "1.0": 0.19351193918640802,
+  "3.0": 0.18494569429447727,
+  "10.0": 0.1796773596592124,
+  "30.0": 0.18590063823431932
+ },
+ "independent_checks": {
+  "field_coefficients": 7.228418843233136e-14,
+  "gauge_leak_compton": 6.8903026747863176e-15,
+  "cutoff": 5.062616992290714e-14,
+  "cross_sections": 1.9984014443252818e-15
+ },
+ "mathematical": {
+  "form_identity": "0",
+  "squares": [
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "lean": {
+   "version": "4.23.0",
+   "theorems": 17,
+   "errors": 0,
+   "sorry": false
+  },
+  "rules": {
+   "3+": [
+    "66/5",
+    "-12"
+   ],
+   "3-": [
+    "48/5",
+    "-8"
+   ],
+   "4-": [
+    "1884/35",
+    "-1184/21"
+   ],
+   "4+": [
+    "3936/85",
+    "-812/17"
+   ],
+   "5+": [
+    "15454/105",
+    "-10204/63"
+   ],
+   "5-": [
+    "12240/91",
+    "-13400/91"
+   ],
+   "6-": [
+    "124969/385",
+    "-84544/231"
+   ],
+   "6+": [
+    "395712/1295",
+    "-89029/259"
+   ]
+  }
+ },
+ "production": {
+  "unitarity": {
+   "0.0": 7.089815403622064,
+   "0.01": 7.9911523585237925,
+   "0.03": 9.780969758287618,
+   "0.1": 7.525216933284381,
+   "0.3": 5.288736942038065,
+   "1.0": 3.724405222062554,
+   "3.0": 2.7581559890983534,
+   "10.0": 2.0090166255593203
+  },
+  "proved": "2 M_n >= n E_U, hence M_n > n m / 2",
+  "sampled_only": [
+   {
+    "k": 1.0,
+    "sampled": 3.5528793253503617,
+    "rate_below_cutoff": 0.0
+   },
+   {
+    "k": 2.0,
+    "sampled": 3.9176955328382737,
+    "rate_below_cutoff": 0.0
+   },
+   {
+    "k": 2.5,
+    "sampled": 4.268378922873375,
+    "rate_below_cutoff": 0.2526722941059018
+   },
+   {
+    "k": 3.0,
+    "sampled": 4.998784139873377,
+    "rate_below_cutoff": 0.584179875330221
+   },
+   {
+    "k": 4.0,
+    "sampled": 6.596690048124178,
+    "rate_below_cutoff": 0.8880037270036761
+   },
+   {
+    "k": 5.0,
+    "sampled": 7.493731684085029,
+    "rate_below_cutoff": 0.9692291362101284
+   },
+   {
+    "k": 6.0,
+    "sampled": 9.510055331742391,
+    "rate_below_cutoff": 0.9911525782929227
+   }
+  ],
+  "limits": {
+   "opal": {
+    "energy": 206.6,
+    "m": 98.0,
+    "sigma_pb": 0.020725955073870046,
+    "photon_only_pb": 0.01878577668654193,
+    "published_limit_pb": [
+     0.005,
+     0.028
+    ]
+   },
+   "cms": {
+    "m": 515.0,
+    "leading_order_fb": 0.15866986008605347,
+    "photon_only": 524.2277361888871,
+    "charge_2": 678.3691243999368,
+    "charge_two_thirds": 432.344439992798,
+    "charge_one_third": 313.0093889249347
+   }
+  },
+  "least_mass_over_quantum": 3.552879325350354,
+  "least_pair_over_cutoff": 2.5174529598320494,
+  "reach": {
+   "LHC Run 2+3": {
+    "0.15": {
+     "excluded": 701.8654048500426,
+     "found": 566.7596205596736
+    },
+    "0.3": {
+     "excluded": 797.0728457291212,
+     "found": 651.1646050372863
+    },
+    "0.6": {
+     "excluded": 898.704700365139,
+     "found": 742.5569282203413
+    }
+   },
+   "HL-LHC": {
+    "0.15": {
+     "excluded": 996.3943521774462,
+     "found": 829.0804303333038
+    },
+    "0.3": {
+     "excluded": 1110.9183165012414,
+     "found": 934.5661367465606
+    },
+    "0.6": {
+     "excluded": 1230.6215094544807,
+     "found": 1045.754774773148
+    }
+   },
+   "FCC-hh": {
+    "0.15": {
+     "excluded": 5207.242610724867,
+     "found": 4229.7665421108495
+    },
+    "0.3": {
+     "excluded": 5894.601709814085,
+     "found": 4840.943116799941
+    },
+    "0.6": {
+     "excluded": 6627.185874845225,
+     "found": 5501.141513630433
+    }
+   },
+   "FCC-ee 365": {
+    "0.5": {
+     "excluded": 182.45539831619456,
+     "found": 182.40619725306928
+    },
+    "0.9": {
+     "excluded": 182.46985936649196,
+     "found": 182.4366133663068
+    }
+   },
+   "ILC 500": {
+    "0.5": {
+     "excluded": 249.92862610168203,
+     "found": 249.84988863554767
+    },
+    "0.9": {
+     "excluded": 249.9517677363567,
+     "found": 249.89856458451493
+    }
+   },
+   "linear collider 1 TeV": {
+    "0.5": {
+     "excluded": 499.7755968391487,
+     "found": 499.52799968710514
+    },
+    "0.9": {
+     "excluded": 499.84835933036896,
+     "found": 499.68107092581073
+    }
+   },
+   "CLIC 3 TeV": {
+    "0.5": {
+     "excluded": 1496.0876261685285,
+     "found": 1491.7610151030422
+    },
+    "0.9": {
+     "excluded": 1497.3571367385607,
+     "found": 1494.437068078762
+    }
+   },
+   "muon collider 10 TeV": {
+    "0.5": {
+     "excluded": 4959.888483711916,
+     "found": 4915.27244926384
+    },
+    "0.9": {
+     "excluded": 4972.928071243664,
+     "found": 4942.900204374717
+    }
+   }
+  }
+ },
+ "identification": {
+  "fisher_two_rings": {
+   "p": [
+    0.001225,
+    0.00078
+   ],
+   "product": 9.555e-07,
+   "fisher": 1.4199715190505735e-05,
+   "fisher_sigma": 4.1859352502268585
+  },
+  "withdrawn": "products of p-values (4.8 and 5.3 sigma)"
+ },
+ "empirical": {
+  "datasets_opened": 0,
+  "reserved_files_opened": 0,
+  "published_limits": [
+   "arXiv:2410.09164",
+   "hep-ex/0305031"
+  ],
+  "significance_claimed": null
+ },
+ "files": {
+  "audit/2026-12-31-production/boundary/fine_n10_m.1.json": "c88c5b420b65d69e7480c40ea8ca22c2d927b671e0e2ada2a969a7dee28b5434",
+  "audit/2026-12-31-production/boundary/fine_n20_m.1.json": "a93f833b7ea062c16ccbe34d9edf7afb1ea9e70d95373b2140ad881fc5532eb4",
+  "audit/2026-12-31-production/boundary/fine_n6_m.1.json": "b50b117e8c3aed11a7e63d36765de2a9fca783ecef1b6782f33e888833be8daa",
+  "audit/2026-12-31-production/boundary/low2_n4_m.1.json": "a3715602f71fd91da6ac5592593765d8741c687f2f9d1948a702e975e603b6e1",
+  "audit/2026-12-31-production/boundary/low_n10_m.1.json": "273e37ff9cfa35f145a7de05214166aeac85c89c8291fb9d7570bdf7f8d6da7a",
+  "audit/2026-12-31-production/boundary/low_n4_m.1.json": "5459d2fdb2cb5520e296fca5e174d3cbdc0780e5f8fbb3f94b827b16e282221d",
+  "audit/2026-12-31-production/boundary/n10_m.1.json": "3d07b977357ecb19ae2ec981760878cda316da7f681dfda1a2b7b907b889ab5f",
+  "audit/2026-12-31-production/boundary/n10_m1.json": "598d39c686b0359abefdfc24383b9a4f0a8532ec38723e4d898f80ec413d0faf",
+  "audit/2026-12-31-production/boundary/n10_m10.json": "b6d95bea8fe28470e9e669252adefd8659441242c56a432c10a7283117480bdb",
+  "audit/2026-12-31-production/boundary/n20_m.1.json": "ad21d15fe1fb56e90232b13e5ee38c7f0e5883b63e3ca76ed60746b339b24b10",
+  "audit/2026-12-31-production/boundary/n4_m.1.json": "8748fc47cb1244dc4b00575234bd0364153bc7f83d5639785b2758f3a9e50441",
+  "audit/2026-12-31-production/boundary/n6_m.1.json": "fb05eafe6898ad3dc6d49ddcaa6f5d08703da1ff9706db2425fecbe30e88b4e2",
+  "audit/2026-12-31-production/boundary/other_n10_m.1.json": "1cfd5db641a96edff2dd9a1572d80af413aa07f2e84b9c461d4a5b01f3d1d81c",
+  "audit/2026-12-31-production/boundary/other_n10_m10.json": "49ff45a527f75b90ac76929cb88b189a4886f1e86d1dff8973e77f4845adc7fc",
+  "audit/2026-12-31-production/boundary/other_n10_m3.json": "99ffdbfde5f8c88f80bdbba7f433acb6e74ed3cbff0629e79f8788f9637e24b6",
+  "audit/2026-12-31-production/boundary/other_n6_m.1.json": "62abbb3ab184a04c1a1ab76a454fbceba5cad6ae3ed4b48abf8f5e6ae4b9ec62",
+  "audit/2026-12-31-production/boundary/other_n6_m.9.json": "933178ba4def83afb909849adf88092a2abc1598e61b402b151e3151709648c7",
+  "audit/2026-12-31-production/boundary/other_n6_m1.json": "e2b7a3ff9cdc565d9de6770dde5371256525431c2ceb8e314bfa674c1e814258",
+  "audit/2026-12-31-production/boundary/summary.json": "b23b07ee1edac10f2ab4c7d3a119a8f8cb1467ad89e1048caff95ffe31b6a6dd",
+  "audit/2026-12-31-production/charged/failed_no_axis_face/s1_m.1_n10_x1_h.2.json": "9a118b24e8c5ff37e599499da0d06060edb705d464341a7b0c0ca6a95c40994d",
+  "audit/2026-12-31-production/charged/failed_no_axis_face/s1_m.1_n10_x3_h.2.json": "5734b78c346094ead61f98c30f4dcf42641ba5dca6dd80861742d2f3a38ef362",
+  "audit/2026-12-31-production/charged/s1_m.1_n10_x0_h.2.json": "a337392e8bb73d0f40f3d963a1c204257fbf7be3a2409bd6e3350c912a07c017",
+  "audit/2026-12-31-production/charged/s1_m.1_n10_x0_h.2_low.json": "9bd3d95a9070eaa1d4323bfba7811a7427ad5e6113878a953a008c5b0e8c9d70",
+  "audit/2026-12-31-production/charged/s1_m.1_n10_x1_h.2.json": "cb694fda1891447f257088be5aa2455da0be622e4636cc882a2e25731406761f",
+  "audit/2026-12-31-production/charged/s1_m.1_n10_x1_h.2_low.json": "cb75607694fcac5ed925a3834265c18dd8b407c5276e4a74595fdab42ea9ee74",
+  "audit/2026-12-31-production/charged/s1_m.1_n10_x3_h.2.json": "be65c8c306e4318bb2d88bad07daf84283ec5a3fe73618f1f38901105a816d79",
+  "audit/2026-12-31-production/charged/s1_m.1_n14_x0_h.2.json": "5ae210496070c0c3fc7fe84ea8b256b4d9b88f28ade2fbd95969c793d2f9271b",
+  "audit/2026-12-31-production/charged/s1_m.1_n14_x1_h.2.json": "56c2e170264783b529695cfa622048b80de68cc1ad54d98e1ce4e92a2eb70957",
+  "audit/2026-12-31-production/charged/s1_m.1_n14_x3_h.2.json": "0e1a6652e6db2c5b80f346096995eb77e95a44c600ca2b4e42ac4d3d37d181e0",
+  "audit/2026-12-31-production/charged/s1_m.1_n20_x0_h.2.json": "a93b806db0eece2101259eb5aa1464ee000c1f7ae77123a651e85063c4b19ecc",
+  "audit/2026-12-31-production/charged/s1_m.1_n20_x1_h.2.json": "be4fd170fd3c87a6c47373bef0e5ed468dfc062d747042d0ef12c9d71d8dda5c",
+  "audit/2026-12-31-production/charged/s1_m.1_n20_x3_h.2.json": "4825f8ea5ec56703da00a27d816cdf672c0ed15e25bee4d4e91738672449e1ca",
+  "audit/2026-12-31-production/charged_scan/s.1_m.1_n10_x0_h.08_far2.json": "2cf2840df833569f4205c95498b5f6337a373f158c5c4524b5cdf9fc2617ad21",
+  "audit/2026-12-31-production/charged_scan/s.1_m.1_n10_x0_h.1_far2.json": "ca5c35e6d57d20cf7f54fbad76a6e301eea0d8b1eb4449e1847fe1c714c0bb60",
+  "audit/2026-12-31-production/charged_scan/s.3_m.1_n6_x0_h.08_far2.json": "0e93b95576b5f862e037069b1dc60fcb265848cd89da7b76ada5b2a69ded38f2",
+  "audit/2026-12-31-production/charged_scan/s.3_m.1_n6_x0_h.125_far2.json": "f8b592eb32f016d71c998775e633c3a0cc112ebb1325dc8f588f0cf4aa76e7c2",
+  "audit/2026-12-31-production/charged_scan/s.3_m.1_n6_x0_h.1_far2.json": "3ad4da2528f3090deada807a01f6b4d35b4465ade674e25dfd4e5efd3619f9fd",
+  "audit/2026-12-31-production/charged_scan/s.3_m.1_n6_x0_h.2_far2.json": "f3e04a54339cf687dce6970b9d54ba919802edfc3e1489996fcfc792c7a4d182",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x0_h.125_far6.json": "2fdeb239e12b6b04e45342e7bb8307cfad9805c525ccb4ffbe6ebb556f4cb50b",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x0_h.16_far6.json": "17522bf97ab8c13c53a4b73f2183e1f0a83d64fcd2703f75eb413e7f1f11a397",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x0_h.1_far6.json": "65acba4a06eb8fc4027d90ffdb6ecde29fba6ca891117025ba02e4d7bd2cc0e0",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x0_h.2_far6.json": "90afabca82144b1e51ff1a91574c6ddc87ba085a9c5a3c063769f79f47ab45c3",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.125_far6.json": "db9c9f4b7d921504308eb8853fd17796afa7dd784f072d5f0af31275c42691df",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.125_far6_sym.json": "17ec7fb4e417184f5d71d3a164179fb5b1f43acb346bec1ee467f5ca357731d9",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.16_far6.json": "e3b51688d7938a10adb1c0bbf14a0c5e0e70acd5ce57b55a9c44b2472fd5aa52",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.16_far6_sym.json": "cd106d2dfbdd1c3387833bbb4cb13a86fafd3f4665dd55ecc3fcd0a2e1ebe16a",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.2_far6.json": "0953f833ac98e3ce592d0183fdb1658b0671db1c3e05ab428d0fc7b9680a4178",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.2_far6_sym.json": "f64200062ac503c219c405a6797749ca599139513a60aa1d809e460bac3af4f1",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x1_h.2_far9.json": "fbf7c900ac43e549ac96998c116297545fb24fe19b52da936a84c2fc1803bb31",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x3_h.125_far6.json": "a2822883518a9afcf4788329d5dcde50b6ec04a20f75ccf95bd76c399559a691",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x3_h.16_far6.json": "742d359d7f587c57e00d8224b6324912f2540db63ed4ba04b896ab1f7ec621ff",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x3_h.2_far4.json": "2fdcbfe94264cee59fc79234ce016b77257178c42b7f0e8a156b791ebccacdd0",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n10_x3_h.2_far6.json": "0acfc044c5ffa46a432b3245de34c61b8b92ac8f88695e361a741a589bb9d5e7",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x0_h.125_far6.json": "cea79aebe706084c54e5c2901b0560cc2fb6f0ccd2e04ef10c3a572f3ef5be82",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x0_h.16_far6.json": "c2c3abec567c1bde7de3a86d093d1dc556fedee0027da96b41cf5524abf5c893",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x0_h.1_far6.json": "19ee69f819d1fda58cc2c33da27e2db81700558f71918dd2820f5e444fce823b",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x0_h.2_far6.json": "b19d08e3482020153240de73101e6bb1c783254dce9ebeb6d8ab781d43589d09",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x1_h.125_far6.json": "fb083823a505fb41213815b1b337fe9a78f20f30257080b46ecfe621e9645a93",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x1_h.16_far6.json": "6fdb1e0f8ea70b169317883605df9b9c72ef72ca3044f2883eba8aaae4fd4160",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x1_h.2_far6.json": "0428d9c6bc09e7816e0e3abd3618a5276938a2406ad6d9fd2481ee41d21477b6",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x3_h.125_far6.json": "672ca94104ce95f0cf95ba4ba9a9538cf39ba725155dc1c0ee586d9c03809f40",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x3_h.16_far6.json": "509875b9942c2517be68ac1c20d51a50e8dca52daf9aa685ca4325a24de758c5",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n14_x3_h.2_far6.json": "e5c60eb3bdcd9fe71027caf3919e4823959d609e716fe2cd19c0a0cfabfe537b",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n17_x0_h.125_far6.json": "7caa84073a49ede65539748c83b014d63322aa581eeb6ddf79a74010fe5b7ad8",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n17_x0_h.16_far6.json": "88f5ebef7c87f6cc240545bfb9c4f755768d74feb957b6f381ef32b7b6c646ef",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n17_x0_h.1_far6.json": "8196df4102221e902102818e7413d3d04e06d32c717958416385b29e192f40d8",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n17_x2_h.125_far6.json": "01aabaee6f036dd6f3146b0c767a3c969dde05d14d41b9126d5ee3d18ccceb60",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n17_x2_h.16_far6.json": "4628fd74c30c9c75ca044ed7a6417f6917e7210c7682eb2e8a8e409a3e849187",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x0_h.125_far6.json": "1412d3fc38f614b0696afba8c2b618b8891c8524f5f6b83d0900e14e0bb1eb4e",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x0_h.16_far6.json": "85a85467616d13c53cdad73e49fd415c925750b9c9652fa7ee30070fbaf08d30",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x0_h.1_far6.json": "a079ff1e96c2765f794521e50e3c1305cb85b6d44637dd0e5f693235ff938364",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x0_h.2_far6.json": "0623c9aa6ee90ee2dadfd912884db30e4eb85bab8897f9514af790540d4b0d95",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x1_h.125_far6.json": "61e95b8421e42175bced9bca2c2b7d93178c2b4dec66f315bc27417c895dd787",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x1_h.16_far6.json": "ec4fc4b851770899f7eed77c09c40da36e33e7caca00ded91519f0fb952a780f",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x1_h.2_far6.json": "ac045cd7735b32e65d42915a27fecacd440311f276dd270376db0adebde99878",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x3_h.125_far6.json": "371ace78cde61fdfbb566a977fde416ca73ffa5fbfb0300aec2ac2c89129ef8e",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x3_h.16_far6.json": "00001871f9d3f10e4af35a2fe42f9999c1d80896aec56b27a7ad2aa816d38a50",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n20_x3_h.2_far6.json": "daf110744c1434604e0df4856093dfba5702d71582a392255689156a0720c59a",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n6_x0_h.25_far6.json": "59538a32b69ba9d329329784acd31fc376bfca6d426043161105e928ad1604eb",
+  "audit/2026-12-31-production/charged_scan/s1_m.1_n6_x0_h.2_far6.json": "b78e4cd93ea1b7d4dbf0c25716d353a91ac75bc040ca6c16fb21f380db14f09a",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n10_x0_h.125_far6.json": "a57bb29067d56d3e7f41823518c969c0c31e57e44e0610c18de3bf124ccc1df2",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n10_x0_h.16_far6.json": "649f60805239377ad993849f1141e81a0a539276b3eff374c5bcea0f2f8292f6",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n10_x1_h.125_far6.json": "3b955db33cf8942842f0e8b9e1efc32878977f685c4a5ceb1489a5cf953ce64a",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n10_x1_h.16_far6.json": "4f1fa5758750c8012ba5dbe63c2f5b080d73c571f10c5e13cd44ba76a25f7867",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n14_x0_h.125_far6.json": "73dc804c11dcbfa298e2c2d6fc32e8422bc52938fb8197916bd6fccb702b6284",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n14_x0_h.16_far6.json": "d48c27b8c61537b1f52b35e51b7e5eff8fa4a278b9b7f723a4b38c444737be1a",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n14_x1_h.125_far6.json": "ac9594874964ca73108be17048aced139dbf34f6e40f38ad218cd3c77155673f",
+  "audit/2026-12-31-production/charged_scan/s1_m1_n14_x1_h.16_far6.json": "bdbc8904550d86683a4bff02b9e3a53785f7104ea85eeb4cb0ec1cd7b6b28db8",
+  "audit/2026-12-31-production/checks/charged_n10_x1_h.16.json": "b5f93e663bede275acfef4ca34fe56b26d231e2b894bc633677a75048b99a33e",
+  "audit/2026-12-31-production/checks/charged_n10_x1_h.2.json": "fd7bafbbcce121ee2ae52750c9cd6edd9dca899763f8f238a177bd0fbacecd05",
+  "audit/2026-12-31-production/checks/charged_n10_x3_h.16.json": "7a3f200a5a7d44d38c2ea1ef361ec99e0ef2725485ad06190b2245ddaa2cf1c3",
+  "audit/2026-12-31-production/checks/first_n10_h.1.json": "f65ddbe05ce906564be84301951599f10c11e7ab484b5382a57021b389503c5c",
+  "audit/2026-12-31-production/checks/first_n10_h.125.json": "5f252f56c2c1bb81aac9adfab91735c2d0161a6e3f7a9891c437004b0bf81266",
+  "audit/2026-12-31-production/checks/first_n10_h.125_wall9.json": "dfaa30de43496f748dc8445d084d5d2d24162289422263037f10bb604070cc6e",
+  "audit/2026-12-31-production/checks/first_n10_h.16.json": "4a0865f40e0d2703d2930df9390eba758a2a5437f33a1b2ceb7d0ce66ac11c08",
+  "audit/2026-12-31-production/checks/first_n10_h.16_wall9.json": "ed5180ee1241d3aae7c533e8c6e3f1ae9f4ce1bf5195cb743dc4905acf2e53fd",
+  "audit/2026-12-31-production/checks/first_n10_h.1_wall9.json": "f1e8987e8fe6b2f7b1241a43000bcacbe4c86a2e5d5de8a38935115fc4eca7d0",
+  "audit/2026-12-31-production/checks/first_n10_h.2.json": "94a6990100f4ae3675df03ea78ad46244cb13418fb59e44b104a5f531e27a5d0",
+  "audit/2026-12-31-production/checks/first_n10_h.2_wall9.json": "f557fca1cf0dca312ab8683f44faedb66c6a1680a2c2ce68a62e3f72ed5e6e54",
+  "audit/2026-12-31-production/figures/boundary.pdf": "31d711ba31685d6cbe77aedaa1af675c5a53950560dcb65b9fd4a0b8b30fe6cc",
+  "audit/2026-12-31-production/figures/charged.pdf": "0e2572183f00a1e3a407e0f2c6f221156d386f0cad4f348d8b7a1f92f1e245a1",
+  "audit/2026-12-31-production/figures/floor.pdf": "1800fa71e93cd463b79759b4b7f9c8ba2d0e52d7e6e9288036c035964c63e896",
+  "audit/2026-12-31-production/figures/production.pdf": "fef2c2318eb90bfb945909617d659885862bef6873ffc9de780d3733d7abc72e",
+  "audit/2026-12-31-production/figures/stability.pdf": "5586b70922f04c3710bdf6911ea1822f4ae21c44f273b42093222476f7d3aa95",
+  "audit/2026-12-31-production/lean_check.txt": "cc596ec8331fb1b78e3b3078e294cf8c838a4b26b916af3a0fbd2338a4cb5516",
+  "audit/2026-12-31-production/production/applicability.json": "40461619c029baa02deef20e425598b7edc665acfe5565637e19cd4fab54a8cb",
+  "audit/2026-12-31-production/production/cutoff_window.json": "961da8e64c26c577613e34b33ca6076a685d349c23a6051d14a52b3a0692ce96",
+  "audit/2026-12-31-production/production/identification.json": "20083f7058ae5139344b1431f32fa966f5dfdfedbc602c2798ee94806d77538c",
+  "audit/2026-12-31-production/production/identity.json": "dc8b66fa04552423fa45427cd7f0415d91c907b098b7d80d1d907debeebf9d1b",
+  "audit/2026-12-31-production/production/independent.json": "ee24cd15411dd412fc93e3543c2a8bc9ab8f679f9928097d4e42e3b23a612b88",
+  "audit/2026-12-31-production/production/pair_rates.json": "956f4bb3dc8310824b9b08aadc3bf439457182e5a15d3d4ce25cad4e856f1936",
+  "audit/2026-12-31-production/production/scales.json": "69fa61ec20ae6eddce950895ba82cd5f445e2459fc502c0b717dadca471b96a3",
+  "audit/2026-12-31-production/production/sensitivity.json": "329758429c5e68887dff6cbedda7e74da0e7e617b0e23597750e9bf086d74630",
+  "audit/2026-12-31-production/production/sensitivity_refined.json": "27c2513f0628b3ee9b6044b0a93b23fe6541b73a55cd0357be9f1db27bece128",
+  "audit/2026-12-31-production/protocol_g_hashes.json": "39643d2ed0175676dee467ceec1ffa2f39704854353020d97d3ec94df43efd9e",
+  "audit/2026-12-31-production/registry_g.json": "ce97ee61cae021859fb8036881f0345666a9eef7b4f59ba7f34183181a08c9fc",
+  "audit/2026-12-31-production/stability/count_n10_x0_e.json": "687cd4d5a130309bcdd04a8a89291bbd78e2f921673039c0e914f5774b3dda91",
+  "audit/2026-12-31-production/stability/count_n10_x0_o.json": "086d12e26407d3b924fa1763b8b7d484dc057dfe6491ac34394fd0b3abbaf332",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_0.json": "2e6630570d693531299c7b5340127d462ac732d06e8893e1dd0bfd9c79e6f777",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_129.json": "8df0db9fcb8eef2082744b8ab39cdbafc585d8832cd04283cd635feadea3de3e",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_161.json": "8dbe66f3b31fb192f604939feeb23f097cc0e0c6196a5cbf11ad964b79560fa9",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_25.json": "3e928b41570b7e625b8106cb8ccded541f338e85a74131869d7b9d56248da188",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_49.json": "1e1ff18e8a5c248fd5235bd65fed12e5d488d585b103d46046626d72dcf1786c",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_73.json": "158c6184d8b32a920535a93af4746ad67b89233653de9a1478eb1d24d5c6a1b4",
+  "audit/2026-12-31-production/stability/count_n10_x1_e_97.json": "0da5725753f69163646cc86b18032104bb27ae51747edf3c9d22ec24daf78809",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_0.json": "39ddd02e9eb46777700964a6167a566308830a8e8c0a3f4d1ebe89b537f109f2",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_129.json": "e8b7a32cd8ed3cd85e04597d39d80cb5c526d0cc684b1969067273603cc254d6",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_161.json": "3974024b63fced8fe2c3374c008ea6acfbf6c6d5171a740d25775045a94ee30a",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_25.json": "885d980846db1d9ae1e2069500ec997e443692aa3aab2f45dea41dbd5601788e",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_49.json": "fa1f695259f97b36d67746a5aa5d45846521d39d096c0bf6a54838b4b6846149",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_73.json": "e21dbdaa3bbed6f243b8a5d7a08ca3ab845f39853a9b720f0d4d6c23c4d3e7fc",
+  "audit/2026-12-31-production/stability/count_n10_x1_o_97.json": "0bcdfae9d42e3aaac4c94c70ad77bacab4614b499cd98aaf1ee79bc69a2a405e",
+  "audit/2026-12-31-production/stability/count_n6_x0_e.json": "901037eac1494c9e7217b3fb91cecc66e97d25dca4ca5b351c6e4eb882a90596",
+  "audit/2026-12-31-production/stability/count_n6_x0_o.json": "a85f3483dec8781d648194b3b94cfb6af69960f2b604e2f2e39d72bc1f91dbe9",
+  "audit/2026-12-31-production/stability/count_n6_x1_e_0.json": "ae24b715035e1e17ab2936ed303502657e5175392c7e13b279ecb7a8ed979f91",
+  "audit/2026-12-31-production/stability/count_n6_x1_e_33.json": "d177c03c1307fc034ceb16d25059dce0a808a75c29566f8d0c3d91962e92bc1a",
+  "audit/2026-12-31-production/stability/count_n6_x1_e_65.json": "301ec6c7da1f9d73e95847b0f748a04b6fd5678117a1ccb9abd57599767abc00",
+  "audit/2026-12-31-production/stability/count_n6_x1_o_0.json": "0f99f177b1519df1d8ff979397a768148438c71396cd40b620fed356514b61e9",
+  "audit/2026-12-31-production/stability/count_n6_x1_o_33.json": "fbf5f0ef77231847f0f83fc38c10f97fa8370ebb5b4117eb167c6e4a816c060f",
+  "audit/2026-12-31-production/stability/count_n6_x1_o_65.json": "1530ef40e50d98611ef4cba40d8d9f8ada427862e9d784dadf1dbdd2c96b4d4b",
+  "audit/2026-12-31-production/stability/diag_kick03_dt.015.json": "891bffa4a8089bec5fa113c06d86e484948c44b09ee7a6c1b71abf922d9cfebe",
+  "audit/2026-12-31-production/stability/diag_kick03_dt.03.json": "8faf8550a8a4dd04b86b267df042a415276ff6fec4ce4e64009ca8c6fd8547eb",
+  "audit/2026-12-31-production/stability/diag_kick03_dt.06.json": "3a14fa0f51aa3300189255532f81731367ca6225c0c3af4342434bdd8ed5c0c1",
+  "audit/2026-12-31-production/stability/diag_wall_kick03_dt.03.json": "d0b7a2e5a0035e66850a30092794ee3fd15970d9ba026ad9dcbfb4f9c5e661e0",
+  "audit/2026-12-31-production/stability/diag_wall_kick03_h.2.json": "9826dd86797ef948d931c75c879cc196c4e7a6ab716b737ea5f65e6340858392",
+  "audit/2026-12-31-production/stability/full_n10_m10_e.json": "403469ff972a488e9330ddf262b89edcd7ccfae6b93e51af04aa398bea5ed455",
+  "audit/2026-12-31-production/stability/full_n10_m10_o.json": "6c0079df0cf88e49c2af1a528e30488581cd94ae4928c22c3503726dee335306",
+  "audit/2026-12-31-production/stability/full_n10_s.1_e.json": "0859966fefd3f638574b200f43b39334840219b1527465346d0739168d914a4a",
+  "audit/2026-12-31-production/stability/full_n10_s.1_o.json": "61810a3165a6e2cf25bacd67161b745d6508de744f9a758f0224cceac5ca7d09",
+  "audit/2026-12-31-production/stability/full_n10_s.3_e.json": "b3b659bfbe5e79c5b3db58924daa612022f9a84dedd42b72607e4ef3b80005a8",
+  "audit/2026-12-31-production/stability/full_n10_s.3_e_h.075.json": "c9f7ff08963d816fd1c3ce470b972f4d4fd033925417dfd7b2f374d8191292cf",
+  "audit/2026-12-31-production/stability/full_n10_s.3_o.json": "1b76fea274c49571aef580fc9d5c42cffb29817750a86aef088898f506916009",
+  "audit/2026-12-31-production/stability/full_n10_s10_e.json": "603db790d889cc1ab2c731df341576fbe5cd76e9eb76be7c2dca00fa5635f8eb",
+  "audit/2026-12-31-production/stability/full_n10_s10_o.json": "08c79ff1cd14f851036b6b5c72c313a7e8dcfc8e3fbf090c655c00809f4ea661",
+  "audit/2026-12-31-production/stability/full_n10_s3_m3_e.json": "bd13bda8db6901995e7edb7bfc023dc2a2e824a4b4849146703ff375bba760d4",
+  "audit/2026-12-31-production/stability/full_n10_s3_m3_o.json": "98ceb2950f4d8480c90096d5454a7a495aa2bef0056ce9bada3fdd80e57432d5",
+  "audit/2026-12-31-production/stability/full_n6_m1_e.json": "fa7e2847632317055e0b01cfc211d7445d6eb05b48562acaa69b91935a2211a7",
+  "audit/2026-12-31-production/stability/full_n6_m1_o.json": "b47ae6ce6292d3a23c42368dfe4b65729b592a9b127fbdce4688394bb14231be",
+  "audit/2026-12-31-production/stability/full_n6_s.3_e.json": "0e878b12140adcbe49bd3bb956186077c4dde00cd5c9fe1772b2c529bb632b28",
+  "audit/2026-12-31-production/stability/full_n6_s.3_e_h.1.json": "402d2db0af065f86053336f89a3136055b39fd0e4844e1dd2008f7535f2f790a",
+  "audit/2026-12-31-production/stability/full_n6_s.3_e_h.125.json": "52be889388941d29c109b60e3510558ccb6683a138bb5647951af66a60808f2d",
+  "audit/2026-12-31-production/stability/full_n6_s.3_o.json": "dcd96bfa55363f0b90849b8250a7f5a40a3d36f0e385641f2d3fabac4afd4578",
+  "audit/2026-12-31-production/stability/full_n6_s.3_o_h.125.json": "396acd26818ebcd52fd7159f81a47fe7c1a69efcb4f9fbfb1fc5374dc66f0445",
+  "audit/2026-12-31-production/stability/full_n6_s1.8_e.json": "536ac6c8cccc16277b1f8369a826ab43e49819bcd3e35f8b4bbb4461bdf8b12c",
+  "audit/2026-12-31-production/stability/full_n6_s1.8_o.json": "6cfbbb5441fae559669a3f94623cc82f8167fdb7a4d3617e9ad057cd06ea3ff5",
+  "audit/2026-12-31-production/stability/full_n6_s3_e.json": "d22340d76f4892dbbec834210dc9ba279e244eb49c03a974301608307028c079",
+  "audit/2026-12-31-production/stability/full_n6_s3_o.json": "b753c9fb1c153b850c8a27e45677715699fd9901cbb22bf795efbbc5c14704dd",
+  "audit/2026-12-31-production/stability/kick01.json": "734a84a381a226ab16b0fcf57f1ca209c48dfc951769df7c4aaf02c263077c5b",
+  "audit/2026-12-31-production/stability/kick01_h.2.json": "879fa08da9b5122ce48b3f01bfdef712ee29890044cac74b313c4f246d4ccbe1",
+  "audit/2026-12-31-production/stability/kick03.json": "fa2f4914cb04731d81e52f2790e5e46fa4534543d17b4573b2be90ba732ecfb7",
+  "audit/2026-12-31-production/stability/kick03_h.2.json": "b5e377c7d8e088f999f23fcd4b08f3d2921c828890f49ab8742f6a3257257349",
+  "audit/2026-12-31-production/stability/kick10.json": "8a08ac56b64a0b9c586b1f7163a7009cc4957f4311cb7de05ccf2cc03ebaf9e9",
+  "audit/2026-12-31-production/stability/lump1_h.16.json": "73814ecbd01e56a4b889192eaebbd2296d5dfe542bd34268c0c841ad790fbe9a",
+  "audit/2026-12-31-production/stability/lump1_h.2.json": "b18106aac21dde47eacd0330d9264d9806681e90d14a45f7c22cb5066a68eec1",
+  "audit/2026-12-31-production/stability/lump1_h.25.json": "4bf7bb6ad8be82cf898f99cc48168f04565edbad8b7823221db5d793c78dc76c",
+  "audit/2026-12-31-production/stability/lump1_s.3.json": "34ab8de05c937f4c98c01bbf6aa77e3e97ccb41c4f6657fed32fa521f13e9abc",
+  "audit/2026-12-31-production/stability/lump1_s.3_h.1.json": "8b797d22ccdf2775cabc344bada4418b72d24dc01b99cf6e55e25513f44b9090",
+  "audit/2026-12-31-production/stability/lump1_s1.8.json": "7113fb065e441badb52ed937f9a5eb418856e98b5c5ebfbe8035f05e559d1027",
+  "audit/2026-12-31-production/stability/lump1_s3.json": "d517e22109d96f4a019e373ed537f677b8dba589e5b16a51e1288db74f752ff8",
+  "audit/2026-12-31-production/stability/lump2_h.2.json": "b2d59d43ad48afb9ad0cc623e62c1cc326a149ac0b5d412f378e45f76849b66b",
+  "audit/2026-12-31-production/stability/lump2_h.25.json": "00ac790aa7cc3a4a9415a2d1fdd749c1b892a82605c8ac2f4bffba697c807a45",
+  "audit/2026-12-31-production/stability/lump3_h.16.json": "0b60a9b0d378be8c0008b46798aa80477977d6d894429bd2985036fbd17b225d",
+  "audit/2026-12-31-production/stability/lump3_h.2.json": "996e99c85a2060494e927a0f857d16c434938def968f263929938b2590768b63",
+  "audit/2026-12-31-production/stability/lump3_h.25.json": "3aa7b01d956de889a6179e6af35e63599251b284e5e1a5c445586e967141a174",
+  "audit/2026-12-31-production/stability/lump4_h.2.json": "171a079a9a23974ce4736f42ed83981ecb01a9f1562404bc83ecf9dbc9bb62ef",
+  "audit/2026-12-31-production/stability/lump4_h.25.json": "9ab48a6307076543d7b5bbb6c501af99bfc3f92ccf692f564c01f43931177334",
+  "audit/2026-12-31-production/stability/lump4_s.3.json": "7a0a73b073fffc0a35c5dbfec86142a16dc79a422af3d816efd6d97b04741a8c",
+  "audit/2026-12-31-production/stability/lump4_s1.8.json": "7e303f2b1056f02ec581c2db6b5d9aad525439d04c8c4152d5247c66518d4400",
+  "audit/2026-12-31-production/stability/lump4_s3.json": "979ddf1a302e9dcc3be65d92efd8525df04898f9efe98afd8c6882baeaa48bf4",
+  "audit/2026-12-31-production/stability/lump5_h.25.json": "39a63a2d017b299e5140bb2795f72e0683d05f892d35cf581a1dbf9dd515dfde",
+  "audit/2026-12-31-production/stability/lump5_h.25_gentle.json": "a74e33d9a6b5dbbf058ca09da3949807b956431897f10710daa6ce3809b72f07",
+  "audit/2026-12-31-production/stability/lump5_h.2_gentle.json": "84d8738b86056af640abecdb7ee7bdc6fb1c725d9999cd3e1b3c6beadda0c1d7",
+  "audit/2026-12-31-production/stability/lump6_h.25.json": "88501ef5f47c66bc19f4045ac725dcaf773410e816a1fc1505dadeffcad608cf",
+  "audit/2026-12-31-production/stability/lump6_h.25_gentle.json": "539b086a4354a9fdc5f2a327103672694018eb420bac1e2a8578c7262b5f27b4",
+  "audit/2026-12-31-production/stability/lump6_h.2_gentle.json": "619ff4e302b07029891b8660596b79df2158c57c7ff523e0e49d0e3f842f2e16",
+  "audit/2026-12-31-production/stability/mode_in.json": "a834c122d57e9df622afc4075be2a68e4e736856707f9cc4d611bf60b1992849",
+  "audit/2026-12-31-production/stability/mode_in_big.json": "a28465014eccce41a1e11dd51806010466ad7a3f5ffd2a04e8c585c5c76aee90",
+  "audit/2026-12-31-production/stability/mode_in_big_sponge.json": "3980cefacc0f27fe6dc93bc0e69fd7c4a40160fae8a871d94d2bf262bf021315",
+  "audit/2026-12-31-production/stability/mode_in_box.json": "bbc7145b6d21c359cbef672129c0b87a53ee282a421661836288128c5578ed37",
+  "audit/2026-12-31-production/stability/mode_in_h.2.json": "71faa09cf6a50395fda88a4124d7176177c69216f376215e4353657f2b0867bf",
+  "audit/2026-12-31-production/stability/mode_out.json": "ba7e430c1ed00f07a3671a8d6db2342a4ee127defbcdb54eceaaf7966fc04645",
+  "audit/2026-12-31-production/stability/mode_out_h.2.json": "9f12ff76d4e643e74c788ec6035fbfeda7395b96303b7b113669115a421144b1",
+  "audit/2026-12-31-production/stability/ring1.json": "4872f1a8ae48ca5929cb1be319843ff6e2647fc4b5c69416c400277722fa4a56",
+  "audit/2026-12-31-production/stability/ring12.json": "a656125bb3515a95afcd26a75b690243651a08ec9caa4b61915a0d93ec10560a",
+  "audit/2026-12-31-production/stability/ring2.json": "fac54f12462be017f3eedd82dffe5f3902fdb44330074483e00397f49c0ea0e8",
+  "audit/2026-12-31-production/stability/ring2_h.2.json": "e8c86a5981422a8985b1bc0d452cef332a800f16f65257ed0a92b7b43145d041",
+  "audit/2026-12-31-production/stability/ring2_h.25.json": "220346d6b298af551fbd06f2f9d8c033f55f3a94c4206dbb0558174dbc6fc306",
+  "audit/2026-12-31-production/stability/ring3.json": "4a2c49ab9242c3175b722d87028befed23c26be59f716f3de18a9bac9f805a03",
+  "audit/2026-12-31-production/stability/ring3_h.16.json": "a9c0dcdaa8f85603251072046e0ee507d293e1f99b3d0d805b52214ed93a0c28",
+  "audit/2026-12-31-production/stability/ring3_h.2.json": "c1b8c5b0cc0e6b00acd7d5b1e8a57406f1ae5520c10e4f36ad67b71779858d7a",
+  "audit/2026-12-31-production/stability/ring3_h.25.json": "b99f6ffec66fb6c80ef223570a03c1a02b371f770fc936658db20c8b8a0a9600",
+  "audit/2026-12-31-production/stability/ring4.json": "b2a38eb9beb256f8553c24920a9b37ec568de76aa160481c6a144b636eda1f68",
+  "audit/2026-12-31-production/stability/ring4_h.2.json": "d5fb157937760afacc3e51230e8c79cb9aacac32ac71755ea04402980d339214",
+  "audit/2026-12-31-production/stability/ring4_h.25.json": "9a55df14277e8fa932f3f499ecf08ca4968e42a36e5bab5011671a80f7cb407d",
+  "audit/2026-12-31-production/stability/ring4_s.3.json": "0fae6b1f97d12bcf15fec6a3fad9cb615bb138bd25582529a557f3a7f9a3615a",
+  "audit/2026-12-31-production/stability/ring4_s1.8.json": "a070f72a1fd995056c4a976a6bb7aa108ae013c9c23764acf670ba9a49faeee3",
+  "audit/2026-12-31-production/stability/ring4_s3.json": "bade4f1a8570cffde4334ce7a672aa38ccb2832636549c3f7a0936d36267ec30",
+  "audit/2026-12-31-production/stability/ring5.json": "2c3791df49ead964a1c9bfa701aae8f60c592265b217d04789f999613a472c40",
+  "audit/2026-12-31-production/stability/ring5_h.2.json": "b9d833fa95b95c71352613afc44e76e2b2916b1939206d843e59c4bfda547e14",
+  "audit/2026-12-31-production/stability/ring5_h.25.json": "144d627afa8f220fcd3a481cdd3599fd8a08b40bb06118bdc1e6198172f0a132",
+  "audit/2026-12-31-production/stability/ring6.json": "890e45681a6f71914f5213c2ebb36c1724b53fabb39af29da3c3d37673b399b6",
+  "audit/2026-12-31-production/stability/ring6_h.2.json": "b84ca82d0b927b9fd4212f3c1b5a19781f12477285e09a97ecfce0dc9eb0448a",
+  "audit/2026-12-31-production/stability/ring6_h.25.json": "d50c0505da107797db6751793b351b2b2aa842c7d48f684e4fd59218377136a9",
+  "audit/2026-12-31-production/stability/ring8.json": "730b1aa210d28b8dfb6851b26a5892b6cc8b691e530cd241515f44e7eb4bbd56",
+  "audit/2026-12-31-production/stability/tail_n10_x0_e.json": "d08b26252f7aa01c0dbeafcbfbd12122252bebb90d5481f1d033af28ffd25acd",
+  "audit/2026-12-31-production/stability/tail_n10_x0_o.json": "bae734ff785a3ccd46aace95d29b4013fef2b9337672c0a477d28135f5de4762",
+  "audit/2026-12-31-production/stability/tail_n10_x1_e.json": "ce33596c97063296bda9104a68d3aa70d29a64feb129ad5251c2eabb62084d6c",
+  "audit/2026-12-31-production/stability/tail_n10_x1_o.json": "748a732d7dbdaf5dc3bc51f0b134c7af1f55daa5ee94ffc50e4d632d40bccaa1",
+  "audit/2026-12-31-production/stability/tail_n6_x0_e.json": "708c0aff7cc59081eadbd4d005797fff249a39754bcb3559f3b7698e3b06b362",
+  "audit/2026-12-31-production/stability/tail_n6_x0_o.json": "10d6bd56bd6d8f75c854780cdcaadcf016c83c6e45407a2db50870455dced871",
+  "audit/2026-12-31-production/stability/tail_n6_x1_e.json": "44f0f7c9c128fd54f4a7ffe61e35ed47ae4bcd11ed8f4cbcdc80c7698c11b163",
+  "audit/2026-12-31-production/stability/tail_n6_x1_o.json": "d9735d6f63d11183720d9bf332bcab593cf2ead4fdc1f48f5739a416f972b5c3",
+  "audit/2026-12-31-production/theory/energy_bound.json": "a4472d020ee6e8636b37c9ceb84c58ba1e0dc969443e2d3642c20647d0d0956d",
+  "audit/2026-12-31-production/theory/holdout_prediction.json": "5fb0aa6aabe9a70f256236dac6c8a92b05565c8a0f26c1175fabc43778f27169",
+  "audit/2026-12-31-production/theory/loop_field.json": "417e18ca95e8d35a08de83bb3bd7179e68e640616786e8f396c63cb8442ae59b",
+  "audit/2026-12-31-production/theory/loop_modes.json": "4c9c658aef6a55e137212139e251f6934b5e3637267997fabdff693927fcb9b5",
+  "audit/2026-12-31-production/theory/region_.1.json": "b541cd8517353f4d39d6028641f6888c6951e5faef9bf7cb5bfb27359373b90d",
+  "audit/2026-12-31-production/theory/region_.3.json": "2eefa664e2202b52ebaeff64c64851f0720b0a6ebbec583d2a9b7373e3e28c36",
+  "audit/2026-12-31-production/theory/region_.5.json": "6bd90484d26839132e50fa89413ad32a86fd0d8d9e475430c050f6e9ba590371",
+  "audit/2026-12-31-production/theory/region_.7.json": "0139e8f69669d1910e1031c09b72d95101a2ab015d03db60472ef36e8b4711a9",
+  "audit/2026-12-31-production/theory/region_1.2.json": "9b4e3534aff6f19dcf2224559757a5e906a1a4ef3011b51e553cc73a5d627a57",
+  "audit/2026-12-31-production/theory/region_1.5.json": "b8fc4449fbad114c533e73f80e93798f9326070218706d6b8e112aada0898aaa",
+  "audit/2026-12-31-production/theory/region_1.8.json": "0fe13e48156345e19fca1f6585679d97fcb1b44af1787de47c7530dafcafc4dd",
+  "audit/2026-12-31-production/theory/region_1.json": "5999ded763bc63e30cf31a88cea8104229a73b101eec7804d8bf9db38cd00023",
+  "audit/2026-12-31-production/theory/region_10.json": "815d87b1cda9b54f4bca8a76d7d156a3af76f668ecb621e23c714b18d6e72520",
+  "audit/2026-12-31-production/theory/region_2.2.json": "91dba5402d67f3e07d00efeecba898dbae75202b5bdef1acd08976901b9d5429",
+  "audit/2026-12-31-production/theory/region_3.json": "e103a818ef21e9210c5e8bc8d808d3234c9aac576e224575ca877e7844c46211",
+  "audit/2026-12-31-production/theory/stiffness.json": "98717f27ebf76bf16d2f2ad9ee9aef31c183773bd9bf66bc4a2c456ed07b1567",
+  "audit/2026-12-31-production/theory/stiffness_boundary.json": "5694d4f359bb14c58555740c85b1fbae6ccffe16e63e5df6c121b4a3b53d0b85",
+  "audit/2026-12-31-production/theory/vertices.json": "016c333bfbb7b4923fc74c96ad8c86d2e7a926e1b1b320bd7510978dc040a8ca",
+  "audit/2026-12-31-production/verdicts/G1_G2.json": "5830eb6f6c3e6fe098459475904b436ee791476dd6b0e4e6c156cad1105dee56",
+  "audit/2026-12-31-production/verdicts/amended.json": "f86a47979bd741259239f6840d371254e315f248a6cd6fe37a66156e6bcc0736",
+  "audit/2026-12-31-production/verdicts/refined.json": "d048d225f30796919f51af6652cd01dca85bcd6b38a1dbd1f528b7e6de7f593a",
+  "audit/2026-12-31-production/verdicts/stability.json": "00449434eae3451a023f5998ccea2e6f004a05511559549c1d9a7062d23e3c5b",
+  "audit/2026-12-31-production/verdicts/stability_frozen.json": "ea20d2e77856ea90247ede07c19eaabd4b2a309bbfad3e42f46ad32358681d43"
+ }
+}

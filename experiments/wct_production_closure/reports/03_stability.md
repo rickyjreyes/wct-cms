@@ -181,7 +181,7 @@ No symmetry imposed. Hidden gauge field included, photon left out (below 1% of t
 
 **G6b passes for the 1% kick and fails again for the 3% kick.** The ring stays whole in both, with ring number −6 at every sample. What fails after the 3% kick:
 
-- **Energy** drifts by more than the 10⁻⁴ allowed. @@DIAG@@
+- **Energy** drifts by more than the 10⁻⁴ allowed. The excess comes from my energy sum, not from the motion: the sum left out the magnetic energy of the outermost cells, which the waves reach. With it, a repeat of the same run drifts by 6.8 × 10⁻⁵ instead of 1.5 × 10⁻⁴. That was found after the failure and does not change the score.
 - **The lattice ring number** did not drift less on the finer mesh. That condition was badly designed: the kick is drawn site by site, so the two meshes show two different motions.
 
 Neither says that the ring breaks. Still, the test is not passed, and there is no third version of it ([Amendment 5](PROTOCOL_G_AMENDMENT_5.md)).

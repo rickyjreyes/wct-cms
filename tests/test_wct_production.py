@@ -359,6 +359,9 @@ def test_energy_drift_of_the_kick_is_the_missing_wall_term():
     old, full = [m["K"] + m["V"] for m in log], [m["K"] + m["V"] + m["wall"] for m in log]
     drift = lambda e: max(abs(v / e[0] - 1) for v in e)
     assert abs(drift(old) - steps[1]) < 1e-9 and drift(full) < 1e-5
+    long, scored = stored("stability/diag_wall_kick03_h.2.json"), stored("stability/kick03_h.2.json")           # the scored run once more, with the term recorded
+    assert [m["K"] for m in long["log"]] == [m["K"] for m in scored["log"]]
+    assert drift([m["K"] + m["V"] + m["wall"] for m in long["log"]]) < 7e-5 < 1e-4 < scored["energy_change_max"]
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
@@ -372,3 +375,15 @@ def test_fast_time_step_equals_the_reference(rings):
         b.run(.05, 10, fast=fast)
         end.append((b.f.copy(), b.p.copy()))
     assert max(np.abs(x - y).max() for x, y in zip(*end)) < 1e-12
+
+
+def test_scorecard_and_receipts_match_the_stored_files(tmp_path):
+    import hashlib
+    import scorecard
+    scorecard.main(tmp_path / "s.md")
+    assert (tmp_path / "s.md").read_text() == (ROOT / "experiments/wct_production_closure/reports/06_scorecard.md").read_text()
+    r = stored("receipts.json")
+    assert r["mathematical"]["lean"] == dict(version="4.23.0", theorems=17, errors=0, sorry=False)
+    assert r["empirical"]["datasets_opened"] == r["empirical"]["reserved_files_opened"] == 0 and r["empirical"]["significance_claimed"] is None
+    for f, h in r["files"].items():
+        assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == h, f
