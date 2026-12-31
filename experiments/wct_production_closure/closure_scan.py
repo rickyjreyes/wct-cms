@@ -72,6 +72,14 @@ def main(folder, registry, out):
             if x:
                 d = v[1] - res["G2"][f"x=0 {name}"]["values"][1]
                 res["G2"][f"x={x:g} {name}"].update(change_at_14=d, change_passed=bool(abs(d) < .02))
+    if (1., .1, 20, 0., .1, 6., False) in r:                          # Amendment 3: the uncharged rings once more, without the coarsest mesh
+        u = table(r, .1, (.16, .125, .1), ns, (0.,))
+        res["levels_fine"] = {f"n={n} x={x:g}": v for (n, x), v in u.items()}
+        res["G2_amendment3"] = {}
+        for name, (k, a, b) in rules.items():
+            v = [1 - (a * u[n, 0.]["2-"]["omega2"] - b * u[n, 0.]["2+"]["omega2"]) / u[n, 0.][k]["omega2"] for n in ns]
+            lin, quad = far(ns, v)
+            res["G2_amendment3"][f"x=0 {name}"] = dict(values=v, extrapolated=lin, quadratic=quad, passed=bool(abs(lin) < .02))
     sym = [r[(1., .1, 10, 1., h, 6., True)] for h in hs]
     low = t[10, 1.]["2+"]["omega2"]
     for i, w in enumerate(sym[0]["rows"]):
@@ -101,7 +109,7 @@ if __name__ == "__main__":
     for g in ("G1", "G1b", "G4"):
         for k, v in r[g].items():
             print(g, k, f(v["ratio"]), "-> %.3f" % v["extrapolated"], "quad", v.get("quadratic"), v["passed"])
-    for k, v in r["G2"].items():
+    for k, v in [*r["G2"].items(), *r.get("G2_amendment3", {}).items()]:
         print("G2", k, f(v["values"]), "-> %.4f" % v["extrapolated"], "quad %.4f" % v["quadratic"], v["passed"], v.get("change_at_14"), v.get("change_passed"))
     for k, v in r["G3"].items():
         print("G3", k, v)

@@ -67,9 +67,18 @@ Everything scales with m. All levels here lie below m, so they decay by photons 
 
 The two relations of [report 2](02_electromagnetic.md) need four level energies and no other input.
 
-RELATIONS_TABLE
+Chance that four unrelated levels satisfy both relations as well as a typical true ring does, at x = 0 (`identity.py`):
 
-One ring is therefore not enough for a 5σ identification. Two rings with different n are.
+| energy resolution per level | n = 6 | n = 10 |
+|---|---|---|
+| 0.1% | 2.5 × 10⁻⁴ (3.5σ) | 5 × 10⁻⁵ (3.9σ) |
+| 0.3% | 3.7 × 10⁻⁴ (3.4σ) | 1.4 × 10⁻⁴ (3.6σ) |
+| 1% | 1.0 × 10⁻³ (3.1σ) | 8 × 10⁻⁴ (3.2σ) |
+| 3% | 6.8 × 10⁻³ (2.5σ) | 6.5 × 10⁻³ (2.5σ) |
+
+At x = 1 the values are the same within 25%. "Unrelated" means: levels drawn log-uniformly, 2⁻ within a factor 2 of 2⁺ and the three-wave levels 1.5 to 6 times as high. Another prior gives another chance.
+
+One ring is therefore not enough for a 5σ identification. Two rings with n = 6 and 10 give 4.8σ at 1% resolution and 5.3σ at 0.3%.
 
 ## 4.6 What is special to this model
 

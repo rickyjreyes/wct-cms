@@ -30,7 +30,7 @@ def frequency(t, y, guess):
 
 
 def rational(b, n, B, size=1.6):
-    """Hedgehog-like start of degree B: rational map z^B (torus), or the tetrahedral / cubic maps for B = 3, 4."""
+    """Hedgehog-like start of degree B: rational map z^B (torus) for B = 1, 2, or the known minimal maps for B = 3 to 6 (tetrahedral, cubic, D2d, D4d)."""
     x, y, z = b.x
     r = np.sqrt(x * x + y * y + z * z) + 1e-9
     w = (x + 1j * y) / (r + z + 1e-12)
@@ -40,6 +40,10 @@ def rational(b, n, B, size=1.6):
     elif B == 4:
         q = 2j * np.sqrt(3)
         R = (w ** 4 + q * w ** 2 + 1) / (w ** 4 - q * w ** 2 + 1 + 1e-300)
+    elif B == 5:                                                      # D2d and D4d maps of Houghton, Manton and Sutcliffe
+        R = w * (3.07 + 3.94j * w ** 2 + w ** 4) / (1 + 3.94j * w ** 2 + 3.07 * w ** 4 + 1e-300)
+    elif B == 6:
+        R = (w ** 4 + .16j) / (w ** 2 * (.16j * w ** 4 + 1) + 1e-300)
     else:
         R = w ** B
     m = np.abs(R) ** 2

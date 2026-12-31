@@ -55,10 +55,12 @@ No coupling, mass, winding number or charge enters. Corrections are of order 1/n
 
 **Method.** Linearised equations of all ten fields on the relaxed ring, photon included. Gauge potentials sit on the links, so the energy is exactly invariant under both gauge groups. The mesh is graded and reaches six ring radii. Both Gauss laws are imposed by adding their squares. This is the second implementation; it shares no operator code with the first (`healthy_modes.py`).
 
-**Two faults, both kept on record.**
+**Three problems, all kept on record.**
 
 - The frozen solver missed one face on the axis. With charge it never converged ([Amendment 1](PROTOCOL_G_AMENDMENT_1.md)).
 - At the frozen mesh h = 0.2, G1 and G2 **fail** ([Amendment 2](PROTOCOL_G_AMENDMENT_2.md)). The mesh pins large rings, and some modes were standing light waves of the box.
+
+- Under Amendment 2 as written, G2 still **fails without charge** (+0.024 and +0.021, tolerance 0.02): at 20 turns the coarsest mesh is too coarse to extrapolate from ([Amendment 3](PROTOCOL_G_AMENDMENT_3.md)).
 
 The tables below are the amended runs: h = 0.2, 0.16, 0.125 extrapolated in h², same predictions, same tolerances.
 

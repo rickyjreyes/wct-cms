@@ -22,6 +22,7 @@
 | Ring pairs start above 3.6 n TeV | the same, plus the published 0.51 TeV limit, plus Mₙ ≥ 3.5 n m from a scan of 71 couplings |
 | No ring pattern at the LHC or at e⁺e⁻ machines up to 3 TeV | the same |
 | The ring is a strict energy minimum in all angular sectors | on the lattice, at the couplings and windings computed; the continuum limit is by convergence, not proof |
+| Large rings have positive bending stiffness only for s above about 0.2 | string solver, four meshes at s = 0.1 |
 | Rings do not split | energies of rings with 2 to 12 turns at s = 1, m₂ = 0.1 |
 | No compact lump lies below the ring | only the starts tried; not a proof of the global minimum |
 | Lifetimes of the levels | thin ring, lowest multipole; tens of percent at n = 4 |

@@ -130,7 +130,11 @@ $b$ & $\frac{20}3$ & $\frac{28}5$ & $\frac{104}5$ & $\frac{96}5$ & $\frac{4528}{
 \end{table}
 
 \subsection{Coupled field equations}
-@@EM@@
+We solve the linearised equations of all fields, photon included, on rings with $10$, $14$ and $20$ turns at $s=1$, $m_2=0.1$, with link variables for both gauge groups, both Gauss laws imposed, and an outer wall at six radii. Meshes of $0.2$, $0.16$ and $0.125$ are extrapolated in $h^2$.
+
+Switching the charge on shifts $\omega^2$ by @@SHIFT@@ times the value of Proposition~\ref{th:FG} as $n\to\infty$, for all four levels and for $x=1$ and $3$ (Figure~\ref{fig:charged}); the tolerance was $5\%$. At finite $n$ the shift is smaller, by $6$--$15\%$ at $n=10$ and $2$--$4\%$ at $n=20$. The misfit of (\ref{eq:rules}) with charge is below @@MISFITQ@@ at every $n$ and extrapolates to at most @@LIMQ@@. The symmetry motions stay at zero within @@SYM@@ of $\omega^2(\lv2+)$. At $m_2=1$ the level ratios shift by @@G4@@ times the formula.
+
+\emph{Failures.} At the frozen mesh of $0.2$ the first two tests failed: large rings are pinned by the mesh, and some modes were standing light waves of the box. The frozen solver also lacked one face on the axis. After the first amendment to the mesh, (\ref{eq:rules}) still failed without charge, by $0.024$ against a tolerance of $0.02$. With one finer mesh, $0.1$, fixed beforehand, the misfits are @@FINE@@. All runs are kept.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{charged}
@@ -138,7 +142,15 @@ $b$ & $\frac{20}3$ & $\frac{28}5$ & $\frac{104}5$ & $\frac{96}5$ & $\frac{4528}{
 \end{figure}
 
 \section{Stability}
-@@STAB@@
+\paragraph{Couplings.} Large rings need a positive bending stiffness $B$. It changes sign near $s=0.2$; below that they buckle. All thresholds quoted come from $s\ge0.3$.
+
+\paragraph{All angular sectors.} For angular number $p$ the second variation of the energy is $Q(p)=\mathcal A+p\,\mathcal B+p^2\,\mathcal C$ with $\mathcal C\ge0$. If $\mathcal B+2p_0\mathcal C\ge0$ and $Q(p_0)\ge0$ then $Q(p)\ge0$ for all $p\ge p_0$. We determine $p_0$ on the mesh and count the negative directions of every lower sector from the signs of the pivots. @@STABCOUNT@@ On the mesh the ring is therefore a strict minimum of the energy up to symmetries, which gives orbital stability there. For the continuum this is evidence, not proof.
+
+\paragraph{Finite disturbances.} @@STABEVO@@
+
+\paragraph{Splitting and other shapes.} The energy per turn falls from $103.1$ at $n=2$ to $98.6$ at $n=12$ ($s=1$, $m_2=0.1$), and a single turn costs $110$, so splitting costs energy at every $n$ computed. @@STABLUMP@@ This does not prove that the ring is the global minimum.
+
+\paragraph{Decay.} Ring number forbids decay to the vacuum or to $\sigma$ and $V$ quanta. The ground state has no decay channel within the action. Levels decay by photons and lepton pairs.
 
 \section{What experiments can say}
 \begin{figure}[t]
@@ -149,7 +161,7 @@ $b$ & $\frac{20}3$ & $\frac{28}5$ & $\frac{104}5$ & $\frac{96}5$ & $\frac{4528}{
 
 \paragraph{Rings.} The threshold is $2M_n>3.6\,n$~TeV. No $e^+e^-$ collider up to $3$~TeV reaches one turn. At the LHC $n\ge4$ is closed; for $n=3$ unitarity allows fewer than $0.004$ pairs from one photon or $Z$ in $3\,\mathrm{ab}^{-1}$. The earlier projections of 300 photons per level at $365$~GeV and 72 soft pairs at the LHC assumed light rings. Their charged quanta would lie below $9$~GeV and $0.49$~TeV, and are excluded \cite{OPAL,CMS}. We withdraw them. With $m>0.51$~TeV the lightest rings of 4 to 10 turns have levels between $16$ and $270$~GeV that decay within $10^{-17}$~s.
 
-\paragraph{Identification.} @@ID@@
+\paragraph{Identification.} A scalar and a fermion of the same charge and mass differ in rate by a factor of at least $4$ and in angular distribution; $33$ to $69$ events separate them at $3\sigma$. For rings the test is (\ref{eq:rules}). With $1\%$ energy resolution four unrelated levels pass it as well as a true ring of ten turns with probability $8\times10^{-4}$, which is $3.2\sigma$. Two rings of $6$ and $10$ turns give $4.8\sigma$, and $5.3\sigma$ at $0.3\%$ resolution.
 
 \paragraph{Unique or universal.} The rate and shape of $\sigma$ pairs are those of any charged singlet scalar. The relations (\ref{eq:rules}) hold for every thin neutral ring without tension that carries a current, whatever it is made of. Only the link $M_n>3.5\,nm$ between a ring family and a stable charged scalar belongs to this action. A ring family of mass $M_n$ together with an exclusion of such scalars up to $M_n/3.5n$ would falsify it.
 

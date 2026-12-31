@@ -25,6 +25,14 @@ The only modes at zero are the symmetries: two gauge rotations, shifts and tilts
 
 This is a statement about the mesh. In a finite-dimensional system a strict minimum up to symmetries is orbitally stable (Lagrange and Dirichlet). For the continuum it is strong evidence, not a proof.
 
+**Not every coupling gives a stable ring.** A large ring needs positive bending stiffness B. B changes sign near s = 0.2 ([numbers](../../../audit/2026-12-31-production/theory/stiffness.json), `stiffness.py`):
+
+| s | 0.10 | 0.15 | 0.20 | 0.25 | ≥ 0.3 |
+|---|---|---|---|---|---|
+| B at m₂ = 0.1 | −0.828 | −0.390 | −0.021 | +0.304 | positive at all nine m₂ |
+
+Below that, large rings buckle: the levels a_p·B/(UR⁴) are negative. The value at s = 0.1 is the same on four meshes. Five of the 71 scanned couplings, all with s = 0.1, lie in this region. The least ratios quoted for the threshold come from s ≥ 0.3, so they do not change. The sector counts and evolutions here are for s = 1, m₂ = 0.1.
+
 ## 3.3 Time evolution in three dimensions
 
 No symmetry imposed. Hidden gauge field included, photon left out (below 1% of the energy). The lattice action is gauge invariant; energy and Gauss's law are conserved by the equations themselves. Ring with n = 6, mesh 0.25, time 300, which is about 70 light-crossing times of the radius.

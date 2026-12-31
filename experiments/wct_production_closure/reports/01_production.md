@@ -53,7 +53,7 @@ E ≥ 12π² √(2s/(9s+2)) · |n| · F/g.
 
 At w = 9s/(9s+2) both carry the same weight. ∎ The form identity is checked symbolically, the inequalities in Lean.
 
-At all 71 coupling points the thin ring's energy per turn lies above the floor; the closest is 1.34 times the floor.
+At all 71 coupling points the thin ring's energy per turn lies above the floor; the closest is 1.34 times the floor. (At the five points with s = 0.1 large rings buckle, see [report 3](03_stability.md); the least ratios below come from s ≥ 0.3.)
 
 **Theorem 2.** Let E_U be the energy where a tree partial wave reaches 1/2. If the hidden vector is lighter than E_U (otherwise the action does not describe it) and c = s/g² ≥ 1.03 × 10⁻³, then **2E(n) ≥ |n| E_U.**
 
