@@ -7,20 +7,24 @@ import json
 import sys
 
 import numpy as np
-import scipy.sparse as sp
-from scipy.sparse.linalg import eigsh
+from scipy.sparse.linalg import LinearOperator, eigsh
 
 import coupled_ring as frozen
 from coupled_ring_fixed import Repaired
+from realform import lu, real
 
 
 LEVELS = {"2+": (2, 1, 7.2), "2-": (2, -1, 12.), "3+": (3, -1, 72.), "3-": (3, 1, 57.6), "4-": (4, -1, 240.), "4+": (4, 1, 3600 / 17)}
 
 
+frozen.splu = lu
+
+
 def soft(g, p, par, guess):
     """The lowest level, searched from below zero (sectors.py counts negative directions by pivots where it matters)."""
-    K, M, *_ = g.forms(p, par)
-    return float(eigsh(sp.csc_matrix(K), k=2, M=sp.csc_matrix(M), sigma=guess)[0].min())
+    K, M = real(*g.forms(p, par)[:2])
+    f = lu(K - guess * M)
+    return float(eigsh(K, k=2, M=M, sigma=guess, OPinv=LinearOperator(K.shape, f.solve, dtype=float))[0].min())
 
 
 def main(out, n, m2, ss):

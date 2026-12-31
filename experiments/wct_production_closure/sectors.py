@@ -15,17 +15,20 @@ from scipy.sparse.linalg import splu
 
 import coupled_ring as frozen
 from coupled_ring_fixed import Repaired
+from realform import phases
 
 
 def negatives(K, M, below=0.):
     """Number of eigenvalues of K v = w M v below -below: signs of the pivots of a symmetric elimination (Sylvester), so none can be missed."""
     A = sp.csc_matrix(K + below * M)
     A = (A + A.conj().T) / 2
+    if (D := phases(A)) is not None:                                  # same signature, a quarter of the work
+        A = (D.conj() @ A @ D).real
     f = splu(sp.csc_matrix(A), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0., options=dict(SymmetricMode=True))
     if not np.array_equal(f.perm_r, f.perm_c):
         raise RuntimeError("pivoting broke the symmetry")
     d = f.U.diagonal()
-    return int((d.real < 0).sum()), float(np.abs(d.imag / d.real).max())
+    return int((d.real < 0).sum()), float(np.abs(np.imag(d) / d.real).max())
 
 
 def solve(n, x, h, pad, far, s=1., m2=.1):

@@ -1,5 +1,7 @@
 # WCT collider physics: observable completion
 
+> **Note, later study:** the [production and electromagnetic closure](../wct_production_closure/README.md) withdraws the "Route to 5σ" below. It also shows that the ring-pair rate cannot follow from the action, and proves the in-plane self-field coefficient. The text and verdicts below are kept as written.
+
 Question: does WCT lead to a new collider observable that can be tested in advance?
 
 **Answer.** A chain from a field action to a measurable spectrum exists, but only after replacing WCT's own dynamics by a relativistic theory that keeps the picture of a closed, self-confined phase wave. It predicts where the levels lie and what the spectra look like. It does not predict how often they are produced, and nothing has been observed.

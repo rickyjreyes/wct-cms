@@ -127,6 +127,17 @@ def test_counting_finds_negative_directions(rings):
     assert sectors.negatives(K, M, -1.)[0] > 0                        # eigenvalues below +1 exist and are counted
 
 
+def test_real_form_changes_no_level(rings):
+    import realform
+    from scipy.sparse.linalg import eigsh
+    K, M, *_ = rings[0.].forms(2, 1)
+    a, b = realform.real(K, M)
+    assert a.dtype == float and abs(a - a.T).max() < 1e-12
+    e = [np.sort(eigsh(p.tocsc(), k=4, M=q.tocsc(), sigma=-.01)[0]) for p, q in ((K, M), (a, b))]
+    assert np.abs(e[0] - e[1]).max() < 1e-12
+    assert sectors.negatives(a, b, -1.)[0] == sectors.negatives(K, M, -1.)[0]
+
+
 def test_counting_rules():
     n, s = sensitivity.events_for_claim(.5, .25)
     assert sensitivity.p_background(n, .5, .25) * 12 < 2.9e-7 <= sensitivity.p_background(n - 1, .5, .25) * 12
@@ -224,7 +235,7 @@ def test_negative_directions_at_other_couplings():
         assert v["every_sector"], k
         if v["B"] < 0:
             assert v["negative"]                                       # the ring buckles where the line has negative bending stiffness
-        elif v["s"] >= 1:
+        elif k not in ("full_n6_s.3_e", "full_n6_s.3_e_h.125"):
             assert not v["negative"], k
     assert r["full_n6_s.3_e"]["negative"] and not r["full_n6_s.3_e_h.1"]["negative"]   # coarse mesh only
 
@@ -302,6 +313,17 @@ def test_solver_misses_no_level_and_matches_the_first_solver():
     for k in ("2+", "2-", "3-", "3+"):
         p, q = (np.polyfit(x, [r[k] for r in d], 1)[1] for d in (a, b))
         assert p == pytest.approx(q, rel=3e-4), k
+
+
+def test_solved_rings_buckle_only_near_the_boundary():
+    for f in sorted((A / "boundary").glob("n*.json")):
+        d = json.loads(f.read_text())
+        for r in d["rows"]:
+            low = min(r["limit"].values())
+            if r["B"] < -.1:
+                assert low < 0, (f.name, r["s"])
+            if r["s"] >= .4 or (d["n"] >= 6 and r["s"] >= .3):
+                assert low > 0, (f.name, r["s"])
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
