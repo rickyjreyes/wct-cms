@@ -16,7 +16,7 @@ This is **not** physical closure. The charge, the mass scale and the ring-pair r
 | Field coefficients F_p, G_p, k_p | closed forms for every number of waves | proved, and checked by two other methods |
 | Relations between levels without a coupling | 5E²(3⁺) = 66E²(2⁻) − 60E²(2⁺), 5E²(3⁻) = 48E²(2⁻) − 40E²(2⁺) and four more | proved to leading order; solved rings agree (scores in [report 6](reports/06_scorecard.md)) |
 | Do they single out this model? | no: every thin current ring without tension obeys them | proved |
-| Stability | see [report 3](reports/03_stability.md); large rings need s above 0.18 to 0.205 | numerical |
+| Stability | at rest a strict energy minimum on the mesh for every angular sector counted. Large rings need s above 0.18 to 0.205; at m₂ = 0.1, rings with four to ten turns need 0.24 to 0.27 ([report 3](reports/03_stability.md)) | numerical |
 | Earlier 5σ projections | withdrawn | |
 
 **Acceptance criteria of the task**
@@ -32,7 +32,7 @@ This is **not** physical closure. The charge, the mass scale and the ring-pair r
 
 - **Integer charge is an assumption.** The action has a phase symmetry; it does not say that this is electromagnetism. Without it, nothing here couples to light.
 - **Finding σ would not identify the model.** Any stable charged singlet scalar looks the same.
-- **Frozen tests failed.** G1, G2 and G6b failed as frozen, and G1 failed again under the first amendments. Passing scores come from repairs chosen after seeing runs. All versions are in [report 6](reports/06_scorecard.md).
+- **Frozen tests failed.** G1, G2 and G6b failed as frozen. G1 failed again under the first amendments, and so did G6b for the 3% kick on the finer mesh. The passing scores of G1 and G2 come from repairs chosen after seeing runs. All versions are in [report 6](reports/06_scorecard.md).
 - **3.55 n m is the least of a sample**, not a universal bound.
 - **Two rings do not give 5σ.** An earlier version multiplied p-values. Withdrawn in [Amendment 5](reports/PROTOCOL_G_AMENDMENT_5.md).
 - The energy floor (Theorems 1 and 2) was found after the freeze.
@@ -73,6 +73,9 @@ python production_checks.py out.json CT18LO_0000.dat CT14lo_0000.dat   # cross-s
 python cutoff_window.py out.json                               # what is calculable below the cutoff
 python identification.py out.json                              # chance that unrelated lines imitate a ring
 python stiffness_boundary.py out.json                          # zero of the bending stiffness
+python boundary_rings.py out.json 6 0.1 0.3,0.25               # softest levels of solved rings: turns, m2, s
+python stability_verdicts.py stability_folder charged_scan/s1_m.1_n6_x0_h.25_far6.json out.json   # score of G5 to G7
+python scorecard.py out.md                                     # all scores side by side
 ```
 
 Parton densities are not stored here; their hashes are in the outputs.

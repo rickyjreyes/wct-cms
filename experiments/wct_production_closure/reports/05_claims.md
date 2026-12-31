@@ -28,6 +28,7 @@
 | No ring pattern at the LHC or at e⁺e⁻ machines up to 3 TeV | sampled ratio; by proof alone n = 3 to 6 stays open at the LHC |
 | The ring is a strict energy minimum in all angular sectors | on the lattice, at the couplings and windings computed; the continuum limit is by convergence, not proof |
 | Large rings have positive bending stiffness only for s above 0.18 to 0.205, depending on m₂ | string solver, root found for nine m₂ and checked on a finer mesh |
+| At m₂ = 0.1, rings are stable for s above 0.26 (4 turns), 0.27 (6), 0.24 (10) and 0.20 (20) | levels with two to four waves of solved rings, extrapolated from three meshes; errors 0.003 to 0.006 |
 | Rings do not split | energies of rings with 2 to 12 turns at s = 1, m₂ = 0.1 |
 | No compact lump lies below the ring | only the starts tried; not a proof of the global minimum |
 | Lifetimes of the levels | thin ring, lowest multipole; tens of percent at n = 4 |

@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.sparse.linalg import LinearOperator, eigsh
 
 import coupled_ring as frozen
@@ -73,7 +74,10 @@ def summary(folder):
                 w, at = b["s"] - a["s"], []
                 for k in gone:
                     (u, du), (v, dv) = a["levels"][k], b["levels"][k]
-                    at.append((a["s"] - u * w / (v - u), w * (abs(v) * du + abs(u) * dv) / (v - u) ** 2, k))
+                    near = sorted(rows, key=lambda r: abs(r["s"] - (a["s"] + b["s"]) / 2))[:4]          # curve through up to four neighbours; its distance to the chord counts as error
+                    c = np.polyfit([r["s"] - a["s"] for r in near], [r["levels"][k][0] for r in near], len(near) - 1)
+                    z, chord = a["s"] + brentq(lambda x: np.polyval(c, x), 0., w), a["s"] - u * w / (v - u)
+                    at.append((z, w * (abs(v) * du + abs(u) * dv) / (v - u) ** 2 + abs(z - chord), k))
                 z = max(at)
                 cross = dict(level=z[2], s=z[0], error=z[1], between=[a["s"], b["s"]])
         out.append(dict(n=n, m2=m2, rows=rows, crossing=cross))

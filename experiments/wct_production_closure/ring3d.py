@@ -97,6 +97,20 @@ class Box:
         lib().rhs(ct.byref(self.P), ptr(self.f), ptr(self.p), None, None, ptr(e), 1)
         return e
 
+    def wall(self):
+        """Magnetic energy of the plaquettes based on the outermost layer. It drives the links next to it but is missing from energies(); K + V + wall is what the motion conserves."""
+        A, tot = self.f[..., 4:], 0.
+        for d in range(3):
+            e = (d + 1) % 3
+            step = lambda a, ax: np.concatenate([np.take(a, range(1, a.shape[ax]), ax), np.take(a, [-1], ax)], ax)
+            B = (step(A[..., e], d) - A[..., e] - step(A[..., d], e) + A[..., d]) / self.h
+            edge = np.ones(self.sh, bool)
+            edge[1:-1, 1:-1, 1:-1] = False
+            for ax in (d, e):                                         # both forward neighbours must exist
+                edge[tuple(-1 if j == ax else slice(None) for j in range(3))] = False
+            tot += .5 * float((B[edge] ** 2).sum()) * self.h ** 3
+        return tot
+
     def run(self, dt, steps, sponge=False, friction=0., fast=True):
         lib(fast).run(ct.byref(self.P), ptr(self.f), ptr(self.p), ct.c_double(dt), int(steps), ptr(self.sponge) if sponge else None, ct.c_double(friction))
         if friction == 0:
@@ -177,7 +191,7 @@ class Box:
             rad, hei = np.bincount(b.ravel(), (w * r).ravel(), bins) / cnt, np.bincount(b.ravel(), (w * (z - c[2])).ravel(), bins) / cnt
         gap = int((cnt < .05 * cnt.mean()).sum())
         fr = lambda v: (np.fft.rfft(np.nan_to_num(v))[:pmax + 1] / bins * 2)
-        return dict(t=self.t, K=E[0], V=E[1], degree=E[2], turns=self.turns(), gauss=self.gauss(), centre=c, radius=float(np.nanmean(rad)), gap=gap,
+        return dict(t=self.t, K=E[0], V=E[1], wall=self.wall(), degree=E[2], turns=self.turns(), gauss=self.gauss(), centre=c, radius=float(np.nanmean(rad)), gap=gap,
                     inp=[[float(v.real), float(v.imag)] for v in fr(rad)], out=[[float(v.real), float(v.imag)] for v in fr(hei)], peak=float((self.f[..., 2] ** 2 + self.f[..., 3] ** 2).max()))
 
 

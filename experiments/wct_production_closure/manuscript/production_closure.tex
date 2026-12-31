@@ -155,6 +155,11 @@ Switching the charge on shifts $\omega^2$ by $0.993$ to $1.002$ times the value 
 \section{Stability}\label{sec:stab}
 \paragraph{Couplings.} Large rings need a positive bending stiffness $B$. It vanishes at $s_0=0.205$, $0.203$, $0.194$, $0.180$ and $0.186$ for $m_2=0.001$, $0.1$, $1$, $10$ and $30$; below $s_0$ they buckle, and splitting a large ring releases energy, because $M_n=nK_0+\pi Bq_0/n+\dots$ @@BOUND@@
 
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{boundary}
+\caption{Left: where the bending stiffness of the straight line vanishes. Right: softest level of solved rings at $m_2=0.1$, written as a bending stiffness and extrapolated to zero mesh size. Below zero the ring buckles.}\label{fig:bound}
+\end{figure}
+
 \paragraph{All angular sectors.} For angular number $p$ the second variation of the energy is $Q(p)=\mathcal A+p\,\mathcal B+p^2\,\mathcal C$ with $\mathcal C\ge0$. If $\mathcal B+2p_0\mathcal C\ge0$ and $Q(p_0)\ge0$ then $Q(p)\ge0$ for all $p\ge p_0$. We determine $p_0$ on the mesh and count the negative directions of every lower sector from the signs of the pivots. @@STABCOUNT@@ On the mesh the ring is therefore a strict minimum of the energy up to symmetries, which gives orbital stability there. For the continuum this is evidence, not proof.
 
 \paragraph{Finite disturbances.} @@STABEVO@@

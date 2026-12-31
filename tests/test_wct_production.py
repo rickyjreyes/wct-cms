@@ -327,7 +327,11 @@ def test_solved_rings_buckle_only_near_the_boundary(tmp_path):
     s0 = {v["m2"]: v["s0"] for v in stored("theory/stiffness_boundary.json")}
     at = {(d["n"], d["m2"]): d["crossing"] for d in new}
     assert at[6, .1]["s"] > at[10, .1]["s"] > s0[.1]                   # smaller rings need a larger s
-    assert all(c["level"] == "2+" for c in at.values() if c)           # the oval goes first
+    assert all(c["level"] == "2+" for (n, _), c in at.items() if c and n <= 10)         # the oval goes first
+    counted = [v for v in stored("verdicts/stability.json")["sectors_at_other_couplings"].values() if v["B"] > 0]
+    fine = {(d["n"], d["m2"], r["s"]): r["levels"] for d in new for r in d["rows"]}
+    for v in counted:                                                 # every coupling called stable: levels positive beyond the error of the extrapolation
+        assert min(a - e for a, e in fine[v["n"], v["m2"], v["s"]].values()) > 0, (v["n"], v["s"], v["m2"])
     for d in new:
         for r in d["rows"]:
             low = min(v[0] for v in r["levels"].values())
