@@ -76,21 +76,30 @@ def main(out, case, **o):
             E.append([float(q) for q in e])
             if i > 8 and abs(E[-1][1] + E[-1][0] - E[-6][1] - E[-6][0]) < 2e-5 * E[-1][1]:
                 break
+        rest = [E[-1][1]]                                             # then momenta removed at every maximum of the kinetic energy, until the energy stands still
+        while v("settle", 0) and len(rest) < 1 + v("settle", 0):
+            b.relax(12., v("dt", .05))
+            rest.append(float(b.energies()[1]))
+            if rest[-2] - rest[-1] < 1e-5 * rest[-1]:
+                break
+        E.append([float(q) for q in b.energies()])
+        if "save" in o:
+            np.save(o["save"], b.f.astype(np.float32))
         w = b.f[..., 2] ** 2 + b.f[..., 3] ** 2
         c = [float((w * a).sum() / w.sum()) for a in b.x]
         I = np.array([[float((w * (p - q) * (r - u)).sum() / w.sum()) for r, u in zip(b.x, c)] for p, q in zip(b.x, c)])
-        r = dict(case=case, n=n, h=h, s=s, m2=m2, energies=E, E=E[-1][1], kinetic=E[-1][0], degree=E[-1][2], per_turn=E[-1][1] / n, moments=np.linalg.eigvalsh(I).tolist())
+        r = dict(case=case, n=n, h=h, s=s, m2=m2, energies=E, E=E[-1][1], kinetic=E[-1][0], degree=E[-1][2], per_turn=E[-1][1] / n, moments=np.linalg.eigvalsh(I).tolist(), turns=b.turns(), settled=rest)
     elif case == "ring":                                              # the ring on the same mesh as the lumps, for a fair comparison
         g = ring(n, .16, s, m2)
         b = Box(v("half", round((g.R + 4.2) / h) * h), v("height", 4.2), h, s, m2)
         b.fill(g)
         E = b.relax(v("relax", 24.), v("dt", .05))
         e = b.energies()
-        r = dict(case=case, n=n, h=h, s=s, m2=m2, E=float(e[1]), axial=g.E, axial_h=.16, degree=float(e[2]), per_turn=float(e[1] / n), R=g.R, relaxed=[E[0], E[-1]])
+        r = dict(case=case, n=n, h=h, s=s, m2=m2, E=float(e[1]), axial=g.E, axial_h=.16, degree=float(e[2]), per_turn=float(e[1] / n), R=g.R, relaxed=[E[0], E[-1]], turns=b.turns())
     else:
         g = ring(n, .2, s, m2)
         R = g.R
-        b = Box(v("half", round((R + 4.4) / h) * h), v("height", 4.25), h, s, m2)
+        b = Box(v("half", round((R + 4.4) / h) * h), v("height", round(4.25 / h) * h), h, s, m2)
         b.fill(g)
         E = b.relax(v("relax", 40.))
         rest = b.energies()[1]

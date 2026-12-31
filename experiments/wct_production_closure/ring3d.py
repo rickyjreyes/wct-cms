@@ -7,6 +7,7 @@ measure(): energy, degree, Gauss's law, and the line |sigma|^2-weighted position
 import ctypes as ct
 import subprocess
 import tempfile
+from itertools import permutations
 from pathlib import Path
 
 import numpy as np
@@ -136,6 +137,31 @@ class Box:
         K = self.energies()[0]
         self.p *= np.sqrt(energy / K)
 
+    def turns(self, values=((.5, .2, .6, .58), (-.3, .45, -.5, .67))):
+        """Ring number as an integer: signed count of the points of space that map to a regular value (affine map on six tetrahedra per cell, projected to the sphere)."""
+        n, out = self.f[..., :4], []
+        for y in values:
+            y = np.array(y) / np.linalg.norm(y)
+            d = n @ y
+            near = np.zeros(tuple(k - 1 for k in self.sh), bool)
+            corner = {c: tuple(slice(i, k - 1 + i) for i, k in zip(c, self.sh)) for c in np.ndindex(2, 2, 2)}
+            for c in corner.values():
+                near |= d[c] > .5
+            at = np.nonzero(near)
+            v = {c: n[at[0] + c[0], at[1] + c[1], at[2] + c[2]] for c in corner}
+            total = 0
+            for perm in permutations(range(3)):
+                path = [(0, 0, 0)]
+                for i in perm:
+                    path.append(tuple(a + (j == i) for j, a in enumerate(path[-1])))
+                N = np.stack([v[c] for c in path], -1)                 # columns: the four corners of the tetrahedron
+                det = np.linalg.det(N)
+                ok = np.abs(det) > 1e-14
+                c = np.linalg.solve(N[ok], np.broadcast_to(y[:, None], (int(ok.sum()), 4, 1)))[..., 0]
+                total += int((np.linalg.det(np.eye(3)[list(perm)]) * np.sign(det[ok]) * (c > 0).all(-1)).sum())
+            out.append(total)
+        return out
+
     def measure(self, bins=64, pmax=8):
         E = self.energies()
         w = (self.f[..., 2] ** 2 + self.f[..., 3] ** 2)
@@ -150,7 +176,7 @@ class Box:
             rad, hei = np.bincount(b.ravel(), (w * r).ravel(), bins) / cnt, np.bincount(b.ravel(), (w * (z - c[2])).ravel(), bins) / cnt
         gap = int((cnt < .05 * cnt.mean()).sum())
         fr = lambda v: (np.fft.rfft(np.nan_to_num(v))[:pmax + 1] / bins * 2)
-        return dict(t=self.t, K=E[0], V=E[1], degree=E[2], gauss=self.gauss(), centre=c, radius=float(np.nanmean(rad)), gap=gap,
+        return dict(t=self.t, K=E[0], V=E[1], degree=E[2], turns=self.turns(), gauss=self.gauss(), centre=c, radius=float(np.nanmean(rad)), gap=gap,
                     inp=[[float(v.real), float(v.imag)] for v in fr(rad)], out=[[float(v.real), float(v.imag)] for v in fr(hei)], peak=float((self.f[..., 2] ** 2 + self.f[..., 3] ** 2).max()))
 
 
