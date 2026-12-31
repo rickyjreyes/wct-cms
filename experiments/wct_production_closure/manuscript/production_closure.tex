@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\graphicspath{{../../../audit/2026-12-31-production/figures/}}
+\newcommand{\lv}[2]{#1^{#2}}
+\newcommand{\EU}{E_{\mathrm U}}
+\title{Relativistic confined rings at colliders:\\ what the action fixes, and why the pair rate is not part of it}
+\author{Richard J. Reyes}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent A relativistic theory of a gauged wave on the three-sphere has stable closed rings with a computable spectrum. We ask whether its action predicts anything a collider can falsify.
+If the phase of the wave is electromagnetic with integer charge, the wave's own quantum is a stable charged scalar whose pair-production rate contains no free coupling. Published searches exclude it below $0.51$~TeV.
+We prove a lower bound on the energy per unit of ring number. It puts every ring pair above the energy where the action stops being valid. Numerically a ring of $n$ turns weighs more than $3.5\,n$ quanta, so ring pairs start above $3.6\,n$~TeV. No $e^+e^-$ machine up to $3$~TeV reaches them, and the LHC cannot make rings of four or more turns. Earlier discovery projections for light rings are withdrawn.
+The rate of ring pairs cannot follow from the action: a term that all its symmetries allow, and that its own loops generate, leaves the ring unchanged and moves the rate by any factor.
+For the electromagnetic self-field we prove closed forms for its stiffness and inertia. They give relations between four levels that contain no coupling, and we confirm them by solving the coupled field equations.
+The ring is a strict energy minimum in every angular sector on the lattice. No signal is claimed.
+\end{abstract}
+
+\section{The action and its assumptions}
+We study, unchanged from earlier work \cite{prev},
+\begin{equation}\label{eq:L}
+\mathcal L=-F^2\big[|D\phi|^2+|D\sigma|^2+m^2|\sigma|^2\big]-\frac{G^2}{4g^2}-\frac c2\big[(\partial n\!\cdot\!\partial n)^2-(\partial_\mu n\!\cdot\!\partial_\nu n)^2\big]-\frac{f^2}4 ,
+\end{equation}
+with $n=(\phi,\sigma)$, $|\phi|^2+|\sigma|^2=1$, $D\phi=(\partial-iV)\phi$, $D\sigma=(\partial-iqea)\sigma$, $m=\sqrt{m_2}\,gF$ and $s=cg^2$. Lengths are in units $1/(gF)$ and energies in $F/g$.
+A ring carries $\sigma\propto e^{in\varphi}$ round a closed vortex of $\phi$. It has no net tension at one wavenumber $q_0$. Then its radius is $n/q_0$ and its mass $M_n\simeq nK_0F/g$.
+
+Four assumptions enter:
+(i) the action replaces the confinement functional of wave confinement theory, it does not follow from it;
+(ii) the phase of $\sigma$ is electromagnetic with integer charge $q$, which the action does not say;
+(iii) above the $Z$ mass $\sigma$ is a singlet with hypercharge $q$;
+(iv) the action is used only below the energy $\EU$ where a tree partial wave reaches $1/2$.
+The scale $F$ is free.
+
+\section{Production}
+\subsection{Particles and selection rules}
+There is no radial mode. In unitary gauge the theory contains $\sigma^\pm$ (mass $m$, charge $q$, stable), a neutral vector $V$ (mass $\sqrt2gF$), and the photon. $V$ is odd under $\phi\to\phi^*$, so it is never made singly and does not mix with the photon.
+
+The ring number $n$ is the degree of the map from space to $S^3$. It is exactly conserved, also with both gauge fields, because an abelian vacuum has degree zero. Rings therefore appear only as $n$ with $-n$. One photon makes only pairs that are odd under charge conjugation, such as $0^{++}$ with $1^{+-}$, in odd partial waves. Two ground states need two photons.
+
+\subsection{The charged quantum}
+From the vertices of (\ref{eq:L}),
+\begin{align}
+\sigma(f\bar f\to\sigma^+\sigma^-)&=\frac{\pi\alpha^2q^2Q_f^2}{3s}\beta^3\times\{1,\tfrac13\}, \label{eq:ee}\\
+\sigma(\gamma\gamma\to\sigma^+\sigma^-)&=\frac{2\pi\alpha^2q^4}{s}\Big[\beta(2-\beta^2)-\frac{1-\beta^4}2\ln\frac{1+\beta}{1-\beta}\Big],
+\end{align}
+for leptons and quarks, plus $Z$ exchange under assumption (iii). Only $m$ is free. Either $q=0$ and nothing electromagnetic happens, neither production nor decay, or $q\neq0$ and this rate comes with it.
+
+\subsection{A floor under every ring}
+\begin{theorem}\label{th:floor}
+Without the photon, every configuration of ring number $n$ satisfies
+\begin{equation}
+E\ \ge\ 12\pi^2\sqrt{\frac{2s}{9s+2}}\;|n|\,\frac Fg .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $\phi=\cos t\,e^{i\alpha}$, $\sigma=\sin t\,e^{i\chi}$. The pulled-back volume form minus its version with $d\alpha\to d\alpha-V$ equals $-\tfrac12\,\mathrm{curl}V\cdot j$ plus a divergence, $j=\mathrm{Im}(\sigma^*\nabla\sigma)$, $|j|\le|D\sigma|$. With $\lambda_i$ the principal stretches of $n$ this gives $2\pi^2|n|\le\int(|\lambda_1\lambda_2\lambda_3|+\tfrac12|B||D\sigma|)$. The energy density is $\sum\lambda_i^2+s\sum_{i<j}\lambda_i^2\lambda_j^2+\tfrac12B^2+m_2|\sigma|^2$. For $0<w<1$
+\begin{align}
+(1-w)\sum\lambda_i^2+s\sum\lambda_i^2\lambda_j^2&\ge6\sqrt{s(1-w)}\,|\lambda_1\lambda_2\lambda_3|,\\
+\tfrac12B^2+w|D\sigma|^2&\ge\sqrt{2w}\,|B||D\sigma|,
+\end{align}
+since the differences are sums of squares. At $w=9s/(9s+2)$ the two pieces carry equal weight.
+\end{proof}
+At 71 choices of couplings the ring lies between $1.34$ and $10$ times the floor (Figure~\ref{fig:floor}).
+
+\begin{theorem}\label{th:thr}
+If the hidden vector is lighter than $\EU$ and $c\ge1.03\times10^{-3}$, then $2E(n)\ge|n|\,\EU$.
+\end{theorem}
+\begin{proof}
+$\sqrt2gF<\EU$ bounds $g$. The floor decreases with $g$, so take the largest value. The waves $I=J=0$ and $I=J=1$ bound $\EU$ from above through $E^2(6-2cE^2/F^2)=96\pi F^2$ and $E^2(4+3cE^2/F^2)=384\pi F^2$. On the first branch the resulting bound has a single maximum, on the second it grows. At all end points it is at least one.
+\end{proof}
+The rings of the scan have $c\ge0.019$ and lie higher: $2M_n\ge2.5\,n\EU$ and $M_n\ge3.55\,nm$. These two numbers are minima over the scan, not proofs.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{floor}
+\caption{Left: energy per turn of tension-free rings against the bound of Theorem~\ref{th:floor}. Right: pair threshold in units of the validity limit against ring mass in units of the quantum's mass.}\label{fig:floor}
+\end{figure}
+
+\subsection{The pair rate does not follow}
+\begin{theorem}\label{th:obs}
+For real $\kappa$ add $\dfrac{\kappa e}{\Lambda^2}\,\partial^\mu f_{\mu\nu}J^\nu$ to (\ref{eq:L}), $J$ the conserved current of $\sigma$. Field content, symmetries, charges and ring number are unchanged. The string constants $U,q_0,B$ change by a relative amount of order $\alpha\kappa/(\Lambda a)^2$, $a$ the thickness of the ring, and the relations between levels not at all. Every one-photon amplitude into states of $J$ is multiplied by $1+\kappa s/\Lambda^2$. For every target value there is a $\kappa$ that produces it.
+\end{theorem}
+\begin{proof}
+By the field equation of the photon the term equals $\kappa e^2J^2/\Lambda^2$ up to higher order. It is local, so for a thin ring it renormalises the string. The one-photon amplitude contains the propagator times $e(1+\kappa s/\Lambda^2)$. The last statement is linear algebra.
+\end{proof}
+At $s=(2M_n)^2$ and $\Lambda=\EU$ the factor is at least $1+6.3\,n^2\kappa$. For $n=4$, $\kappa=0.01$ doubles the amplitude and changes the ring by less than $10^{-4}$.
+
+Setting $\kappa=0$ is not an option. The constraint makes the scalar sector the two-flavour chiral Lagrangian with $F_\pi^2=2F^2$. There this term is the counterterm of the charge radius, $\langle r^2\rangle=(\bar l_6-1)/(16\pi^2F_\pi^2)$ \cite{GL,GN}, which runs with the scale. Nor does the leading order suffice, because by Theorem~\ref{th:thr} the threshold lies above $\EU$, where all orders count alike.
+
+So the rate is a datum of the completion, not a consequence of the action. What survives rests on symmetry: threshold, pairing of $n$ with $-n$, charge conjugation, $\beta^3$. Ratios between channels of the same current do not contain $\kappa$, but need strong matrix elements above $\EU$.
+
+One bound needs no form factor. A single photon or $Z$ carries $J=1$, so unitarity limits all ring-pair channels together to $6\pi/s$ for unpolarised leptons and $2\pi/3s$ for quarks. Solitons are expected to be exponentially suppressed \cite{DL,PR}; we have no proof for this action and give no number.
+
+\section{Electromagnetic self-field}
+\subsection{Closed forms}
+A neutral ring carries a current. Its field adds stiffness and inertia. For $p$ waves on the ring let $S_p=1+\frac13+\dots+\frac1{2p-1}$ and $x$ the field's strength relative to the bending stiffness.
+\begin{proposition}\label{th:FG}
+To leading order in the thickness,
+\begin{align}
+F_p&=(2p^2-\tfrac32)S_p-\tfrac{p^2}2, & G_p&=(2p^2-\tfrac12)S_p-\tfrac{p^2}2-1, \\
+k_p^{\rm out}&=\frac{12p^2}{4p^2-1}-2S_p, & k_p^{\rm in}&=\frac{3p^2-1-2p^2S_p}{p^2+1},
+\end{align}
+where $F_p$, $G_p$ are the second variations of the magnetic energy out of and in the plane at fixed length, and $k_p$ the field's share of the kinetic term beyond the ring's own mass.
+\end{proposition}
+The proof writes the curve by its unit tangent, which fixes the length, and reduces both double integrals to an exact derivative and three elementary integrals with $p$ symbolic. All logarithms of the thickness cancel. Rigid shifts cost nothing and carry exactly the mass $M$. Double sums over displaced loops of finite thickness converge to all values for $p\le5$. The form of $G_p$ had been a fit to five numbers before.
+
+\subsection{Relations without a coupling}
+The levels are $E^2=(a+bx)\,B/(UR^4)$ with rational $a,b$ (Table~\ref{tab:levels}). Two levels fix the scale and $x$; every other level is then predicted:
+\begin{equation}\label{eq:rules}
+5E^2(\lv3+)=66E^2(\lv2-)-60E^2(\lv2+),\qquad 5E^2(\lv3-)=48E^2(\lv2-)-40E^2(\lv2+),
+\end{equation}
+and six more up to five waves. Neither $s$, $m_2$, $g$, $F$, $n$ nor the charge enters. Corrections are of order $1/n^2$.
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccccccc}
+\toprule
+& $2^-$ & $2^+$ & $3^+$ & $3^-$ & $4^-$ & $4^+$ & $5^+$ & $5^-$\\
+\midrule
+$a$ & $12$ & $\frac{36}5$ & $72$ & $\frac{288}5$ & $240$ & $\frac{3600}{17}$ & $600$ & $\frac{7200}{13}$\\[2pt]
+$b$ & $\frac{20}3$ & $\frac{28}5$ & $\frac{104}5$ & $\frac{96}5$ & $\frac{4528}{105}$ & $\frac{3504}{85}$ & $\frac{23368}{315}$ & $\frac{6560}{91}$\\
+\bottomrule
+\end{tabular}
+\caption{Levels $E^2UR^4/B=a+bx$.}\label{tab:levels}
+\end{table}
+
+\subsection{Coupled field equations}
+@@EM@@
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{charged}
+\caption{Solved rings with 10, 14 and 20 turns. Left: shift of $\omega^2$ when the charge is switched on, divided by the formula. Right: misfit of the relations (\ref{eq:rules}).}\label{fig:charged}
+\end{figure}
+
+\section{Stability}
+@@STAB@@
+
+\section{What experiments can say}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{production}
+\caption{Left: absolute pair rate of the charged quantum. Right: least energy for a pair of rings, from $M_n\ge3.5nm$ and $m>0.51$~TeV.}\label{fig:prod}
+\end{figure}
+\paragraph{The quantum.} A stable singlet scalar of unit charge is excluded below $0.51$ to $0.52$~TeV \cite{CMS}. With the counting rule frozen beforehand and an acceptance between $0.15$ and $0.6$, a $5\sigma$ claim is possible up to $0.83$--$1.05$~TeV at the HL-LHC, $4.2$--$5.5$~TeV at a $100$~TeV collider and $1.49$~TeV at a $3$~TeV $e^+e^-$ collider. Exclusion reaches $1.0$--$1.2$, $5.2$--$6.6$ and $1.50$~TeV. The signal is that of any such scalar and would not identify this model.
+
+\paragraph{Rings.} The threshold is $2M_n>3.6\,n$~TeV. No $e^+e^-$ collider up to $3$~TeV reaches one turn. At the LHC $n\ge4$ is closed; for $n=3$ unitarity allows fewer than $0.004$ pairs from one photon or $Z$ in $3\,\mathrm{ab}^{-1}$. The earlier projections of 300 photons per level at $365$~GeV and 72 soft pairs at the LHC assumed light rings. Their charged quanta would lie below $9$~GeV and $0.49$~TeV, and are excluded \cite{OPAL,CMS}. We withdraw them. With $m>0.51$~TeV the lightest rings of 4 to 10 turns have levels between $16$ and $270$~GeV that decay within $10^{-17}$~s.
+
+\paragraph{Identification.} @@ID@@
+
+\paragraph{Unique or universal.} The rate and shape of $\sigma$ pairs are those of any charged singlet scalar. The relations (\ref{eq:rules}) hold for every thin neutral ring without tension that carries a current, whatever it is made of. Only the link $M_n>3.5\,nm$ between a ring family and a stable charged scalar belongs to this action. A ring family of mass $M_n$ together with an exclusion of such scalars up to $M_n/3.5n$ would falsify it.
+
+\section{Verdict}
+\begin{center}
+\begin{tabular}{p{.55\linewidth}p{.37\linewidth}}
+\toprule
+Question & Answer\\
+\midrule
+Falsifiable production from the action? & Yes for the charged quantum, given integer charge\\
+Rate of ring pairs? & Cannot follow (Theorem~\ref{th:obs})\\
+Bound that allows an exclusion? & Yes: threshold, together with $m>0.51$~TeV\\
+Observable without a coupling? & Yes, relations (\ref{eq:rules}); universal to such rings\\
+Mass scale, charge? & Not in the action\\
+Physical closure? & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+No observed dataset was opened for this study. Predictions, tolerances and statistics were frozen before the charged solver, the stability runs and the sensitivity study; two amendments record numerical faults found afterwards, and the failed runs are kept. The theorems on the energy floor were found after the freeze.
+
+\begin{thebibliography}{99}
+\bibitem{prev} \emph{From a confined phase wave to a collider observable}, manuscript in the same repository, \texttt{experiments/wct\_observable\_completion}.
+\bibitem{GL} J.~Gasser and H.~Leutwyler, \href{https://doi.org/10.1016/0003-4916(84)90242-2}{Ann.\ Phys.\ 158 (1984) 142}.
+\bibitem{GN} A.~G\'omez Nicola, F.~J. Llanes-Estrada and J.~R. Pel\'aez, \href{https://arxiv.org/abs/hep-ph/0405273}{hep-ph/0405273}.
+\bibitem{DL} S.~V. Demidov and D.~G. Levkov, \href{https://arxiv.org/abs/1103.0013}{arXiv:1103.0013}.
+\bibitem{PR} C.~Papageorgakis and A.~B. Royston, \href{https://arxiv.org/abs/1404.0016}{arXiv:1404.0016}.
+\bibitem{CMS} CMS Collaboration, \href{https://arxiv.org/abs/2410.09164}{arXiv:2410.09164}.
+\bibitem{OPAL} OPAL Collaboration, \href{https://arxiv.org/abs/hep-ex/0305031}{hep-ex/0305031}.
+\end{thebibliography}
+\end{document}

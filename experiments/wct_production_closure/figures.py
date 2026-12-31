@@ -1,0 +1,103 @@
+"""Figures of the production and electromagnetic closure study. Reads the audit files, writes PNG and PDF."""
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+from energy_bound import per_turn  # noqa: E402
+from rates import ee  # noqa: E402
+
+A = Path(__file__).resolve().parents[2] / "audit/2026-12-31-production"
+BLUE, ORANGE, AQUA, INK, GRID, SOFT = "#257de0", "#f47230", "#00b894", "#333333", "#e6e6e6", "#777777"
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#999999", "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6, "axes.axisbelow": True, "axes.titlesize": 10, "axes.titlelocation": "left", "legend.frameon": False})
+
+
+def load(f):
+    return json.loads((A / f).read_text())
+
+
+def save(fig, out, name):
+    fig.tight_layout()
+    fig.savefig(out / f"{name}.png", dpi=200)
+    fig.savefig(out / f"{name}.pdf")
+    plt.close(fig)
+
+
+def production(out):
+    """Absolute pair rate of the charged quantum, and where ring pairs start."""
+    t = load("production/pair_rates.json")["table"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.6), gridspec_kw=dict(width_ratios=[1.15, 1]))
+    m = np.array([r["m"] for r in t])
+    for k, col in (("LHC Run 2+3", BLUE), ("FCC-hh", AQUA)):
+        y = np.array([r[k]["fb"] * 1.2 for r in t])
+        a.plot(m[y > 1e-6], y[y > 1e-6], color=col, lw=2)
+    x = np.r_[np.linspace(100, 1400, 60), np.linspace(1405, 1499.9, 80)]
+    a.plot(x, 1e3 * ee(3000., x), color=ORANGE, lw=2)
+    for x0, y0, lab in ((540, .009, "pp, 13.6 TeV"), (1900, .12, "pp, 100 TeV"), (105, 1.3, "e⁺e⁻, 3 TeV")):
+        a.text(x0, y0, lab, fontsize=8)
+    a.axvspan(90, 510, color="#eeeeee", lw=0)
+    a.text(100, 2.2e-4, "excluded\n(published CMS limit)", fontsize=8, color=SOFT)
+    a.set(xscale="log", yscale="log", ylim=(1e-4, 3e3), xlim=(95, 6500), xlabel="mass m of the charged quantum (GeV)", ylabel="σ⁺σ⁻ cross-section (fb)", title="Fixed by the action once the charge is 1")
+    a.set_xticks([100, 300, 1000, 3000], ["100", "300", "1000", "3000"])
+    n = np.arange(1, 13)
+    b.plot(n, 2 * 3.5 * .51 * n, "o", color=BLUE, ms=7, mec="white", mew=1)
+    for e, lab in ((3, "3 TeV e⁺e⁻"), (13.6, "LHC"), (100, "100 TeV pp")):
+        b.axhline(e, color=ORANGE, lw=1.5)
+        b.text(12.4, e * 1.08, lab, ha="right", fontsize=8)
+    b.set(yscale="log", ylim=(1.5, 160), xlim=(.4, 12.6), xlabel="winding number n", ylabel="least energy for a ring pair (TeV)", title="Ring pairs start at 3.6 TeV × n")
+    b.set_yticks([2, 5, 10, 20, 50, 100], ["2", "5", "10", "20", "50", "100"])
+    save(fig, out, "production")
+
+
+def floor(out):
+    rows = [x for f in sorted((A / "theory").glob("region_*.json")) for x in json.loads(f.read_text())]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.5))
+    s = np.geomspace(.08, 12, 200)
+    a.plot(s, per_turn(s), color=INK, lw=2, label="proved floor")
+    a.plot([r["s"] for r in rows], [r["K0"] for r in rows], "o", color=BLUE, ms=5, mec="white", mew=.8, label="rings (71 couplings)")
+    a.set(xscale="log", xlabel="s, strength of the four-derivative term", ylabel="energy per turn (F/g)", title="Every ring lies above the floor", ylim=(0, 320))
+    a.set_xticks([.1, .3, 1, 3, 10], ["0.1", "0.3", "1", "3", "10"])
+    a.legend(loc="upper left")
+    b.plot([r["mass_over_quantum"] for r in rows], [r["pair_over_cutoff"] for r in rows], "o", color=BLUE, ms=5, mec="white", mew=.8)
+    b.axhline(1, color=ORANGE, lw=1.5)
+    b.text(1000, 1.08, "action valid below", ha="right", fontsize=8)
+    b.axvline(3.5, color=INK, lw=1, ls=(0, (4, 3)))
+    b.text(3.8, 60, "3.5", fontsize=8)
+    b.set(xscale="log", yscale="log", xlim=(2.5, 1100), ylim=(.8, 100), xlabel="ring mass / (n × quantum mass)", ylabel="pair threshold / (n × validity limit)", title="Ring pairs start beyond the action's reach")
+    b.set_xticks([3, 10, 30, 100, 300, 1000], ["3", "10", "30", "100", "300", "1000"])
+    b.set_yticks([1, 3, 10, 30, 100], ["1", "3", "10", "30", "100"])
+    save(fig, out, "floor")
+
+
+def charged(out):
+    r = load("verdicts/amended.json")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.5))
+    x = np.array([1 / 100, 1 / 196, 1 / 400])
+    for k, col in (("2+", BLUE), ("2-", ORANGE), ("3-", AQUA), ("3+", INK)):
+        v = r["G1b"][f"x=1 {k}"]
+        a.plot(x, v["ratio"], "o", color=col, ms=6, mec="white", mew=1, label=k.replace("+", "⁺").replace("-", "⁻"))
+        p = np.polyfit(x, v["ratio"], 1)
+        a.plot([0, .0105], np.polyval(p, [0, .0105]), color=col, lw=1.5)
+    a.axhline(1, color=SOFT, lw=1, ls=(0, (4, 3)))
+    a.set(xlabel="1/n²", ylabel="shift of ω², solver / formula", title="Effect of the charge, x = 1", xlim=(0, .0108))
+    a.legend(ncol=2)
+    for name, col, lab in (("r+", BLUE, "3⁺ relation"), ("r-", ORANGE, "3⁻ relation")):
+        for X, mk in ((0, "o"), (1, "s"), (3, "^")):
+            v = r["G2"][f"x={X} {name}"]
+            b.plot(x, np.array(v["values"]) * 100, mk, color=col, ms=6, mec="white", mew=1, label=f"{lab}, x = {X}")
+    b.axhline(0, color=SOFT, lw=1, ls=(0, (4, 3)))
+    b.set(xlabel="1/n²", ylabel="misfit of the relation (%)", title="Coupling-free relations, solved rings", xlim=(0, .0108))
+    b.legend(fontsize=7.5)
+    save(fig, out, "charged")
+
+
+if __name__ == "__main__":
+    out = Path(sys.argv[1])
+    out.mkdir(parents=True, exist_ok=True)
+    for f in sys.argv[2:] or ("production", "floor", "charged"):
+        globals()[f](out)
