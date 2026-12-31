@@ -1,0 +1,343 @@
+{
+ "frozen": "2026-12-31",
+ "predictions": [
+  {
+   "id": "F-1",
+   "rank": 1,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "E(2-)/E(2+), lowest level of each parity",
+   "central_value": 1.2909944487358056,
+   "uncertainty": 0.005,
+   "derivation": "reports/01 section 4",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius"
+   ],
+   "free_parameters": [],
+   "target_dataset": [
+    "LHC Run 3 (2022-2026, 13.6 TeV): pair-mass spectra of soft same-flavour lepton pairs with missing momentum, CMS and ATLAS, first public release after this freeze",
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 total standard deviations, with a relation probability (photon_boxes.relation) below 2.9e-7 for a 5 sigma claim",
+   "falsification": "only when the levels are each established above 5 sigma global: |ln(measured/predicted)| more than 5 total standard deviations",
+   "expected_background": "drawn from control regions of the experiment; reference shape in ring_statistics.background",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-2",
+   "rank": 2,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "E(3-)/E(2+)",
+   "central_value": 2.8284271247461903,
+   "uncertainty": 0.042426406871192854,
+   "derivation": "reports/01 section 4",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius"
+   ],
+   "free_parameters": [],
+   "target_dataset": [
+    "LHC Run 3 (2022-2026, 13.6 TeV): pair-mass spectra of soft same-flavour lepton pairs with missing momentum, CMS and ATLAS, first public release after this freeze",
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 total standard deviations, with a relation probability (photon_boxes.relation) below 2.9e-7 for a 5 sigma claim",
+   "falsification": "only when the levels are each established above 5 sigma global: |ln(measured/predicted)| more than 5 total standard deviations",
+   "expected_background": "drawn from control regions of the experiment; reference shape in ring_statistics.background",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-3",
+   "rank": 3,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "E(3+)/E(2+)",
+   "central_value": 3.1622776601683795,
+   "uncertainty": 0.047434164902525694,
+   "derivation": "reports/01 section 4",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius"
+   ],
+   "free_parameters": [],
+   "target_dataset": [
+    "LHC Run 3 (2022-2026, 13.6 TeV): pair-mass spectra of soft same-flavour lepton pairs with missing momentum, CMS and ATLAS, first public release after this freeze",
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 total standard deviations, with a relation probability (photon_boxes.relation) below 2.9e-7 for a 5 sigma claim",
+   "falsification": "only when the levels are each established above 5 sigma global: |ln(measured/predicted)| more than 5 total standard deviations",
+   "expected_background": "drawn from control regions of the experiment; reference shape in ring_statistics.background",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-4",
+   "rank": 4,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "lepton-pair mass spectrum of each level, y = 1 - m^2/E^2",
+   "central_value": {
+    "2-": "y^(5/2)",
+    "3+": "y^(7/2)",
+    "2+": "(7/39) y^(3/2) [(4y-3)^2 + 6(1-y)] + (32/39) y^(7/2)"
+   },
+   "uncertainty": "relative corrections (E R)^2",
+   "derivation": "reports/02 section 4",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius",
+    "E R much less than 1"
+   ],
+   "free_parameters": [
+    "end point E",
+    "yield"
+   ],
+   "target_dataset": [
+    "LHC Run 3 (2022-2026, 13.6 TeV): pair-mass spectra of soft same-flavour lepton pairs with missing momentum, CMS and ATLAS, first public release after this freeze"
+   ],
+   "acceptance": "goodness of fit above 5% with one end point",
+   "falsification": "shape rejected at 5 sigma after an established signal",
+   "expected_background": "drawn from control regions of the experiment; reference shape in ring_statistics.background",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-5",
+   "rank": 5,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "logarithmic width of the photon box of every level",
+   "central_value": "equal for all levels",
+   "uncertainty": "of order E/M",
+   "derivation": "reports/05 section 3",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius",
+    "pair production of one ground state and one excited state at fixed energy"
+   ],
+   "free_parameters": [
+    "one common rapidity"
+   ],
+   "target_dataset": [
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "equal within 2 sd",
+   "falsification": "unequal at 5 sd",
+   "expected_background": "flat in ln E, reference only",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-6",
+   "rank": 6,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "photon width ratio (2+)/(2-)",
+   "central_value": "39/3500 E(2+)^2/(M b), b = rotational constant",
+   "uncertainty": "10% (finite ring)",
+   "derivation": "reports/02 section 3",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius"
+   ],
+   "free_parameters": [
+    "M, b and E(2+) from independent mass measurements"
+   ],
+   "target_dataset": [
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 sd",
+   "falsification": "5 sd",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-7",
+   "rank": 7,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "shares of the 2- photon line among rotational states J of the ground band, before phase space",
+   "central_value": {
+    "C=-1": {
+     "0": "2/5",
+     "2": "4/7",
+     "4": "1/35"
+    },
+    "C=+1": {
+     "1": "4/5",
+     "3": "1/5"
+    }
+   },
+   "uncertainty": "none at leading order",
+   "derivation": "reports/02 section 5",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius",
+    "rotational splitting resolved"
+   ],
+   "free_parameters": [],
+   "target_dataset": [
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 sd",
+   "falsification": "5 sd",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-8",
+   "rank": 8,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "ground band",
+   "central_value": "M + b J(J+1), J^PC = 0++, 1+-, 2++, 3+-, ...",
+   "uncertainty": "corrections J^2/n^2",
+   "derivation": "reports/01 section 4",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius"
+   ],
+   "free_parameters": [
+    "M",
+    "b"
+   ],
+   "target_dataset": [
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "spacing ratios 1:2:3 within 2 sd",
+   "falsification": "5 sd",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-9",
+   "rank": 9,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "E(2-)^2 / (12 b n^2 (M[n+1] + M[n-1] - 2 M[n]))",
+   "central_value": 1.0,
+   "uncertainty": "1/n",
+   "derivation": "reports/01 section 4",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius",
+    "three neighbouring winding numbers observed"
+   ],
+   "free_parameters": [
+    "n"
+   ],
+   "target_dataset": [
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 sd",
+   "falsification": "5 sd",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-10",
+   "rank": 10,
+   "status": "MATHEMATICALLY_DERIVED_ONLY",
+   "observable": "M b / (n E(2+))^2",
+   "central_value": [
+    0.33,
+    0.83
+   ],
+   "uncertainty": "range over ten coupling choices",
+   "derivation": "reports/04 section 3",
+   "assumptions": [
+    "ring at rest of a Lorentz-invariant theory with positive energy",
+    "thin ring, at least 10 turns",
+    "vibrations small compared with the radius",
+    "the action of tied_string.py"
+   ],
+   "free_parameters": [
+    "two couplings"
+   ],
+   "target_dataset": [],
+   "acceptance": "not a test",
+   "falsification": "not a test",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-11",
+   "rank": 11,
+   "status": "CONDITIONALLY_TESTABLE",
+   "observable": "levels of a ring turning with a nearly light-like current, in units of the rotational spacing",
+   "central_value": "out-of-plane p x 2 (1 - J W/M), J W/M = 0.50 +- 0.01: evenly spaced; M^2 proportional to J",
+   "uncertainty": 0.02,
+   "derivation": "reports/01 section 5",
+   "assumptions": [
+    "charged ring of the carrier-string action, large J"
+   ],
+   "free_parameters": [
+    "one spacing"
+   ],
+   "target_dataset": [
+    "e+ e- collider at fixed energy above twice the ring mass, soft photons with missing energy (future machine; see experiments.json)"
+   ],
+   "acceptance": "within 2 sd",
+   "falsification": "5 sd",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-12",
+   "rank": 12,
+   "status": "MATHEMATICALLY_DERIVED_ONLY",
+   "observable": "E(l=3)/E(l=2) of a relativistic droplet",
+   "central_value": 1.9364916731037085,
+   "uncertainty": "1.80 to 1.90 for radii 5 to 41 in units of the inverse quantum mass",
+   "derivation": "reports/03 section 3",
+   "assumptions": [
+    "droplet large compared with its surface"
+   ],
+   "free_parameters": [
+    "size"
+   ],
+   "target_dataset": [],
+   "acceptance": "not a test",
+   "falsification": "not a test",
+   "expected_background": "not applicable",
+   "independence": "independent of all data examined in this repository"
+  },
+  {
+   "id": "F-13",
+   "rank": 13,
+   "status": "TEST F1",
+   "observable": "kappa in E^2 = M^2 + kappa p^2 for J/psi, Y(1S) and Z, if these were three states of the bare action",
+   "central_value": "at most one can equal 1; the computed states span 0.01 to 0.49 in one unit",
+   "uncertainty": "states agree with each other to 1% only on a tuned surface",
+   "derivation": "reports/01 section 3",
+   "assumptions": [
+    "bare preferred-frame action",
+    "one speed of light"
+   ],
+   "free_parameters": [
+    "speed of light"
+   ],
+   "target_dataset": [
+    "CMS 2016 dimuon files opened under Protocol C (not blind, not reserved)"
+   ],
+   "acceptance": "none: the outcome expected from known Lorentz invariance is a rejection",
+   "falsification": "|kappa - 1| below 0.01 at 5 sigma for all three",
+   "expected_background": "smooth, fitted",
+   "independence": "known physics fixes the expected outcome; no discovery value"
+  },
+  {
+   "id": "F-H",
+   "rank": null,
+   "status": "FALSIFIED",
+   "observable": "historical map sqrt(6) -> k = 7.0258",
+   "central_value": "see Protocols C and E",
+   "uncertainty": "",
+   "derivation": "docs/CMS_GEOMETRY_REPORT_C_2026-12-26.md",
+   "assumptions": [],
+   "free_parameters": [],
+   "target_dataset": [],
+   "acceptance": "",
+   "falsification": "all four frozen criteria failed; verdict stands",
+   "expected_background": "",
+   "independence": "found after the historical data were examined"
+  }
+ ]
+}

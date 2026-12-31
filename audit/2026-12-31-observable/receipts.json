@@ -1,0 +1,525 @@
+{
+ "date": "2026-12-31",
+ "mathematical": {
+  "symbolic_kinetic": {
+   "flat": "0",
+   "example": "0",
+   "unit radial": "0",
+   "hessian": "Matrix([[2*tau, 0], [0, 2*tau]])",
+   "energy": "tau*(xt**2 + yt**2)",
+   "constraint bracket": "g",
+   "carrier force": "0",
+   "bending of the carrier law": "0"
+  },
+  "symbolic_medium": {
+   "kernel": "0",
+   "least": "0",
+   "value": "-M**2 + 2*g + m",
+   "quartic": "1/g"
+  },
+  "lean": {
+   "version": "4.23.0",
+   "errors": 0,
+   "sorry": false,
+   "theorems": 7,
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  "width_ratio": "39/3500",
+  "not_proved": [
+   "closed form of G_p (self_field.py): identified from numbers for p = 1 to 5",
+   "C/n^2 coefficients: computed"
+  ]
+ },
+ "numerical": {
+  "inertia_over_energy_minus_1": {
+   "ring_rest_10": [
+    4.0460616279602846e-07,
+    1.3328754429053902e-06
+   ],
+   "ring_rest_14": [
+    3.74147550052939e-07,
+    1.1227535106073105e-06
+   ],
+   "ring_rest_20": [
+    3.5747780779971094e-07,
+    1.0031786550346311e-06
+   ]
+  },
+  "control_field_levels": {
+   "ring_rest_10": [
+    0.9751295839251717,
+    0.9737315329999634,
+    0.9526843082905261,
+    0.9516749741091813
+   ],
+   "ring_rest_14": [
+    0.9886596336102824,
+    0.986274498588749,
+    0.9751072612714359,
+    0.9745850236033502
+   ],
+   "ring_rest_20": [
+    0.9965512808135029,
+    0.9920404826142185,
+    0.9879503197711006,
+    0.9872463204947989
+   ]
+  },
+  "healthy_ring_bending_energy": {
+   "healthy_ring_14_.2": 0.9740422886986969,
+   "healthy_ring_14_.25": 0.9574130527179038,
+   "healthy_ring_4_.2": 0.9187534309932096,
+   "healthy_ring_4_.25": 0.8835635263279651,
+   "healthy_ring_6_.2": 0.9309724653794372,
+   "healthy_ring_6_.25": 0.8951967220532984,
+   "healthy_ring_9_.2": 0.9454140580821497,
+   "healthy_ring_9_.25": 0.9142248731472075
+  },
+  "healthy_ring_gradient_check": {
+   "healthy_ring_14_.2": -1.4567184125624522e-09,
+   "healthy_ring_14_.25": 5.064095809359515e-10,
+   "healthy_ring_4_.2": -1.2819063588409563e-09,
+   "healthy_ring_4_.25": -1.0880660816781074e-09,
+   "healthy_ring_6_.2": -8.626942715750374e-09,
+   "healthy_ring_6_.25": -5.7669607977928194e-09,
+   "healthy_ring_9_.2": -5.301360017639922e-09,
+   "healthy_ring_9_.25": -2.5912920698090147e-09
+  },
+  "healthy_modes": {
+   "healthy_modes_10_.125": {
+    "force": 1.2531087278944142e-12,
+    "lowest": -1.980572732688114e-05,
+    "gauge_leak": 6.465938895416912e-13
+   },
+   "healthy_modes_10_.125_m1": {
+    "force": 6.938183361171468e-10,
+    "lowest": -5.7327568717356115e-05,
+    "gauge_leak": 3.3068658922275063e-10
+   },
+   "healthy_modes_10_.16": {
+    "force": 1.4728098288177665e-13,
+    "lowest": -3.2571028516936544e-05,
+    "gauge_leak": 5.997286001147017e-13
+   },
+   "healthy_modes_10_.16_s3": {
+    "force": 1.9872103962370602e-11,
+    "lowest": -3.8195268710458814e-07,
+    "gauge_leak": 9.897860309138196e-12
+   },
+   "healthy_modes_10_.1_m1": {
+    "force": 3.9449177258177315e-10,
+    "lowest": -3.658505414044636e-05,
+    "gauge_leak": 1.9673684903409594e-10
+   },
+   "healthy_modes_10_.2": {
+    "force": 6.19991169514833e-10,
+    "lowest": -5.125314273341788e-05,
+    "gauge_leak": 2.871729520848021e-10
+   },
+   "healthy_modes_10_.2_s3": {
+    "force": 9.769962616701378e-13,
+    "lowest": -3.981054992859348e-07,
+    "gauge_leak": 7.744915819785092e-13
+   },
+   "healthy_modes_14_.125": {
+    "force": 9.183764859699295e-13,
+    "lowest": -1.0495883254976659e-05,
+    "gauge_leak": 1.1014058588776354e-12
+   },
+   "healthy_modes_14_.16": {
+    "force": 1.7266188478970435e-12,
+    "lowest": -1.7201438160532054e-05,
+    "gauge_leak": 1.0231815394945443e-12
+   },
+   "healthy_modes_14_.2": {
+    "force": 1.4174617035678239e-10,
+    "lowest": -2.679096360361157e-05,
+    "gauge_leak": 6.548361852765083e-11
+   },
+   "healthy_modes_20_.125": {
+    "force": 3.765876499528531e-13,
+    "lowest": -5.302324846543109e-06,
+    "gauge_leak": 1.0335768699243353e-12
+   },
+   "healthy_modes_20_.16": {
+    "force": 4.419575816427823e-12,
+    "lowest": -8.63275548243763e-06,
+    "gauge_leak": 2.2737367544323206e-12
+   },
+   "healthy_modes_6_.125": {
+    "force": 1.2844765483584425e-13,
+    "lowest": -4.871239463658341e-05,
+    "gauge_leak": 4.809143534789673e-13
+   },
+   "healthy_modes_6_.125_m1": {
+    "force": 1.5152856747135957e-10,
+    "lowest": -0.00014435943368919322,
+    "gauge_leak": 7.329958862101194e-11
+   },
+   "healthy_modes_6_.16": {
+    "force": 2.0604495887255325e-10,
+    "lowest": -7.977717510156373e-05,
+    "gauge_leak": 1.0241052450510324e-10
+   },
+   "healthy_modes_6_.16_s3": {
+    "force": 5.0606629997673735e-11,
+    "lowest": -1.5141968746500319e-07,
+    "gauge_leak": 2.4698465495021082e-11
+   },
+   "healthy_modes_6_.1_m1": {
+    "force": 2.19581242077993e-10,
+    "lowest": -9.179999501597765e-05,
+    "gauge_leak": 1.0666312277862744e-10
+   },
+   "healthy_modes_6_.2": {
+    "force": 9.696137226455903e-10,
+    "lowest": -0.0001268619150457317,
+    "gauge_leak": 4.805400521945558e-10
+   },
+   "healthy_modes_6_.2_s3": {
+    "force": 7.720046824033489e-12,
+    "lowest": -1.3442325945650473e-07,
+    "gauge_leak": 3.936406756110955e-12
+   }
+  },
+  "healthy_modes_note": "negative values at finite grid spacing belong to the symmetry modes and vanish as the spacing squared; see extrapolated",
+  "extrapolated": [
+   {
+    "s": 1.0,
+    "m2": 0.1,
+    "n": 6,
+    "ratios": {
+     "2-": 1.269248765958882,
+     "3-": 2.6686538335633494,
+     "3+": 2.912872986538226
+    },
+    "zero_modes": [
+     -1.597274020755657e-06,
+     -3.5306332910687912e-06,
+     1.810776583391797e-06
+    ]
+   },
+   {
+    "s": 1.0,
+    "m2": 0.1,
+    "n": 10,
+    "ratios": {
+     "2-": 1.2844589321867719,
+     "3-": 2.7595905694226226,
+     "3+": 3.0619706055862146
+    },
+    "zero_modes": [
+     -8.328070890056383e-07,
+     -6.47329607569348e-07,
+     4.0134405316577785e-07
+    ]
+   },
+   {
+    "s": 1.0,
+    "m2": 0.1,
+    "n": 14,
+    "ratios": {
+     "2-": 1.2894722160444272,
+     "3-": 2.7904161901592084,
+     "3+": 3.109108977967016
+    },
+    "zero_modes": [
+     -7.035095638972177e-07,
+     -4.148120956659089e-07,
+     -6.762190918521737e-08
+    ]
+   },
+   {
+    "s": 1.0,
+    "m2": 0.1,
+    "n": 20,
+    "ratios": {
+     "2-": 1.2966657406421718,
+     "3-": 2.8177046164369326,
+     "3+": 3.1481143829724743
+    },
+    "zero_modes": [
+     -2.684865698721958e-07,
+     -2.8307254837354517e-07,
+     -8.548487803665246e-08
+    ]
+   },
+   {
+    "s": 1.0,
+    "m2": 1.0,
+    "n": 6,
+    "ratios": {
+     "2-": 1.2829803756835478,
+     "3-": 2.6740591742688458,
+     "3+": 2.953519693131332
+    },
+    "zero_modes": [
+     -5.490379974624602e-07,
+     -2.6067159097925523e-07,
+     1.6390070697389511e-06
+    ]
+   },
+   {
+    "s": 1.0,
+    "m2": 1.0,
+    "n": 10,
+    "ratios": {
+     "2-": 1.287378776410162,
+     "3-": 2.7544715678258425,
+     "3+": 3.0688625692953084
+    },
+    "zero_modes": [
+     -5.143025299177088e-07,
+     -2.2978910163777478e-08,
+     2.9052732961544333e-07
+    ]
+   },
+   {
+    "s": 3.0,
+    "m2": 0.1,
+    "n": 6,
+    "ratios": {
+     "2-": 1.2671331323402641,
+     "3-": 2.6801112306914847,
+     "3+": 2.9356489027038486
+    },
+    "zero_modes": [
+     -1.8163555948011152e-07,
+     -1.0582664576754525e-06,
+     -9.934314715633741e-07
+    ]
+   },
+   {
+    "s": 3.0,
+    "m2": 0.1,
+    "n": 10,
+    "ratios": {
+     "2-": 1.2845262810047873,
+     "3-": 2.772595395423666,
+     "3+": 3.0788552920616064
+    },
+    "zero_modes": [
+     -6.811050342150386e-08,
+     -3.5693603334394924e-07,
+     -3.532365765599717e-07
+    ]
+   }
+  ],
+  "self_field": {
+   "1": {
+    "F": 0.0,
+    "F_direct": 1.4688384762048108e-07,
+    "G": 0.0,
+    "G_direct": -0.0
+   },
+   "2": {
+    "F": 6.666666666666666,
+    "F_direct": 6.658574916602966,
+    "G": 7.0,
+    "G_direct": 6.99318464818502
+   },
+   "3": {
+    "F": 20.799999999999997,
+    "F_direct": 20.75703845352424,
+    "G": 21.333333333333332,
+    "G_direct": 21.293381663430992
+   },
+   "4": {
+    "F": 43.12380952380953,
+    "F_direct": 42.992620022480516,
+    "G": 43.800000000000004,
+    "G_direct": 43.67389442441651
+   },
+   "5": {
+    "F": 74.18412698412698,
+    "F_direct": 73.87833789924076,
+    "G": 74.97142857142856,
+    "G_direct": 74.67305672205883
+   }
+  },
+  "rates": {
+   "2+": [
+    0.015476190476190477,
+    0.01547619073440693
+   ],
+   "2-": [
+    0.4,
+    0.39999999744093995
+   ],
+   "3-": [
+    0.0005878894767783657,
+    0.0005878909828797985
+   ],
+   "3+": [
+    0.01904761904761905,
+    0.019047618961685987
+   ]
+  },
+  "null": [
+   {
+    "q": 4.0,
+    "p": 0.029322269534930296,
+    "z": 1.890848737607964
+   },
+   {
+    "q": 9.0,
+    "p": 0.0031278615691270276,
+    "z": 2.7340674333432777
+   },
+   {
+    "q": 16.0,
+    "p": 5.3523003914080434e-05,
+    "z": 3.8740395976586175
+   },
+   {
+    "q": 25.0,
+    "p": 6.081875227108996e-07,
+    "z": 4.852951404979148
+   },
+   {
+    "q": 36.0,
+    "p": 2.8078752510831957e-09,
+    "z": 5.827815823191101
+   }
+  ],
+  "coverage": [
+   {
+    "E": 5.0,
+    "lumi": 3000.0,
+    "in68": 0.6958333333333333,
+    "in95": 0.9916666666666667
+   },
+   {
+    "E": 10.0,
+    "lumi": 3000.0,
+    "in68": 0.7291666666666666,
+    "in95": 0.9916666666666667
+   },
+   {
+    "E": 8.0,
+    "lumi": 450.0,
+    "in68": 0.8875,
+    "in95": 0.9958333333333333
+   }
+  ]
+ },
+ "empirical": {
+  "F1": {
+   "blind": false,
+   "data": [
+    "G06_full.npz",
+    "G07_full.npz",
+    "G08_full.npz",
+    "G09_full.npz",
+    "G10_full.npz",
+    "G11_full.npz",
+    "H06_full.npz",
+    "H07_full.npz",
+    "H08_full.npz",
+    "H09_full.npz",
+    "H10_full.npz",
+    "H11_full.npz"
+   ],
+   "pairs": 8179344,
+   "kappa_minus_1": {
+    "jpsi": [
+     -4.270267945216265e-07,
+     7.444743396132752e-07
+    ],
+    "upsilon": [
+     -6.673366466516863e-06,
+     7.651551335558976e-06
+    ],
+    "z": [
+     -1.8325353893663965e-05,
+     0.0005121898607576388
+    ]
+   },
+   "rule": "|kappa - 1| + 5 sd < 0.01 for all three",
+   "mechanism_rejected": true,
+   "expected": "yes, from Lorentz invariance"
+  },
+  "F2": {
+   "blind": false,
+   "limits_pairs": [
+    23.549167175908217,
+    66.5885604546217
+   ],
+   "significance": null,
+   "note": "limits only; the observed counts were seen before the freeze"
+  },
+  "F3": "not run: no eligible data",
+  "significance_of_any_prediction": null,
+  "reserved_files_opened": 0,
+  "earlier_failures": "unchanged: sqrt(6) map failed all four criteria of Protocol E"
+ },
+ "files": {
+  "audit/2026-12-31-observable/theory/droplet_0435.json": "ab6cfca35c0069376fb5a13817b724ecf40baa97a5484a532028eaccf56efb16",
+  "audit/2026-12-31-observable/theory/droplet_0450.json": "75e06a1bfa2fcacbbdc8942750bb6f497ba657dd148baadbf24b8f05e38b4b7a",
+  "audit/2026-12-31-observable/theory/droplet_0470.json": "6c4c44401043513da647a0a255e5d27b7d7ee73a439d0e3b8c7c45d38b7cffec",
+  "audit/2026-12-31-observable/theory/droplet_0500.json": "e7a419c9d7bed227900faac5d6c40f5299087866e19fc8f210758bed4a130772",
+  "audit/2026-12-31-observable/theory/droplet_0550.json": "80fd6923e9759392a5fa13a1014fa29bc4bd842ae4c08f19eefc0fcda93663eb",
+  "audit/2026-12-31-observable/theory/droplet_0600.json": "cc2a915e12918883e206fafdf8af52aa13804eaa97eb26bd2465173bb3d0702f",
+  "audit/2026-12-31-observable/theory/finite_size.json": "3291268fccfd184c412925b743baa7b7f91830b27d45fb01bcde26f2a4e9ebbd",
+  "audit/2026-12-31-observable/theory/healthy_line_s1.json": "dbc4591113d58e4c1c903afea37237c2a5c6e163775a366c84179d813b0e41a1",
+  "audit/2026-12-31-observable/theory/healthy_line_s1_m1.json": "a8786279bcc5a766f8d14bcf0cebda58c71186d760df3839fc035b2a56fc74df",
+  "audit/2026-12-31-observable/theory/healthy_line_s3.json": "c1b0b597be8494f586d38f8d601ee3d937ce1d019cc5c0fc6cf05f71f605c586",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.125.json": "cd22d6add8531ade6bc861e7f32d3a0b6bafece3eb7ad4e26e435f22df42a8ec",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.125_m1.json": "a54441a6ca0f87c5921c0e1da14078c8fc4a89455ac78f031f21694ea0c1b7a8",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.16.json": "244feef5fe05345b544edcc3ab37203b01af7a9b5cb650072142ab6b58a2946a",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.16_s3.json": "9be721e89090fe9a61510fb3c6482deffc5ae2e45080b0ad74720fd67f5a95ab",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.1_m1.json": "895f88bbd78b1233b30c0f727c65306a4251a37ac65cfa1fc18d5dd5da38a18a",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.2.json": "c1af9d46e2613ac845a3f10377e1f0632256fad526712f402af0990a98115078",
+  "audit/2026-12-31-observable/theory/healthy_modes_10_.2_s3.json": "a755a9e368028c6705f166bae30e50305d1ec697df534613215f84517747c976",
+  "audit/2026-12-31-observable/theory/healthy_modes_14_.125.json": "e9c242957fb14269d58ffd5cb682dc41ddc9d23de4cf47d96bd2ecddc51fc528",
+  "audit/2026-12-31-observable/theory/healthy_modes_14_.16.json": "c89e142affa28bf8ad9872df57dfa5a9707e7b9ed373abab81f1c31e4f0ab049",
+  "audit/2026-12-31-observable/theory/healthy_modes_14_.2.json": "fdb976823d74e47749928d16a43775e64c2a8041b63408c3f4f159dea1d25635",
+  "audit/2026-12-31-observable/theory/healthy_modes_20_.125.json": "ea4968688d077ccd034e9594466cf2c729b39abad0db9c71482c1a148550d7c3",
+  "audit/2026-12-31-observable/theory/healthy_modes_20_.16.json": "b1004dbe47b6b4f6fc9f4eaa48dc78088ca523c6c5863b59a4214ed51fea637f",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.125.json": "ae63434105fbd02571de79250306cd4f930fb93fefe5002edf69b68763470e5f",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.125_m1.json": "a3dbb5600ed03b526dd2c49c3c334276e5cce81b43bbebfcb971b3d1bf97dfc3",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.16.json": "860a1fc6360b8d653fe83096ebf1b31db062e0662e26d5f2bb54e487eae4289b",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.16_s3.json": "60d39a40b9baadb7bd687e6774a1c683370d385a0316e7e1495c0d3eb737b0d1",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.1_m1.json": "f7e3bc009fae195de343fbddf080d087ac3471055d060ec468986fcb0e00c6ac",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.2.json": "2e0789f3948ffb9a8f0af4332c3559e1e6c00f4e978d45a952c48543a9369d8d",
+  "audit/2026-12-31-observable/theory/healthy_modes_6_.2_s3.json": "ec96e666a69dca6a71ba628c14356a4f93e75087f01b107ffa68026aa9f80138",
+  "audit/2026-12-31-observable/theory/healthy_ring_14_.2.json": "b2404c9ddf45fd9ae65e9c72085cb3a0bad794513e86a8ec7b1ef2d4e1fb50bd",
+  "audit/2026-12-31-observable/theory/healthy_ring_14_.25.json": "a34a99ff14e1997c5a36b608c9ea4efce9dcb666287dbc15e8f9a526c4e6301b",
+  "audit/2026-12-31-observable/theory/healthy_ring_4_.2.json": "79824c0c55857379c8529ff4e8c412d828066e2cfdaaaa650c2bf2cda23e5cde",
+  "audit/2026-12-31-observable/theory/healthy_ring_4_.25.json": "2d37b5138f542d1ef3092b4f4240093a12605c3c63f2ec15101dd6e5b185c248",
+  "audit/2026-12-31-observable/theory/healthy_ring_6_.2.json": "c1cd7071176bdf5029e54fb3c02d5f4d12592e8b70a52e17a97a893227d8c460",
+  "audit/2026-12-31-observable/theory/healthy_ring_6_.25.json": "708182ce6fdbf27824d55a2a2274748d378a62305697cb497d562097c2047822",
+  "audit/2026-12-31-observable/theory/healthy_ring_9_.2.json": "9fb52e4f407c190a0e24675e003fd2a5de1e335c057da98a7379595635f40f07",
+  "audit/2026-12-31-observable/theory/healthy_ring_9_.25.json": "1b569af41c896d01adffbf3da387b66d7ac096f611e5ab4a9d39d45ec242be0a",
+  "audit/2026-12-31-observable/theory/kinetic_metrics.json": "73d69b0de8b0e5fc5eabdbe24117c4e6d742c83941e1212d1d24b34c04ba62fd",
+  "audit/2026-12-31-observable/theory/photon_transitions.json": "fe6b679e2c072e3eb0e73eab04bf245793a849b3ea92074f1cafc43dd107e627",
+  "audit/2026-12-31-observable/theory/ring_rest_10.json": "66dc24f173fcec5c7f17f3431d4d8122a450c494620a047a831a9ec37fc8c3d9",
+  "audit/2026-12-31-observable/theory/ring_rest_14.json": "b35b84a02e491e32b681f9f0881f3a6d0f02ded5dd4addb12569446c0ae89600",
+  "audit/2026-12-31-observable/theory/ring_rest_20.json": "487f82bbdca827501d1b28bbefa5cec409ee9ec3e12be5d8a3e0c914624a3323",
+  "audit/2026-12-31-observable/theory/ring_scales.json": "1c1de206d2465f9c30a5c226c2a0dd318b8db9e6b34c6c136df98bcc63cae1dd",
+  "audit/2026-12-31-observable/theory/ring_turning_10.json": "ff13eea72af244e885e8f12ea89cce2a8d35847d6a05670ef92bb63194a4bafd",
+  "audit/2026-12-31-observable/theory/ring_turning_14.json": "d195049be90e88c2295812727fd397327c6a7e07da1e6e1545897d3a0fa5a99f",
+  "audit/2026-12-31-observable/theory/ring_turning_8.json": "09e5d16d0fd8301ffb838c940abf6668dee64751414cb3770e01184c8ba6ca49",
+  "audit/2026-12-31-observable/theory/self_field.json": "323bcb3bea16ac477a083ba9c41934c60c45c4e4ff845da6d671ed0f527c5970",
+  "audit/2026-12-31-observable/theory/spherical_bare.json": "7016de58667523025cb5e5d75086ed3d97d0b74fd88824b5406383b20d534d3c",
+  "audit/2026-12-31-observable/theory/string_B.json": "872d204603a3d5fb1fd5e7ee387aea2c0883c16fc327db2ba58f9c3e5fde2e44",
+  "audit/2026-12-31-observable/theory/string_C.json": "d9b4618d231ca1d68d7eb5ae6c1993fa719ab0a29c1dd71e99d09e6c9424317e",
+  "audit/2026-12-31-observable/theory/string_D.json": "99c4c087246d798ec60ede1f00ce861b588a3ef68db0ed4543bbe0523fa4d252",
+  "audit/2026-12-31-observable/theory/vacuum_kernel.json": "e559f54ec38608a468478288dcb3a8751212d3afccac0f5bcff8d9d038222171",
+  "audit/2026-12-31-observable/statistics/asimov.json": "787fc90ec7d94e450d60d913172f617c1adf8245417ae93c664862da6b1e5e44",
+  "audit/2026-12-31-observable/statistics/box_toys_100.json": "a5170f80c0abd50cf7f343e6b73d11962869834dfbca74ff7af097eee64eb7ab",
+  "audit/2026-12-31-observable/statistics/box_toys_300.json": "e88c71db201cca93bf9385b0cd7ad075f6e21984a5fe188988d7c7d9150372b0",
+  "audit/2026-12-31-observable/statistics/coverage_21.json": "f6b769a9552f2ccd1bb7b8a6ddb11a2bd13576ce9ef5c4330c2d53c7b2d555d4",
+  "audit/2026-12-31-observable/statistics/coverage_22.json": "59a0c1c2ccf23476901a808da0ed91f8340ec29dc92139a65e9d3955da09d0dc",
+  "audit/2026-12-31-observable/statistics/coverage_23.json": "3be5ef9c01aa1c6d5e83e9b15abe55eb6859602baf454e55391ff9e644035850",
+  "audit/2026-12-31-observable/statistics/coverage_24.json": "a69db1cf31415422527666e4615d912564632111d5549fb5e30f7f1925f7afc2",
+  "audit/2026-12-31-observable/statistics/photon_boxes.json": "355d2f92e35dcaac842310df82327b59adb8d354d9fdc98e2f59965bcbb52699",
+  "audit/2026-12-31-observable/statistics/summary.json": "80b8d34856df51565ce3ce45cd158c656a89011b76d3777c8e72008a0655f812",
+  "audit/2026-12-31-observable/statistics/tail_11.json": "6c83f86f3e784883f1f36e6a70d17024d7939f1b64108887a3874c1a006f4d8e",
+  "audit/2026-12-31-observable/statistics/tail_12.json": "0d4b1cb1907cb83467d479f7b496d923e0e58a762280edba8f399ce0033e9d32",
+  "audit/2026-12-31-observable/statistics/tail_13.json": "bc4c206d2d515eac8c8f03bfa96094e22b04aa50333efe1d983a879de228bd03",
+  "audit/2026-12-31-observable/statistics/tail_14.json": "8bde19f79809a7683c1c3206a84f672780e3936ed5e73db675a8777c33e44f82",
+  "audit/2026-12-31-observable/empirical/momentum_f1.json": "161b63f93eec92d265cd23969aba9203d7a659ab5428b6b23e904d345576e2ad",
+  "audit/2026-12-31-observable/empirical/pair_limits_f2.json": "a083a3d22fb4fd43eeaf68e49580c5fbc09d7d8128ff72be3ccd63c6ef8a8fd7"
+ }
+}

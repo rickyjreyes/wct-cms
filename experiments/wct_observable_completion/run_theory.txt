@@ -1,0 +1,39 @@
+kinetic_metrics.py T/kinetic_metrics.json
+vacuum_kernel.py T/vacuum_kernel.json
+photon_transitions.py T/photon_transitions.json
+photon_boxes.py T/../statistics/photon_boxes.json
+relativistic_ring.py static T/ring_rest_10.json 10
+relativistic_ring.py static T/ring_rest_14.json 14
+relativistic_ring.py static T/ring_rest_20.json 20
+relativistic_ring.py turning T/ring_turning_8.json 8 .35 .3 11 .36
+relativistic_ring.py turning T/ring_turning_10.json 10 .35 .3 11 .36
+relativistic_ring.py turning T/ring_turning_14.json 14 .5 .35 12 .4
+carrier_string.py C T/string_C.json -.05 .05 21
+carrier_string.py B T/string_B.json -.05 .05 21
+carrier_string.py D T/string_D.json -.05 .05 21
+tied_string.py T/healthy_line_s1.json 1 .1 1 200 1.3 1.7
+tied_string.py T/healthy_line_s3.json 3 .1 1 200 .8 1.
+tied_string.py T/healthy_line_s1_m1.json 1 1 1 200 1.6 2.
+spherical_states.py bare T/spherical_bare.json
+spherical_states.py .6 T/droplet_0600.json
+spherical_states.py .55 T/droplet_0550.json
+spherical_states.py .5 T/droplet_0500.json
+spherical_states.py .47 T/droplet_0470.json
+spherical_states.py .45 T/droplet_0450.json
+spherical_states.py .435 T/droplet_0435.json
+healthy_ring.py T/healthy_ring_N_H.json N H 1 .1 1 5                 (N = 4 6 9 14, H = .2 .25)
+ring_scales.py I                                                    (I = 0 to 9, prints one row of T/ring_scales.json)
+healthy_modes.py T/healthy_modes_N_H.json N H 3                      (N = 6 10 14, H = .125 .16 .2; N = 20, H = .125 .16)
+healthy_modes.py T/healthy_modes_N_H_m1.json N H 3 1 1 1 5 1.6 2     (N = 6 10, H = .1 .125)
+healthy_modes.py T/healthy_modes_N_H_s3.json N H 3 3 .1 1 10 .8 1    (N = 6 10, H = .16 .2)
+finite_size.py T T/../statistics/photon_boxes.json T/finite_size.json
+ring_statistics.py asimov T/../statistics/asimov.json
+ring_statistics.py tail T/../statistics/tail_I.json I 250            (I = 11 to 14)
+ring_statistics.py coverage T/../statistics/coverage_I.json I 60     (I = 21 to 24)
+momentum_test.py T/../empirical/momentum_f1.json FILES               (test F1; 12 dimuon extracts of Protocol C)
+pair_limits.py T/../empirical/pair_limits_f2.json                    (item F2)
+self_field.py T/ring_scales.json T/../statistics/photon_boxes.json T/self_field.json
+summary.py T/../statistics
+experiments.py T/../statistics T/../experiments.json
+observable_figures.py T/../figures
+receipts.py T/../receipts.json

@@ -1,0 +1,104 @@
+{
+ "limits": {
+  "opal": {
+   "energy": 206.6,
+   "m": 98.0,
+   "sigma_pb": 0.020725955073870046,
+   "photon_only_pb": 0.01878577668654193,
+   "published_limit_pb": [
+    0.005,
+    0.028
+   ]
+  },
+  "cms": {
+   "m": 515.0,
+   "leading_order_fb": 0.15866986008605347,
+   "photon_only": 524.2277361888871,
+   "charge_2": 678.3691243999368,
+   "charge_two_thirds": 432.344439992798,
+   "charge_one_third": 313.0093889249347
+  }
+ },
+ "rows": [
+  {
+   "k": 2.5,
+   "share": 0.2526722941059018,
+   "m_limit": 363.77833328047194,
+   "largest_beta": 0.6,
+   "proved_threshold_per_turn": 909.4458332011799,
+   "sampled_threshold_per_turn": 3105.4875407447453,
+   "sampled": 4.268378922873375
+  },
+  {
+   "k": 3.0,
+   "share": 0.584179875330221,
+   "m_limit": 450.2542980207407,
+   "largest_beta": 0.7453559924999299,
+   "proved_threshold_per_turn": 1350.7628940622221,
+   "sampled_threshold_per_turn": 4501.448087711799,
+   "sampled": 4.998784139873377
+  },
+  {
+   "k": 4.0,
+   "share": 0.8880037270036761,
+   "m_limit": 496.86474767034093,
+   "largest_beta": 0.8660254037844386,
+   "proved_threshold_per_turn": 1987.4589906813637,
+   "sampled_threshold_per_turn": 6555.325472441338,
+   "sampled": 6.596690048124178
+  },
+  {
+   "k": 5.0,
+   "share": 0.9692291362101284,
+   "m_limit": 506.5751673302991,
+   "largest_beta": 0.916515138991168,
+   "proved_threshold_per_turn": 2532.875836651496,
+   "sampled_threshold_per_turn": 7592.276763587475,
+   "sampled": 7.493731684085029
+  },
+  {
+   "k": 6.0,
+   "share": 0.9911525782929227,
+   "m_limit": 509.0318097969779,
+   "largest_beta": 0.9428090415820634,
+   "proved_threshold_per_turn": 3054.190858781867,
+   "sampled_threshold_per_turn": 9681.841353572456,
+   "sampled": 9.510055331742391
+  }
+ ],
+ "first_correction": [
+  {
+   "cutoff_over_m": 2.0,
+   "amplitude": {
+    "1": 0.04274487434911125,
+    "15": 0.6411731152366688
+   }
+  },
+  {
+   "cutoff_over_m": 3.0,
+   "amplitude": {
+    "1": 0.018997721932938333,
+    "15": 0.284965828994075
+   }
+  },
+  {
+   "cutoff_over_m": 4.0,
+   "amplitude": {
+    "1": 0.010686218587277812,
+    "15": 0.1602932788091672
+   }
+  },
+  {
+   "cutoff_over_m": 6.0,
+   "amplitude": {
+    "1": 0.004749430483234583,
+    "15": 0.07124145724851876
+   }
+  }
+ ],
+ "floor": {
+  "s": 0.1797,
+  "c_least": 0.006293461527357715,
+  "least": 1.1321653846062663
+ }
+}

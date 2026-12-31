@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-31",
+ "next_eligible": "first public Run 3 (13.6 TeV) spectra of soft same-flavour lepton pairs with missing momentum, CMS or ATLAS",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Future e+e- collider at 340-365 GeV, soft photons with missing energy",
+   "role": "pattern: ratios, equal box widths, line shapes, bands",
+   "specificity": "high: three ratios and common width",
+   "free_parameters": "E, n, rapidity, yields",
+   "background": "continuous; neutrino pairs with a photon",
+   "data": "does not exist",
+   "eligible": true,
+   "needed": {
+    "second_level_5_sigma": 60.22791922077886,
+    "ratio_test_4_sigma": 300
+   },
+   "luminosity_per_year_ab": 0.672,
+   "cross_section_fb": 0.08928571428571427,
+   "limits": "mass below 180 GeV, so level energies below about 1 to 2 GeV",
+   "sources": [
+    "https://arxiv.org/pdf/2505.00272",
+    "https://arxiv.org/pdf/2505.00274"
+   ]
+  },
+  {
+   "rank": 2,
+   "name": "CMS and ATLAS Run 3, soft lepton pairs with missing momentum",
+   "role": "existence and limits; first eligible data",
+   "specificity": "low: a level ratio needs more than 10^4 pairs",
+   "free_parameters": "E and four yields",
+   "background": "measured in control regions, about 270 events in 137/fb",
+   "data": "recorded; spectra not public on 2026-12-31",
+   "eligible": true,
+   "needed": {
+    "pairs_3_sigma": 38.73587512771337,
+    "pairs_5_sigma": 71.91782834070182
+   },
+   "luminosity_fb": 300.0,
+   "cross_section_fb": 0.1598173963126707,
+   "limits": "mass in the hundreds of GeV for level energies of a few GeV",
+   "sources": [
+    "https://cerncourier.com/a/the-lhc-completes-its-third-run/",
+    "https://arxiv.org/abs/2111.06296"
+   ]
+  },
+  {
+   "rank": 3,
+   "name": "High-luminosity LHC, same channel",
+   "role": "existence",
+   "specificity": "low",
+   "free_parameters": "E and four yields",
+   "background": "as Run 3",
+   "data": "does not exist",
+   "eligible": true,
+   "needed": {
+    "pairs_3_sigma": 106.73208891603281,
+    "pairs_5_sigma": 195.96147362790362
+   },
+   "luminosity_fb": 3000.0,
+   "cross_section_fb": 0.06532049120930121,
+   "limits": "as Run 3",
+   "sources": []
+  },
+  {
+   "rank": 4,
+   "name": "Heavy-ion collisions, soft photons or pairs",
+   "role": "production from many quanta, where the few-particle suppression need not apply",
+   "specificity": "none yet: no rate, very large soft background",
+   "free_parameters": "as above, and a thermal rate",
+   "background": "very large",
+   "data": "exists",
+   "eligible": false,
+   "needed": null,
+   "limits": "no quantitative prediction",
+   "sources": [
+    "https://arxiv.org/abs/1705.07052"
+   ]
+  },
+  {
+   "rank": 5,
+   "name": "LHCb Run 3, prompt soft muon pairs",
+   "role": "none for a neutral ring that leaves no signal: no missing momentum",
+   "specificity": "low",
+   "free_parameters": "as Run 3",
+   "background": "very large",
+   "data": "exists",
+   "eligible": false,
+   "needed": null,
+   "limits": "pair spectrum without a tag",
+   "sources": [
+    "https://home.cern/lhc-delivers-record-number-particle-collisions-2025/"
+   ]
+  },
+  {
+   "rank": 6,
+   "name": "Belle II",
+   "role": "excluded for these rings",
+   "specificity": "high",
+   "free_parameters": "as the first",
+   "background": "continuous",
+   "data": "exists",
+   "eligible": false,
+   "needed": null,
+   "limits": "mass below 5.2 GeV would need level energies below about 26 MeV",
+   "sources": [
+    "https://www.kek.jp/en/press/202606051400"
+   ]
+  },
+  {
+   "rank": 7,
+   "name": "CMS 2016 open data, soft pairs with missing momentum",
+   "role": "method development only",
+   "specificity": "low",
+   "free_parameters": "as Run 3",
+   "background": "as Run 3",
+   "data": "exists; same events as the published 137/fb result whose counts were seen",
+   "eligible": false,
+   "needed": null,
+   "limits": "not independent",
+   "sources": [
+    "https://cms.cern/news/cms-releases-13-tev-proton-collision-data-2016",
+    "https://arxiv.org/abs/2111.06296"
+   ]
+  }
+ ]
+}

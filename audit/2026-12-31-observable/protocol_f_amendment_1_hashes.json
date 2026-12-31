@@ -1,0 +1,7 @@
+{
+ "experiments/wct_observable_completion/reports/PROTOCOL_F_AMENDMENT_1.md": "9ef7720e483fe21393c1d275ad978d3474460d81c16cd33ceee682637f8fb714",
+ "experiments/wct_observable_completion/healthy_modes.py": "94b8852e1afc98b31d082f95cf18c7519c107082635a7285fa0cc7a6b7971b0f",
+ "experiments/wct_observable_completion/finite_size.py": "c177becc5f257c84ce1a1a2459bb71ea7e4c44b793a72449de50ed164951daa9",
+ "audit/2026-12-31-observable/registry_amendment_1.json": "4915fff611da784912b2ba8f7508d07058bf76ed9196dd36021f9e25c4631814",
+ "audit/2026-12-31-observable/theory/finite_size.json": "3291268fccfd184c412925b743baa7b7f91830b27d45fb01bcde26f2a4e9ebbd"
+}

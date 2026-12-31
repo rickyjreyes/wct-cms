@@ -1,0 +1,15 @@
+{
+ "experiments/wct_observable_completion/reports/PROTOCOL_F.md": "19a088f155d91980ed299f731a606d68e5572ef879a2bc2f1f436d63ed9f93cf",
+ "experiments/wct_observable_completion/momentum_test.py": "10a9ddc6d4f0ea57822484d7f7e77fd9db072940bab27e54bde630fa3e5ef46c",
+ "experiments/wct_observable_completion/pair_limits.py": "af97166eae2cd540e528734d0994db319de4a85c6a22bfde86cdfe910dbc48d1",
+ "experiments/wct_observable_completion/pair_endpoints.py": "404d201b459f7a041d690bdc3359021407dad232390759645323257ac3d0b88e",
+ "experiments/wct_observable_completion/photon_transitions.py": "970a7506046a5fea804afb01f119db4396280344168e221c2dc77672a60d88f2",
+ "experiments/wct_observable_completion/photon_boxes.py": "d7f3a6caf6afaf982c3897a2b144372b711a0ac926edc7fc052ad4ea7d970eaf",
+ "experiments/wct_observable_completion/ring_statistics.py": "a913cd791abb96f43e51e1648a2d36bc940bb8b9b349a6d3abc333efe6fb5900",
+ "experiments/wct_observable_completion/tied_string.py": "d42f89ecdbe340bfc83e641492fb855cdbb477d1369c79c0f5635bdcbb060e60",
+ "experiments/wct_observable_completion/registry.py": "3b94208b6186412ca64ac7eb87e7f9aef7208ac799518c277afd7ec7fdc263d8",
+ "audit/2026-12-31-observable/registry.json": "8d0036d2c63d7ebfde0fff88fc15477841b340fdf6030fbb1a5b81e1e9f87b9a",
+ "audit/2026-12-31-observable/theory/healthy_line_s1.json": "dbc4591113d58e4c1c903afea37237c2a5c6e163775a366c84179d813b0e41a1",
+ "audit/2026-12-31-observable/theory/photon_transitions.json": "fe6b679e2c072e3eb0e73eab04bf245793a849b3ea92074f1cafc43dd107e627",
+ "audit/2026-12-31-observable/theory/kinetic_metrics.json": "73d69b0de8b0e5fc5eabdbe24117c4e6d742c83941e1212d1d24b34c04ba62fd"
+}

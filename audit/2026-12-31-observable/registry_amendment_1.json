@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-31",
+ "reason": "frozen errors too small for rings of 10 to 14 turns in the healthy theory; no observed data used",
+ "law": "ln ratio = ln thin + C/n^2",
+ "predictions": [
+  {
+   "id": "F-1a",
+   "replaces": "F-1",
+   "name": "E(2-)/E(2+)",
+   "thin": 1.2909944487358056,
+   "C": -0.45,
+   "C_error": 0.2,
+   "at_n10": 1.2851980254503477,
+   "at_n10_error": 0.0025703960509006955
+  },
+  {
+   "id": "F-2a",
+   "replaces": "F-2",
+   "name": "E(3-)/E(2+)",
+   "thin": 2.8284271247461903,
+   "C": -2.4,
+   "C_error": 0.5,
+   "at_n10": 2.7613529829813572,
+   "at_n10_error": 0.013806764914906787
+  },
+  {
+   "id": "F-3a",
+   "replaces": "F-3",
+   "name": "E(3+)/E(2+)",
+   "thin": 3.1622776601683795,
+   "C": -3.0,
+   "C_error": 0.5,
+   "at_n10": 3.0688182311506313,
+   "at_n10_error": 0.015344091155753158
+  }
+ ]
+}

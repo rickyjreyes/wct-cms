@@ -1,0 +1,43 @@
+{
+ "n": 10,
+ "h": 0.2,
+ "x": 1.0,
+ "levels": {
+  "2-": {
+   "omega2": 0.0011910515338795923,
+   "below_zero": 0,
+   "below_window": 0,
+   "inside_window": 1,
+   "listed": 1,
+   "other_gauge_weight": 6.13664674631309e-12,
+   "leak": 2.1755397483502747e-10
+  },
+  "2+": {
+   "omega2": 0.0008312893661080944,
+   "below_zero": 0,
+   "below_window": 0,
+   "inside_window": 1,
+   "listed": 1,
+   "other_gauge_weight": -3.732125719579926e-12,
+   "leak": 2.1755397483502747e-10
+  },
+  "3-": {
+   "omega2": 0.005200863321344183,
+   "below_zero": 0,
+   "below_window": 1,
+   "inside_window": 1,
+   "listed": 1,
+   "other_gauge_weight": 5.477840403500522e-13,
+   "leak": 1.6613910247542663e-10
+  },
+  "3+": {
+   "omega2": 0.006142120338008652,
+   "below_zero": 0,
+   "below_window": 1,
+   "inside_window": 1,
+   "listed": 1,
+   "other_gauge_weight": 1.0293987884324451e-12,
+   "leak": 1.687254780335934e-10
+  }
+ }
+}

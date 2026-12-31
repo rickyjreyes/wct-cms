@@ -1,0 +1,56 @@
+{
+ "vertices": {
+  "2": "V**2 + a**2*m**2 + b**2*m**2 + da**2 + db**2",
+  "3": "-2*A*e*q*(a*db - b*da)",
+  "4": "A**2*a**2*e**2*q**2 + A**2*b**2*e**2*q**2 - V**2*a**2 - V**2*b**2 + a**2*da**2 + 2*a*b*da*db + b**2*db**2"
+ },
+ "waves": {
+  "I0J0": "-s*(2*c*s - 3*f**2)/(48*pi*f**4)",
+  "I0J2": "c*s**2/(480*pi*f**4)",
+  "I1J1": "s*(3*c*s + 2*f**2)/(192*pi*f**4)",
+  "I2J0": "s*(2*c*s - 3*f**2)/(96*pi*f**4)",
+  "I2J2": "-c*s**2/(960*pi*f**4)"
+ },
+ "gauge": "0",
+ "cross_sections": {
+  "ee": "pi*Q**2*alpha**2*beta**3*q**2/(3*s)",
+  "gg": "2*pi*alpha**2*q**4*(beta*(2 - beta**2) - (1 - beta**4)*log((beta + 1)/(1 - beta))/2)/s"
+ },
+ "reach": {
+  "0.0": 7.089815403622064,
+  "0.01": 7.9911523585237925,
+  "0.03": 9.780969758287618,
+  "0.1": 7.525216933284381,
+  "0.3": 5.288736942038065,
+  "1.0": 3.724405222062554,
+  "3.0": 2.7581559890983534,
+  "10.0": 2.0090166255593203
+ },
+ "selection": [
+  [
+   "degree n",
+   "homotopy class of (phi, sigma): R^3 -> S^3, exact for smooth fields on the sphere",
+   "rings only in pairs n, -n (or sets with total 0); threshold 2 M_n"
+  ],
+  [
+   "charge q",
+   "phase of sigma",
+   "sigma only in pairs; threshold 2 m; sigma is stable"
+  ],
+  [
+   "C_phi",
+   "phi -> phi*, V -> -V",
+   "no single V, no photon-V mixing at any order"
+  ],
+  [
+   "C = C_phi C_sigma",
+   "keeps n; photon and V odd",
+   "one photon -> ring pair needs C odd: J = 0^{++} with 1^{+-}, 1^{+-} with 2^{++}, ...; two J = 0 ground states need two photons"
+  ],
+  [
+   "parity and spin",
+   "one photon is 1^{--}",
+   "ring pair in odd relative L; amplitude at threshold ~ velocity, rate ~ velocity^3"
+  ]
+ ]
+}
