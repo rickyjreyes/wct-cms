@@ -100,7 +100,7 @@ def inertia(R, R2, p, plane):
     n0 = R.total(lambda t, u: {1: mp.cos(u)}, 4)
     W = n0 / (8 * mp.pi)
     slope = W - (R2.total(lambda t, u: {1: mp.cos(u)}, 4) / (8 * mp.pi) - W) / mp.log(R2.a / R.a)
-    L = R.total(lag, 2 * p + 4) / (4 * mp.pi)
+    L = R.total(lag, 2 * p + 4) / (4 * mp.pi) / (1 if p else 2)          # mean square of the displacement: 1/2 for a wave, 1 for p = 0
     return 2 * (W + (4 * L - (slope / p ** 2 if plane else 0)) / (1 + mp.mpf(1) / p ** 2 if plane else 1))
 
 

@@ -160,3 +160,158 @@ def test_evolution_conserves(rings):
     c = b.measure()
     assert abs(c["K"] + c["V"] - a["K"] - a["V"]) < 1e-3
     assert abs(c["degree"] - a["degree"]) < .05 and c["gauss"] < 1e-4
+
+
+def test_amended_runs_confirm_the_field_formulas():
+    v = stored("verdicts/amended.json")
+    assert all(q["passed"] for q in v["G1b"].values())
+    assert all(abs(q["extrapolated"] - 1) < .05 for q in v["G1b"].values())
+
+
+def test_relations_hold_on_solved_rings():
+    v = stored("verdicts/amended.json")
+    assert not v["G2"]["x=0 r+"]["passed"]                          # the failure under Amendment 2 stays on record
+    assert all(q["passed"] and abs(q["extrapolated"]) < .02 for q in v["G2_amendment3"].values())
+    assert all(q["passed"] and q["change_passed"] for k, q in v["G2"].items() if not k.startswith("x=0"))
+    assert all(q["passed"] for q in v["G3"].values())
+
+
+def test_bending_stiffness_changes_sign():
+    r = stored("theory/stiffness.json")
+    b = {(v["s"], v["m2"], v["mesh"], v["box"]): v["B"] for v in r}
+    fine = [v for k, v in b.items() if k[:2] == (.1, .1)]
+    assert max(fine) < 0 and max(fine) - min(fine) < 1e-3
+    assert b[.25, .1, 200, 12.] > 0
+
+
+def test_spin_and_rate_separate_scalar_from_fermion():
+    import identity
+    for b in (.3, .6, .9, .99):
+        s = identity.spin(b)
+        assert s["rate_ratio"] > 4 and s["events_3_sigma"] < 80
+
+
+def test_stability_scores_keep_the_frozen_failure():
+    v = stored("verdicts/stability.json")
+    assert len(v["G5"]) == 8 and all(q["passed"] and q["every_sector"] for q in v["G5"].values())
+    assert not any(q["passed"] for q in v["G6b"].values())            # as frozen: failed, and stays so
+    assert not any(q["passed"] for q in stored("verdicts/stability_frozen.json")["G6b"].values())
+    r = v["refined"]
+    assert set(r["G6b"]) == {"kick01", "kick03"}
+    for q in r["G6b"].values():
+        assert q["passed"] == all(q["conditions"].values())
+        assert q["turns"] == [-6] and q["gap"] == 0                    # whole ring, integer ring number at every sample
+    assert set(r["G6a"]) == {"mode_in", "mode_out"} and all(q["passed"] for q in {**v["G6a"], **r["G6a"]}.values())
+
+
+def test_stability_scores_follow_from_the_stored_runs(tmp_path):
+    import stability_verdicts
+    new = stability_verdicts.main(A / "stability", A / "charged_scan/s1_m.1_n6_x0_h.25_far6.json", tmp_path / "v.json")
+    assert json.loads(json.dumps(new)) == stored("verdicts/stability.json")
+
+
+def test_compact_states_lie_above_rings():
+    g = stored("verdicts/stability.json")["refined"]["G7"]
+    assert set(g) == {str(n) for n in range(1, 7)}
+    for n in range(3, 7):
+        rows = [w for w in g[str(n)]["compact"] if w["difference"] is not None]
+        assert rows and all(w["difference"] > 0 for w in rows), n
+
+
+def test_negative_directions_at_other_couplings():
+    r = stored("verdicts/stability.json")["sectors_at_other_couplings"]
+    for k, v in r.items():
+        assert v["every_sector"], k
+        if v["B"] < 0:
+            assert v["negative"]                                       # the ring buckles where the line has negative bending stiffness
+        elif v["s"] >= 1:
+            assert not v["negative"], k
+    assert r["full_n6_s.3_e"]["negative"] and not r["full_n6_s.3_e_h.1"]["negative"]   # coarse mesh only
+
+
+def test_bending_stiffness_boundary():
+    r = stored("theory/stiffness_boundary.json")
+    assert len(r) == 9 and all(.179 < v["s0"] < .205 and abs(v["shift_of_root"]) < 1e-4 and v["sound2"] > 0 for v in r)
+    t = coupled_ring.line(.1945, 1.)                                   # just above the stored root at m2 = 1, solved afresh
+    assert 0 < t.bending()["B"] < .02
+
+
+def test_mode_sum_agrees_with_closed_forms():
+    import loop_modes as m
+    a, b = m.Ring(m.A, 9), m.Ring(m.A * (1 + m.mp.mpf(10) ** -15), 6)
+    for p in (1, 2):
+        c = m.closed(p)
+        assert abs(m.static(a, b, p, False) - c["F"]) < 1e-12 and abs(m.static(a, b, p, True) - c["G"]) < 1e-12
+        assert abs(m.inertia(a, b, p, False) - c["k_out"]) < 1e-12 and abs(m.inertia(a, b, p, True) - c["k_in"]) < 1e-12
+    s = stored("theory/loop_modes.json")
+    assert s["largest_difference"] < 1e-12 and len(s["rows"]) == 10
+    assert all(abs(float(v)) < 1e-12 for v in s["rigid_motion"].values())
+
+
+def test_second_derivation_of_rates_and_cutoff():
+    import production_checks as c
+    want = rates.ee(1500., 400.)
+    assert c.spinors(1500., 400., -1., -.5, 1.) == pytest.approx(float(want), rel=1e-10)
+    f = c.photons(np.random.default_rng(5))
+    assert f["gauge_leak"] < 1e-12 and all(v["helicity_sum"] == pytest.approx(v["formula"], rel=1e-10) for v in f["fusion"])
+    for v in c.goldstones((0., .045)):
+        assert v["independent"] == pytest.approx(v["frozen"], rel=1e-9)
+    r = [q for v in stored("production/independent.json")["slepton_table"] for q in v["ratio"]]
+    assert .95 < min(r) and max(r) < 1.15
+
+
+def test_threshold_ratio_is_a_sample_not_a_bound():
+    w = stored("production/cutoff_window.json")
+    by = {v["k"]: v for v in w["rows"]}
+    assert w["points"] == 66 and by[1.]["sampled"] == pytest.approx(3.553, abs=1e-3)
+    assert by[1.]["at"]["cutoff_over_m"] < 2                           # the least ratio sits where even one pair of quanta is above the cutoff
+    assert by[1.]["proved_pair_threshold_over_nm"] == 1. and by[4.]["sampled"] > 6.5 and by[4.]["rate_below_cutoff"] > .85
+
+
+def test_chances_are_combined_by_fisher():
+    from scipy.stats import chi2
+    d = stored("production/identification.json")
+    a, b = d["pair"]["p"]
+    assert d["pair"]["fisher"] == pytest.approx(chi2.sf(-2 * np.log(a * b), 4))
+    assert d["pair"]["fisher"] > 10 * a * b and d["pair"]["fisher_sigma"] < 5          # a product of p-values is not a p-value
+    for r in d["rows"]:
+        for k in ("log-uniform", "uniform", "doublets"):
+            c = r[k]
+            assert all(0 < v["p"] < .5 for v in c.values())
+            assert "8" not in c or c["8"]["p"] > 5 * c["4"]["p"]                       # free choice among eight lines costs a large factor
+
+
+def test_refined_score_is_labelled_and_holdout_is_prospective():
+    import refined
+    v = stored("verdicts/refined.json")
+    assert v["status"].startswith("retrospective")
+    assert json.loads(json.dumps(refined.score())) == v
+    h = v["holdout"]
+    assert {k: q["predicted"] for k, q in h.items()} == stored("theory/holdout_prediction.json")["predicted"]
+    for k, q in h.items():
+        assert q["passed"] == (abs(q["found"] - q["predicted"]) < (.01 if k.startswith("shift") else .005))
+
+
+def test_solver_misses_no_level_and_matches_the_first_solver():
+    for f in ("charged_n10_x1_h.2", "charged_n10_x1_h.16", "charged_n10_x3_h.16"):
+        for v in stored(f"checks/{f}.json")["levels"].values():
+            assert v["below_zero"] == 0 and v["inside_window"] == v["listed"] and abs(v["other_gauge_weight"]) < 1e-9 and v["leak"] < 1e-9
+    hs, x = (".16", ".125", ".1"), np.array([.16, .125, .1]) ** 2
+    a = [stored(f"checks/first_n10_h{h}_wall9.json")["omega2"] for h in hs]
+    b = [{w["level"]: w["omega2"] for w in stored(f"charged_scan/s1_m.1_n10_x0_h{h}_far6.json")["rows"]} for h in hs]
+    for k in ("2+", "2-", "3-", "3+"):
+        p, q = (np.polyfit(x, [r[k] for r in d], 1)[1] for d in (a, b))
+        assert p == pytest.approx(q, rel=3e-4), k
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
+def test_fast_time_step_equals_the_reference(rings):
+    import ring3d
+    end = []
+    for fast in (False, True):
+        b = ring3d.Box(6., 4., .4, 1., .1)
+        b.fill(rings[0.])
+        b.kick(1., 3)
+        b.run(.05, 10, fast=fast)
+        end.append((b.f.copy(), b.p.copy()))
+    assert max(np.abs(x - y).max() for x, y in zip(*end)) < 1e-12

@@ -29,7 +29,7 @@ theorem rule_5m (u v : α) : E5m u v = 12240 / 91 * E2m u v - 13400 / 91 * E2p u
 theorem two_levels_fix_both (u v u' v' : α) (h1 : E2m u v = E2m u' v') (h2 : E2p u v = E2p u' v') : u = u' ∧ v = v' := by
   unfold E2m at h1; unfold E2p at h2; constructor <;> grind
 
-/-- The self-field costs nothing when the ring is merely moved (p = 1, where S = 1), in the plane or along the axis. -/
+/-- The self-field costs nothing when the ring is merely shifted in its plane (G) or tilted (F): p = 1, where S = 1. -/
 def G (p S : α) : α := (2 * p ^ 2 - 1 / 2) * S - p ^ 2 / 2 - 1
 def F (p S : α) : α := (2 * p ^ 2 - 3 / 2) * S - p ^ 2 / 2
 theorem shift_is_free : G (1 : α) 1 = 0 ∧ F (1 : α) 1 = 0 := by unfold G F; constructor <;> grind

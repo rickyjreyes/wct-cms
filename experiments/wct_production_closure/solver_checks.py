@@ -3,7 +3,7 @@
 count    signs of pivots (Sylvester) on both sides of every stored level: the number of levels in between must be the number found, none missed, none invented
 gauge    the same levels with the squared Gauss law weighted 4 times: a physical level cannot move, a gauge direction would
 first    uncharged levels from the first implementation (healthy_modes.py: other mesh, other operators, no photon) extrapolated in h^2
-python solver_checks.py out.json charged n h x | first n h
+python solver_checks.py out.json charged n h x | first n h [distance of the wall, default 6]
 """
 import json
 import sys
@@ -44,19 +44,19 @@ def charged(n, h, x):
     return dict(n=n, h=h, x=x, levels=out)
 
 
-def first(n, h):
+def first(n, h, pad=6.):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "wct_observable_completion"))
     from healthy_modes import Rest
-    g = Rest(frozen.line(1., .1), n, h, 6.).solve()
+    g = Rest(frozen.line(1., .1), n, h, pad).solve()
     r = {}
     for w in NAMES:
         p, par = sector(w)
         r[w] = min(q for q in g.modes(p, par, k=2, near=1e-4)["omega2"] if q > 0)
-    return dict(n=n, h=h, E=g.E, omega2=r)
+    return dict(n=n, h=h, wall=pad, E=g.E, omega2=r)
 
 
 if __name__ == "__main__":
     what, n, h = sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
-    r = charged(n, h, float(sys.argv[5])) if what == "charged" else first(n, h)
+    r = charged(n, h, float(sys.argv[5])) if what == "charged" else first(n, h, *map(float, sys.argv[5:6]))
     json.dump(r, open(sys.argv[1], "w"), indent=1)
     print(json.dumps(r, indent=1))

@@ -2,7 +2,7 @@
  "core": 1e-09,
  "largest_difference": 7.228418843233136e-14,
  "rigid_motion": {
-  "axis": "-20.8027",
+  "axis": "2.48921e-60",
   "sideways_static": "4.899421e-89",
   "sideways_inertia": 4.02544696514585e-33,
   "tilt_static": 8.0508939302738e-33

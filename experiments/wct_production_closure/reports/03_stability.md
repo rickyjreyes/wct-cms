@@ -25,25 +25,64 @@ The only modes at zero are the symmetries: two gauge rotations, shifts and tilts
 
 This is a statement about the mesh. In a finite-dimensional system a strict minimum up to symmetries is orbitally stable (Lagrange and Dirichlet). For the continuum it is strong evidence, not a proof.
 
-**Not every coupling gives a stable ring.** A large ring needs positive bending stiffness B. B changes sign near s = 0.2 ([numbers](../../../audit/2026-12-31-production/theory/stiffness.json), `stiffness.py`):
+### Other couplings
 
-| s | 0.10 | 0.15 | 0.20 | 0.25 | ≥ 0.3 |
-|---|---|---|---|---|---|
-| B at m₂ = 0.1 | −0.828 | −0.390 | −0.021 | +0.304 | positive at all nine m₂ |
+@@FULL@@
 
-Below that, large rings buckle: the levels a_p·B/(UR⁴) are negative. The value at s = 0.1 is the same on four meshes. Five of the 71 scanned couplings, all with s = 0.1, lie in this region. The least ratios quoted for the threshold come from s ≥ 0.3, so they do not change. The sector counts and evolutions here are for s = 1, m₂ = 0.1.
+At s = 0.3 the six-turn ring has one or two negative directions on coarse meshes and none at h = 0.1. It is stable in the limit of a fine mesh; the coarse mesh pins it. At s = 0.1 the ten-turn ring has negative directions with three to six waves in both planes, as the negative bending stiffness demands.
 
-## 3.3 Time evolution in three dimensions
+## 3.3 Where rings buckle: the admissible region
 
-No symmetry imposed. Hidden gauge field included, photon left out (below 1% of the energy). The lattice action is gauge invariant; energy and Gauss's law are conserved by the equations themselves. Ring with n = 6, mesh 0.25, time 300, which is about 70 light-crossing times of the radius.
+A large ring needs positive bending stiffness B. Its levels are a_p·B/(UR⁴). I located B = 0 for all nine m₂ of the scan and checked each root on a finer mesh (it moves by less than 3 × 10⁻⁵ in s; [data](../../../audit/2026-12-31-production/theory/stiffness_boundary.json), `stiffness_boundary.py`):
+
+@@S0@@
+
+Two things follow for B < 0:
+
+- The ring at rest is a saddle.
+- Splitting releases energy at large n: Mₙ ≈ nK₀ + πBq₀/n, so with B < 0 smaller rings are lighter per turn.
+
+**Finite rings.** Corrections of order 1/n² shift the boundary. These are the levels of solved rings, extrapolated from three meshes (`boundary_rings.py`):
+
+@@BOUND@@
+
+**Admissible region.**
+
+| Condition | Where it holds | Kind of statement |
+|---|---|---|
+| rings do not buckle | @@REGION@@ | numerical |
+| pair threshold above the cutoff (Theorem 2) | c ≥ 1.03 × 10⁻³. At the largest g allowed (m_V < E_U), s ≥ 0.18 gives c ≥ 0.0063 | proof, with s₀ numerical |
+| the photon does not destabilise | tested at x = 0, 1, 3; the self-field stiffens every level (all b_p > 0) | proof for thin rings |
+| no level can emit a σ pair or V | n ≥ 4 at the lightest couplings | numerical |
+| σ rate calculable | E_U at least about 4m, see [1.7](01_production.md) | estimate |
+
+**What has actually been counted or evolved:** every sector at (s, m₂) = (1, 0.1), (3, 0.1), (1.8, 0.9), (1, 1) and (0.3, 0.1); time evolution at (1, 0.1) only. The rest of the region is inferred from the sign of B. It is not verified point by point.
+
+## 3.4 Time evolution in three dimensions
+
+No symmetry imposed. Hidden gauge field included, photon left out (below 1% of the energy). The lattice action is gauge invariant; energy and Gauss's law are conserved by the equations themselves. Ring with n = 6, time 300, which is about 70 light-crossing times of the radius.
+
+### As frozen (mesh 0.25)
 
 @@G6@@
 
-## 3.4 Splitting and compact lumps
+**G6b fails and stays failed.** Two reasons, found afterwards ([Amendment 4](PROTOCOL_G_AMENDMENT_4.md)): the "ring number" was a lattice integral that is not an integer and moves with the ring, and the time step was too long for the 3% kick.
+
+### As amended (mesh 0.2, half the step, integer ring number)
+
+@@G6R@@
+
+### Box and wall
+
+@@BOX@@
+
+## 3.5 Splitting and compact lumps
+
+Both kinds of start relax on the same mesh. The difference is what counts; the energies themselves still move with the mesh.
 
 @@G7@@
 
-## 3.5 Decay channels and lifetimes
+## 3.6 Decay channels and lifetimes
 
 | Channel | Status |
 |---|---|

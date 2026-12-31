@@ -29,3 +29,10 @@ No pass mark was set for these runs beforehand. They map; they do not test.
 ## Time step
 
 `ring3d_simd.c` computes the same step as `ring3d.c`, eight sites at a time. After 10 steps the two differ by 10⁻¹⁴. It is used for all evolution runs from here on. Three runs of Amendment 4 (kicks of 1% and 3%, one vibration, all at h = 0.2) had been started with the slower code. I stopped them after 18 minutes or less, without looking at any output, and started them again with the same settings.
+
+## Added while the runs were going on
+
+- **Memory.** The last holdout run (17 turns, x = 2, h = 0.125) was killed twice for lack of memory and repeated with the same settings and code. No partial output existed.
+- **Runs dropped.** Four scans of 10 and 20 turns at s = 0.1 and 0.3 were stopped or never started. They would have repeated `boundary_rings.py`.
+- **Wall of the first solver.** For ten turns without charge the two solvers differed by 1% in ω²(2⁺). The cause is the first solver's wall at distance 6: at distance 9 the difference is 0.04% at h = 0.25. Repeated with the wall at 9 and extrapolated in h², all four levels agree to 0.015%. The runs with the wall at 6 are kept.
+- **Slip in `loop_modes.py`.** The stored inertia for a shift along the axis read −20.8 instead of 0. The mean square of the displacement is 1 there, not 1/2 as for a wave. Corrected. F, G and k are for p ≥ 1 and did not change.
