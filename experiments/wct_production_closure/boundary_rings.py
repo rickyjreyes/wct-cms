@@ -1,7 +1,7 @@
 """Softest levels of solved uncharged rings near the change of sign of the bending stiffness: for which s does a ring of n turns stop buckling?
 
 omega^2 of the levels with two, three and four waves at three meshes, line in h^2. Negative: the ring at rest is a saddle and buckles.
-python boundary_rings.py out.json n m2 s1,s2,...
+python boundary_rings.py out.json n m2 s1,s2,... [factor on all three meshes]
 """
 import json
 import sys
@@ -27,12 +27,12 @@ def soft(g, p, par, guess):
     return float(eigsh(K, k=2, M=M, sigma=guess, OPinv=LinearOperator(K.shape, f.solve, dtype=float))[0].min())
 
 
-def main(out, n, m2, ss):
+def main(out, n, m2, ss, finer=1.):
     n, m2, rows = int(n), float(m2), []
     for s in (float(v) for v in ss.split(",")):
         t = frozen.line(s, m2)
         B = t.bending()["B"]
-        hs = [q * min(1., (s / .5) ** .5) for q in (.16, .125, .1)]
+        hs = [q * min(1., (s / .5) ** .5) for q in (.16 * float(finer), .125 * float(finer), .1 * float(finer))]
         r = []
         for h in hs:
             g = Repaired(t, n, h, 0., 5., 2.).solve()
