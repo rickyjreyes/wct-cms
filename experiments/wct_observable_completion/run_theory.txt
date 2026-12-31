@@ -1,0 +1,23 @@
+kinetic_metrics.py T/kinetic_metrics.json
+vacuum_kernel.py T/vacuum_kernel.json
+photon_transitions.py T/photon_transitions.json
+photon_boxes.py T/../statistics/photon_boxes.json
+relativistic_ring.py static T/ring_rest_10.json 10
+relativistic_ring.py static T/ring_rest_14.json 14
+relativistic_ring.py static T/ring_rest_20.json 20
+relativistic_ring.py turning T/ring_turning_8.json 8 .35 .3 11 .36
+relativistic_ring.py turning T/ring_turning_10.json 10 .35 .3 11 .36
+relativistic_ring.py turning T/ring_turning_14.json 14 .5 .35 12 .4
+carrier_string.py C T/string_C.json -.05 .05 21
+carrier_string.py B T/string_B.json -.05 .05 21
+carrier_string.py D T/string_D.json -.05 .05 21
+tied_string.py T/healthy_line_s1.json 1 .1 1 200 1.3 1.7
+tied_string.py T/healthy_line_s3.json 3 .1 1 200 .8 1.
+tied_string.py T/healthy_line_s1_m1.json 1 1 1 200 1.6 2.
+spherical_states.py bare T/spherical_bare.json
+spherical_states.py .6 T/droplet_0600.json
+spherical_states.py .55 T/droplet_0550.json
+spherical_states.py .5 T/droplet_0500.json
+spherical_states.py .47 T/droplet_0470.json
+spherical_states.py .45 T/droplet_0450.json
+spherical_states.py .435 T/droplet_0435.json
