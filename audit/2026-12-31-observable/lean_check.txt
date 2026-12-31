@@ -1,0 +1,22 @@
+ObservableCompletion.lean:122:0: warning: automatically included section variable(s) unused in theorem 'Virial.tension':
+  [LE R]
+  [LT R]
+  [LinearOrder R]
+  [OrderedRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LE R] [LT R] [LinearOrder R] [OrderedRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ObservableCompletion.lean:125:0: warning: automatically included section variable(s) unused in theorem 'Virial.trivial_without_field':
+  [IsCharP R 0]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsCharP R 0] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Ring.level_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ring.masses_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ring.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ring.medium_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vacuum.falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vacuum.no_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Virial.trivial_without_field' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -21,3 +21,14 @@ spherical_states.py .5 T/droplet_0500.json
 spherical_states.py .47 T/droplet_0470.json
 spherical_states.py .45 T/droplet_0450.json
 spherical_states.py .435 T/droplet_0435.json
+healthy_ring.py T/healthy_ring_N_H.json N H 1 .1 1 5                 (N = 4 6 9 14, H = .2 .25)
+ring_scales.py I                                                    (I = 0 to 9, prints one row of T/ring_scales.json)
+healthy_modes.py T/healthy_modes_N_H.json N H 3                      (N = 6 10 14, H = .125 .16 .2; N = 20, H = .125 .16)
+healthy_modes.py T/healthy_modes_N_H_m1.json N H 3 1 1 1 5 1.6 2     (N = 6 10, H = .1 .125)
+healthy_modes.py T/healthy_modes_N_H_s3.json N H 3 3 .1 1 10 .8 1    (N = 6 10, H = .16 .2)
+finite_size.py T T/../statistics/photon_boxes.json T/finite_size.json
+ring_statistics.py asimov T/../statistics/asimov.json
+ring_statistics.py tail T/../statistics/tail_I.json I 250            (I = 11 to 14)
+ring_statistics.py coverage T/../statistics/coverage_I.json I 60     (I = 21 to 24)
+momentum_test.py T/../empirical/momentum_f1.json FILES               (test F1; 12 dimuon extracts of Protocol C)
+pair_limits.py T/../empirical/pair_limits_f2.json                    (item F2)
