@@ -36,3 +36,4 @@ self_field.py T/ring_scales.json T/../statistics/photon_boxes.json T/self_field.
 summary.py T/../statistics
 experiments.py T/../statistics T/../experiments.json
 observable_figures.py T/../figures
+receipts.py T/../receipts.json

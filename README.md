@@ -16,6 +16,8 @@ Reproducible open-data analysis of a fixed-frequency residual in the CMS Run-2 o
 
 > **Update 2026-12-26, Protocol E:** For neutral wound rings with an assumed wave-type time law, ω₃/ω₂ → √6 is now derived with its finite-size, current and self-field corrections, and confirmed by a 3D evolution. One observable map is admissible: transitions that emit a muon pair, with end points in the ratio √6 (k → 7.0134). It does not explain the CMS feature: it allows no same-sign wave and at most 0.74% against 11.4%, and its spacings are unequal. √6 is generic to such rings, not specific to WCT. [Report](docs/CMS_SPECTRUM_REPORT_E_2026-12-26.md), [derivation](docs/CMS_SPECTRUM_DERIVATION_2026-12-26.md).
 
+> **Update 2026-12-31, observable completion:** The WCT functional itself gives no particle prediction: its states share no speed of light and its kernel cannot belong to a relativistic vacuum. A relativistic theory that keeps the closed, self-confined phase wave has a stable ring with predicted level ratios, photon rates and lepton-pair spectra. Its production rate is not derived, so a search can find the pattern but cannot exclude it. J/ψ, Υ(1S) and Z are excluded as bare WCT states. No signal is claimed, and the √6 map stays rejected. [Summary and verdicts](experiments/wct_observable_completion/README.md), [manuscript](experiments/wct_observable_completion/manuscript/observable_completion.pdf).
+
 ## Independent robustness and identifiability audit
 
 The audit first reproduces the historical result and then tests how strongly its interpretation depends on background, selection, binning, frequency, and nuisance assumptions.

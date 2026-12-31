@@ -1,4 +1,4 @@
-ObservableCompletion.lean:122:0: warning: automatically included section variable(s) unused in theorem 'Virial.tension':
+experiments/wct_observable_completion/formal/ObservableCompletion.lean:122:0: warning: automatically included section variable(s) unused in theorem 'Virial.tension':
   [LE R]
   [LT R]
   [LinearOrder R]
@@ -7,7 +7,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [LE R] [LT R] [LinearOrder R] [OrderedRing R] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ObservableCompletion.lean:125:0: warning: automatically included section variable(s) unused in theorem 'Virial.trivial_without_field':
+experiments/wct_observable_completion/formal/ObservableCompletion.lean:125:0: warning: automatically included section variable(s) unused in theorem 'Virial.trivial_without_field':
   [IsCharP R 0]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [IsCharP R 0] in theorem ...

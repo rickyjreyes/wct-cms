@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\graphicspath{{../../../audit/2026-12-31-observable/figures/}}
+\newcommand{\lv}[2]{#1^{#2}}
+\title{From a confined phase wave to a collider observable:\\ what follows, what does not, and how to test it}
+\author{Richard J. Reyes}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Wave confinement theory (WCT) describes stable closed rings of a complex wave. We ask whether it leads to a collider observable that can be predicted before a measurement.
+The WCT functional does not: its time law is not fixed, its states share no speed of light, and its kernel cannot be the response of a relativistic vacuum.
+The picture of a closed, self-confined phase wave survives in a relativistic theory with positive energy, which we construct and solve.
+A neutral ring at rest then has vibrational levels $2^+,2^-,3^-,3^+$ with energies $1:\sqrt{5/3}:2\sqrt2:\sqrt{10}$ if the wave carries no electric charge. With charge, the ring's own magnetic field moves these ratios along a curve with one parameter, which masses determine.
+We derive the photon rates and the lepton-pair spectra, build the likelihoods, and freeze a protocol. The production rate is not derived, so a search can find the pattern but its absence proves nothing.
+We test one mechanism on open CMS data: $J/\psi$, $\Upsilon(1S)$ and $Z$ are not states of the bare WCT action. No signal is claimed.
+\end{abstract}
+
+\section{Setting and earlier results}
+WCT rings minimise, in units of $k_s^{-1}$ and $\delta_r$,
+\begin{equation}
+F=\int\Big(1+\tfrac{A}{1+\rho}\Big)|\Delta\psi|^2-2|\nabla\psi|^2+\tfrac b2\rho^2,\qquad \rho=|\psi|^2 .
+\end{equation}
+Earlier work in the same repository showed that out-of-plane modes of thin neutral rings have $\omega_3/\omega_2\to\sqrt6$ under an assumed time law. It also showed that the map from this number to a log-periodic feature in CMS dimuon data fails all four of its frozen criteria. That verdict stands and nothing here revives it.
+
+\section{The bare theory}
+\subsection{The time law is not fixed}
+The most general conservative law of at most second order in time with the phase symmetry is
+\begin{equation}
+L=\int Z_r(\rho)(\partial_t\sqrt\rho)^2+Z_t(\rho)\rho\,\theta_t^2-g(\rho)\rho\,\theta_t-F .
+\end{equation}
+\begin{proposition}
+For $Z_r=Z_t=1+d\rho$ the field-space metric has Gaussian curvature $-2d/(1+d\rho)^3$. Theories with $d=0$ and $d\ne0$ are not related by a change of field variables. For $Z=0$ the momenta satisfy a pair of second-class constraints and the phase space has half the dimension.
+\end{proposition}
+\begin{proof}
+The kinetic term is $(1+d\rho)|\psi_t|^2$, a conformally flat metric on the $\psi$ plane. Its curvature is $-\Delta\ln(1+d\rho)/2(1+d\rho)$, and $\Delta\ln(1+d\rho)=4d/(1+d\rho)^2$. Curvature is invariant under point transformations. The second statement follows from $P_r=0$, $P_\theta+g\rho=0$, whose bracket is proportional to $(g\rho)'$.
+\end{proof}
+Equilibria, static stability and $\sqrt6$ do not depend on $Z$. Every absolute frequency does, and so does the ratio of in-plane to out-of-plane levels: the ratio of the two inertias runs from 1.9 to 18.5 over simple choices of $Z$.
+
+\subsection{No common speed of light}
+A particle needs $E^2=M^2+\kappa p^2$ with one $\kappa$ for all states and directions. We find $\kappa=0.28$ to $0.49$ for rings along the axis, $0.04$ to $0.11$ in the plane, and $0.116$ to $-0.027$ for spherical states. The same code gives $1.000000$ for a relativistic field.
+
+\subsection{The kernel is not a vacuum response}
+\begin{proposition}\label{th:kernel}
+Let a scalar field of a Lorentz-invariant theory with positive norms have static response $D(k)=\int d\mu^2\,\sigma(\mu^2)/(k^2+\mu^2)$, $\sigma\ge0$. Then $1/D$ cannot equal $(1+A)k^4-2k^2+m_0^2$.
+\end{proposition}
+\begin{proof}
+$D$ does not increase with $k$. The kernel is positive for stable parameters and smaller at $k^2=1/(1+A)$ than at $0$, so its inverse is larger there.
+\end{proof}
+The excess is a factor 2.2 to 6.0 for the parameters used so far. Proposition~\ref{th:kernel} is machine-checked in Lean for finite sums. It does not hold in a medium: a charged field with attraction and a massive vector field has the static cost $k^2+m^2+g^2/(k^2+M^2)$, least at $k^2=g-M^2$ when $g>M^2$. WCT can therefore be an effective theory of a medium, whose rings are not particles of the vacuum.
+
+\section{A relativistic theory with a stable ring}
+\subsection{Tension}
+A static ring needs a line whose tension vanishes. Let $D$ be the transverse gradient energy per length, $V\ge0$ the potential, and $\Phi$ the energy of fields and Skyrme terms transverse to the line that grow with the winding.
+\begin{proposition}
+Balance across the line gives the tension $T=D+2V-\Phi$. In a theory with two derivatives and $V\ge0$, $\Phi=0$, a line without tension is empty.
+\end{proposition}
+\begin{proof}
+Let $W$ be the energy per length of the longitudinal gradient that does not grow in a narrower line, and $N$ the part (longitudinal field, Skyrme term of the cross-section) that scales as the inverse square of its width. Stationarity under $r\to\lambda r$ gives $V+W=N$. Stretching at fixed winding gives $T=D+V+N-W-\Phi$. Together $T=D+2V-\Phi$. If $T=\Phi=0$ then $D=V=0$.
+\end{proof}
+So the theory must contain a stress of the kind $\Phi$. We take
+\begin{equation}\label{eq:action}
+\mathcal L=-|D\phi|^2-|\partial\sigma|^2-\tfrac14F^2-m^2|\sigma|^2-s\sum_{i<j}\text{(area element)}^2_{ij},\qquad |\phi|^2+|\sigma|^2=1 ,
+\end{equation}
+with the Skyrme term of the three-sphere. It is second order in time, has positive energy and one vacuum. On the axis of a vortex of $\phi$, $|\sigma|=1$: the wave $\sigma\propto e^{i n\varphi}$ cannot fade, and $n$ is a topological charge. Related rings without the gauge field are known \cite{GN,RV}; loops held by a current are reviewed in \cite{CM,GRV,BCP}.
+
+\subsection{Solution}
+For $s=1$, $m^2=0.1$ and unit gauge coupling the tension vanishes at $q=1.521$, where the energy per length is $U=24.07$, the bending stiffness $B=3.44$ and the squared sound speed $0.58$. The second variation of the straight line has no negative direction in 45 sectors.
+Finite rings were found by direct minimisation on an $(r,z)$ grid. Their bending energy is $0.98$ to $1.004$ of $\pi B/R$ for 4 to 14 turns after extrapolation in the grid spacing.
+The linearised field equations on the relaxed ring were then solved with gauge-invariant links, the full Skyrme inertia and Gauss's law, for three choices of couplings and 6 to 20 turns. The only modes at zero are those of symmetry (below $5\times10^{-6}$ after extrapolation); all others up to three waves are positive (Figure~\ref{fig:ring}).
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig1_healthy_ring}
+\caption{Left: level ratios of rings in theory (\ref{eq:action}) relative to the thin-ring values, with the fitted $C/n^2$. Right: lowest modes of a ring with 10 turns.}\label{fig:ring}\end{figure}
+
+\section{Levels}
+\subsection{Without electric charge}
+\begin{proposition}
+A thin neutral ring at rest in a Lorentz-invariant theory, with zero tension and stiff against stretching, has at leading order in $1/R$
+\begin{equation}\label{eq:levels}
+\omega^2_{\rm out}=\frac{B}{UR^4}\,p^2(p^2-1),\qquad \omega^2_{\rm in}=\frac{B}{UR^4}\,\frac{p^2(p^2-1)^2}{p^2+1} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+A boost gives a line element the momentum $Uv$ across the line and $(U-T)v$ along it, equal for $T=0$. The static energies of $\zeta=\epsilon\cos p\varphi$ and of $\xi=\epsilon\cos p\varphi$, $\eta=-(\epsilon/p)\sin p\varphi$ are $\pi B\epsilon^2/2R^3$ times $p^2(p^2-1)$ and $(p^2-1)^2$. The kinetic energies are $\pi UR\,\dot\epsilon^2/2$ times $1$ and $1+1/p^2$.
+\end{proof}
+Hence $E(\lv2+):E(\lv2-):E(\lv3-):E(\lv3+)=1:\sqrt{5/3}:2\sqrt2:\sqrt{10}$. At finite $n$ the logarithm of each ratio shifts by $C/n^2$ with $C=-0.45\pm0.2$, $-2.4\pm0.5$, $-3.0\pm0.5$. Each level carries a rotational band $M+bJ(J+1)$, starting with $0^{++},1^{+-},2^{++}$.
+
+\subsection{With electric charge}
+Photon emission needs the wave to carry charge. Then the ring has a current $I=eM/2\pi n$ and, at fixed winding, the extra energy $-\frac{I^2}{2}\oint\!\oint d\mathbf l\cdot d\mathbf l'/4\pi|\mathbf r-\mathbf r'|$. The condition of zero tension absorbs its logarithm. With $x=I^2R^2/4\pi B$ and $S_p=\sum_{j\le p}(2j-1)^{-1}$,
+\begin{align}
+\omega_{\rm out}^2&\propto p^2(p^2-1)+x\big[(2p^2-\tfrac32)S_p-\tfrac12p^2\big],\\
+\omega_{\rm in}^2&\propto\frac{p^2}{p^2+1}\Big\{(p^2-1)^2+x\big[(2p^2-\tfrac12)S_p-\tfrac12p^2-1\big]\Big\} .
+\end{align}
+The first bracket was known; the second was identified from numerical values for $p=1$ to $5$ and is not proved. In theory (\ref{eq:action}) $x=(0.16\text{ to }1.6)\,n^2/e_s^2$ for unit charge, so $x$ is at least about $0.2$ for a semiclassical ring with ten turns (Figure~\ref{fig:x}). It is measurable: $x=\alpha M^2R/4\pi n^2E_b$ with $R=(Mb)^{-1/2}$ and $E_b=\frac{n^2}{2}(M_{n+1}+M_{n-1}-2M_n)+\alpha M^2R/4\pi n^2$. The field's share of the inertia, $\alpha MR/2\pi n^2$, is not computed and is carried as an error.
+
+\begin{figure}[t]\centering\includegraphics[width=.62\textwidth]{fig5_self_field}
+\caption{Level ratios against the strength of the self-field.}\label{fig:x}\end{figure}
+
+\section{Photons and lepton pairs}
+The leading gauge-invariant coupling is $\partial\sigma\to(\partial-ieA)\sigma$. With $\mu=eMR^2/2n$, $\zeta^2=1/2ME$ and $\xi^2=\zeta^2/(1+1/p^2)$ the one-photon rates are
+\begin{equation}
+\Gamma(\lv2-)=\tfrac25\mu^2k^5\zeta^2,\quad \Gamma(\lv2+)=\tfrac{13}{840}\mu^2k^7R^2\xi^2,\quad \Gamma(\lv3+)=\tfrac{2}{105}\mu^2k^7R^2\zeta^2,\quad \Gamma(\lv3-)=\tfrac{1}{1701}\mu^2k^9R^4\xi^2 .
+\end{equation}
+They come from M2, E2+M3, M3 and E3+M4 radiation. Virtual photons give pairs with the mass spectra, in $y=1-m^2/E^2$ and per $\ln m$,
+\begin{align}
+\lv2-:&\ y^{5/2},\qquad \lv3+:\ y^{7/2},\qquad
+\lv2+:\ \tfrac{7}{39}y^{3/2}\big[(4y-3)^2+6(1-y)\big]+\tfrac{32}{39}y^{7/2},\\
+\lv3-:&\ \tfrac25y^{5/2}\big[(1-\tfrac94y)^2+\tfrac34(1-y)\big]+\tfrac38y^{9/2} .
+\end{align}
+A direct sum of the radiation of the moving loop reproduces the rates to $3\times10^{-6}$ and the shapes to $3\times10^{-5}$. A $2^-$ level that decays to the ground band ends in $J'=0,2,4$ with weights $\frac25,\frac47,\frac1{35}$ before phase space.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig2_spectra}
+\caption{Left: pair-mass spectrum of each level. Right: photon energies at fixed beam energy, for $x=0$.}\label{fig:spectra}\end{figure}
+
+\section{What can be measured}
+\paragraph{What is missing.} A ring contains tens of quanta or more. Collisions of few particles make such objects at a rate that is exponentially small \cite{DL}; in heavy-ion collisions this need not hold \cite{GR}. We derive no rate. All yields are free.
+
+\paragraph{Mass scale.} In theory (\ref{eq:action}) $Mb/E_{2^+}^2=(0.33\text{ to }0.83)\,n^2$, so a semiclassical ring with $n\ge5$ has $M/E_{2^+}\gtrsim80$. This leaves level energies of a few GeV at the LHC, below 1 to 2 GeV at a 365~GeV $e^+e^-$ collider, and nothing for $B$ factories. No mass in GeV is predicted.
+
+\paragraph{Soft pairs with missing momentum (LHC).} With the published background of \cite{CMS}, one level needs 39, 64 and 161 pairs for a local $5\sigma$ at 137, 450 and 3000~fb$^{-1}$. Weighted toys give a global $4.85\sigma$ at $q=25$: the scan costs little because the shapes are broad. For the same reason the ratios are not identifiable, even with $10^4$ pairs.
+
+\paragraph{Photon boxes ($e^+e^-$).} At fixed energy each level gives a flat box in photon energy. The geometric mean of its edges is the level energy, and all boxes have the same logarithmic width. A second level is established with about 60 photons.
+The test of the theory is the probability that three unrelated levels fit the curve. It reaches $4.5$ to $4.7\sigma$ for one ring when $x$ is known to 5\% (300 to 3000 photons per level) and $3.2\sigma$ when $x$ is free (Figure~\ref{fig:power}). \emph{A $5\sigma$ statement about the theory needs two rings of different winding.} At the design luminosity of FCC-ee \cite{FCC} 300 photons per level in five years correspond to about 0.09~fb.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig3_power}
+\caption{Left: pairs needed to establish one level. Right: significance of the ratio test.}\label{fig:power}\end{figure}
+
+\section{Tests on existing data}
+\paragraph{F1.} If $J/\psi$, $\Upsilon(1S)$ and $Z$ were states of the bare action, their reconstructed mass would drift with momentum as $m^2=M^2-(1-\kappa)p^2$. In 8.2 million dimuon pairs from twelve CMS open-data files, opened earlier under Protocol C, $\kappa-1=(-0.4\pm0.7)\times10^{-6}$, $(-7\pm8)\times10^{-6}$ and $(-0.2\pm5)\times10^{-4}$. By the rule fixed beforehand the mechanism is rejected. Relativity predicts this result, so it supports nothing else.
+\paragraph{F2.} The counts of \cite{CMS} limit each level to 24 to 30 pairs at 95\% CLs for end points of 8 to 40~GeV. We saw those counts before the protocol was frozen, while reading the table's layout. The limits are therefore not blind and we quote no significance.
+
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{fig4_tests}
+\caption{Left: $\kappa$ of known resonances and of computed bare rings. Right: limits on pairs per level.}\label{fig:tests}\end{figure}
+
+\section{Verdicts}
+\begin{center}\small
+\begin{tabular}{@{}p{.42\textwidth}p{.5\textwidth}@{}}\toprule
+Mechanism & Verdict\\\midrule
+Kinetic metric of WCT; its spherical states; masses in GeV; production rate & underdetermined\\
+Bare rings as particles; WCT kernel in a vacuum & obstructed\\
+Known resonances as bare states; historical CMS $\sqrt6$ map & falsified\\
+Kernel of a charged medium; droplet ratio $\sqrt{30/8}$ & mathematically derived only\\
+Level curve of the relativistic ring; pair spectra; branching; evenly spaced turning ring & conditionally testable\\\midrule
+Derived and testable without further input & none\\\bottomrule
+\end{tabular}\end{center}
+The level curve belongs to every relativistic neutral ring. It tests the picture of a closed confined wave, not the WCT functional.
+
+\paragraph{Protocol and its two amendments.} Protocol F was frozen before any test. Two amendments followed, both from theory and neither using data: its error on the ratios was too small for rings of 10 to 14 turns, and it left out the ring's magnetic field. The first eligible data are the first public LHC Run~3 spectra of soft lepton pairs with missing momentum.
+
+\paragraph{Code and data.} All programs, frozen files with hashes, Lean proofs and tests are in the folders \path{experiments/wct_observable_completion} and \path{audit/2026-12-31-observable} of the repository \path{rickyjreyes/wct-cms}.
+
+\begin{thebibliography}{9}\small
+\bibitem{GN} S.~B. Gudnason and M.~Nitta, \href{https://arxiv.org/abs/1410.8407}{arXiv:1410.8407}.
+\bibitem{RV} E.~Radu and M.~S. Volkov, \href{https://arxiv.org/abs/0804.1357}{arXiv:0804.1357}.
+\bibitem{CM} B.~Carter and X.~Martin, \href{https://arxiv.org/abs/hep-th/0306111}{hep-th/0306111}.
+\bibitem{GRV} J.~Garaud, E.~Radu and M.~S. Volkov, \href{https://arxiv.org/abs/1303.3044}{arXiv:1303.3044}.
+\bibitem{BCP} R.~A. Battye, S.~J. Cotterill and J.~A. Pearson, \href{https://arxiv.org/abs/2112.08066}{arXiv:2112.08066}.
+\bibitem{DL} S.~V. Demidov and D.~G. Levkov, \href{https://arxiv.org/abs/1103.0013}{arXiv:1103.0013}.
+\bibitem{GR} O.~Gould and A.~Rajantie, \href{https://arxiv.org/abs/1705.07052}{arXiv:1705.07052}.
+\bibitem{CMS} CMS Collaboration, \href{https://arxiv.org/abs/2111.06296}{arXiv:2111.06296}.
+\bibitem{FCC} FCC Feasibility Study Report, Vol.~1, \href{https://arxiv.org/abs/2505.00272}{arXiv:2505.00272}.
+\end{thebibliography}
+\end{document}

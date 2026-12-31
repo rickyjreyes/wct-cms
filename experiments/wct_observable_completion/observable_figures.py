@@ -10,6 +10,7 @@ import numpy as np  # noqa: E402
 
 from finite_size import C, THIN  # noqa: E402
 from photon_transitions import shape  # noqa: E402
+from self_field import log_ratios  # noqa: E402
 
 A = Path(__file__).resolve().parents[2] / "audit/2026-12-31-observable"
 BLUE, ORANGE, AQUA, INK, GRID, SOFT = "#257de0", "#f47230", "#00b894", "#333333", "#e6e6e6", "#777777"
@@ -102,20 +103,40 @@ def power(out):
     a.set_xlabel("Local significance (σ)")
     a.set_ylabel("Pairs needed")
     a.set_title("Existence of one level, LHC soft pairs")
-    f = load("theory/finite_size.json")
-    r = [x for x in f["relation"] if x["eta"] == .1]
+    r = [x for x in load("theory/finite_size.json")["relation"] if x["eta"] == .1]
+    q = load("theory/self_field.json")["relation"]
     n = [x["photons_per_level"] for x in r]
-    b.plot(n, [x["frozen_z"] for x in r], "o-", color=SOFT, lw=2, ms=6, mec="white", label="Protocol F as frozen")
-    b.plot(n, [x["n_unknown_z"] for x in r], "s-", color=BLUE, lw=2, ms=6, mec="white", label="amended (finite ring)")
-    b.axhline(5, color=ORANGE, lw=1.2, ls="--")
-    b.text(110, 5.03, "5σ", color=INK, va="bottom")
+    for y, col, mk, lab, dy in (([x["n_unknown_z"] for x in r], BLUE, "s", "no electric charge", .07), ([x["x_1_known_5_percent"][1] for x in q], ORANGE, "o", "x known to 5%", -.07), ([x["frozen_z"] for x in r], SOFT, "^", "as frozen", -.02), ([x["x_free"][1] for x in q], AQUA, "D", "x free", 0)):
+        b.plot(n, y, "-", marker=mk, color=col, lw=2, ms=6, mec="white")
+        b.annotate(lab, (3500, y[-1] + dy), va="center", annotation_clip=False)
+    b.axhline(5, color=INK, lw=1, ls="--")
+    b.text(105, 5.03, "5σ", va="bottom")
     b.set_xscale("log")
-    b.set_ylim(3.8, 5.3)
+    b.set_ylim(2.8, 5.4)
     b.set_xlabel("Photons per level")
     b.set_ylabel("Significance of the ratio test (σ)")
-    b.set_title("The ratio relation, one ring, photon boxes")
-    b.legend(fontsize=8, loc="lower right")
+    b.set_title("The ratio test, one ring, photon boxes")
     save(fig, out, "fig3_power")
+
+
+def curve(out):
+    fig, a = plt.subplots(figsize=(5.6, 3.6))
+    x = np.geomspace(.003, 100, 300)
+    y = np.exp(log_ratios(x))
+    for j, (col, lab) in enumerate(((BLUE, "2⁻ / 2⁺"), (ORANGE, "3⁻ / 2⁺"), (AQUA, "3⁺ / 2⁺"))):
+        a.plot(x, y[:, j], color=col, lw=2)
+        a.annotate(lab, (120, y[-1, j] + (.05 if j == 2 else -.05 if j == 1 else 0)), va="center", annotation_clip=False)
+        a.plot(.003, np.exp(THIN[j]), "o", color=col, ms=7, mec="white", clip_on=False, zorder=4)
+    a.axvspan(.2, 100, color=GRID, alpha=.5, lw=0)
+    a.text(.23, 3.28, "wave quanta of unit charge,\n10 turns or more", fontsize=8, color=SOFT, va="top")
+    a.text(.0036, 3.28, "dots: Protocol F as frozen", fontsize=8, color=SOFT, va="top")
+    a.set_xscale("log")
+    a.set_xlim(.003, 100)
+    a.set_ylim(.9, 3.35)
+    a.set_xlabel("Self-field strength x = I²R² / 4πB")
+    a.set_ylabel("Level energy / lowest level")
+    a.set_title("The ring's own field moves the levels")
+    save(fig, out, "fig5_self_field")
 
 
 def tests(out):
@@ -155,5 +176,5 @@ def tests(out):
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for g in (ring, pairs, power, tests):
+    for g in (ring, pairs, power, tests, curve):
         g(out)
