@@ -58,7 +58,7 @@ Any relativistic theory with a confined phase wave gives a thin line with energy
 | Check | Result |
 |---|---|
 | Straight line, 5 angular sectors × 9 wavenumbers | no negative direction; zero tension at q = 1.521, sound speed² 0.58, B = 3.44 |
-| Ring energy by direct minimisation, 4 to 14 turns, independent code | bending energy 0.98, 0.995, 1.000, 1.004 of the thin-ring value after h → 0 |
+| Ring energy by direct minimisation, 4 to 14 turns, independent code | bending energy 0.981, 0.995, 1.001, 1.004 of the thin-ring value after h → 0 |
 | Ring vibrations from the full linearised equations, 3 coupling choices, 6 to 20 turns | only the symmetry modes at zero (1e-6 after h → 0), all others positive |
 | Level ratios at 10 turns | 1.285, 2.760, 3.062 against thin-ring 1.291, 2.828, 3.162 |
 
