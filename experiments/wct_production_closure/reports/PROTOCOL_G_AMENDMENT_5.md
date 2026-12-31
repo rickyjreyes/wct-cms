@@ -1,0 +1,31 @@
+# Protocol G, Amendment 5: corrections to production and statistics, more couplings, faster time step
+
+Written during the runs of Amendment 4. No dataset was opened. Nothing here changes a score that already stands.
+
+## Corrections to what the first version claimed
+
+1. **Products of p-values.** Two rings were said to give 4.8σ or 5.3σ. A product of p-values is not a p-value. Withdrawn. Replaced by the procedure below.
+2. **K factor.** Frozen: 1.2 ± 15%. Compared with the official slepton cross-sections my leading order needs 1.02. The frozen reach stays; a second column gives the corrected one.
+3. **Sampled minimum.** "Mₙ ≥ 3.5 n m" was used like a theorem. It is the least of 66 sampled couplings, depends on the cutoff convention, and sits where the quantum's own pair threshold lies above the cutoff. Proved is 2Mₙ ≥ n E_U only.
+4. **Calculable range.** Rates of the charged quantum are predictions only for E_U of at least about 4m. The published limit is carried over only there.
+
+## Procedure for identifying a ring (fixed before any line data)
+
+1. Input: energies of the lines with their full covariance. It contains photon statistics, the common energy scale, nonlinearity and the finite-size offset (known to 30%).
+2. Statistic T: least χ² over U > 0, x ≥ 0 and over **every** ordered choice of four among the N lines seen.
+3. Chance p: T of simulated lists of N unrelated lines. Report the largest of the three priors in `identification.py`.
+4. Several rings: Fisher's combination of the p of step 3, each with its own look-elsewhere.
+5. p says how well a non-ring list can imitate a ring. **It is not the significance of a discovery.** That needs a measured background under each line.
+
+## Runs added
+
+- Every angular sector for n = 6 without charge at (s, m₂) = (0.3, 0.1), (3, 0.1), (1.8, 0.9), (1, 1), and for n = 10 at (0.1, 0.1), where the bending stiffness is negative.
+- Softest levels of solved rings near the change of sign, `boundary_rings.py`. Reason: at s = 0.3 the six-turn ring showed negative directions.
+- Zero of the bending stiffness for nine m₂, `stiffness_boundary.py`.
+- Checks that share no code with the thing checked: `loop_modes.py`, `solver_checks.py`, `production_checks.py`.
+
+No pass mark was set for these runs beforehand. They map; they do not test.
+
+## Time step
+
+`ring3d_simd.c` computes the same step as `ring3d.c`, eight sites at a time. After 10 steps the two differ by 10⁻¹⁴. It is used for all evolution runs from here on. Three runs of Amendment 4 (kicks of 1% and 3%, one vibration, all at h = 0.2) had been started with the slower code. I stopped them after 18 minutes or less, without looking at any output, and started them again with the same settings.

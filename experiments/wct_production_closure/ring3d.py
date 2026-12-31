@@ -26,14 +26,15 @@ class Par(ct.Structure):
 _L = []
 
 
-def lib():
+def lib(fast=False):
+    """ring3d.c, or the same time step eight sites at a time (ring3d_simd.c, function run only)."""
     if not _L:
-        so = Path(tempfile.mkdtemp()) / "ring3d.so"
-        subprocess.run(["gcc", "-O3", "-march=native", "-fopenmp", "-fno-math-errno", "-shared", "-fPIC", "-o", str(so), str(HERE / "ring3d.c"), "-lm"], check=True)
-        L = ct.CDLL(str(so))
-        L.gauss.restype = ct.c_double
-        _L.append(L)
-    return _L[0]
+        for name in ("ring3d", "ring3d_simd"):
+            so = Path(tempfile.mkdtemp()) / f"{name}.so"
+            subprocess.run(["gcc", "-O3", "-march=native", "-fopenmp", "-fno-math-errno", "-Wno-psabi", "-shared", "-fPIC", "-o", str(so), str(HERE / f"{name}.c"), "-lm"], check=True)
+            _L.append(ct.CDLL(str(so)))
+        _L[0].gauss.restype = ct.c_double
+    return _L[fast]
 
 
 ptr = lambda a: None if a is None else a.ctypes.data_as(ct.POINTER(ct.c_double))
@@ -96,8 +97,8 @@ class Box:
         lib().rhs(ct.byref(self.P), ptr(self.f), ptr(self.p), None, None, ptr(e), 1)
         return e
 
-    def run(self, dt, steps, sponge=False, friction=0.):
-        lib().run(ct.byref(self.P), ptr(self.f), ptr(self.p), ct.c_double(dt), int(steps), ptr(self.sponge) if sponge else None, ct.c_double(friction))
+    def run(self, dt, steps, sponge=False, friction=0., fast=True):
+        lib(fast).run(ct.byref(self.P), ptr(self.f), ptr(self.p), ct.c_double(dt), int(steps), ptr(self.sponge) if sponge else None, ct.c_double(friction))
         if friction == 0:
             self.t += dt * steps
 

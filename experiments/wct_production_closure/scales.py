@@ -41,7 +41,8 @@ def ring(t, B, g, m, n):
 def main(out, region):
     rows = []
     best = min((x for p in sorted(Path(region).glob("region_*.json")) for x in json.load(open(p))), key=lambda x: x["mass_over_quantum"])
-    for s, m2, g, tag in ((best["s"], best["m2"], best["g_max"], "lightest rings"), (1., .1, 1., "weak coupling")):
+    safe = next(v for v in json.loads((Path(region).parent / "production/cutoff_window.json").read_text())["rows"] if v["k"] == 4)["at"]      # cutoff at least 4 m
+    for s, m2, g, tag in ((best["s"], best["m2"], best["g_max"], "lightest rings"), (1., .1, 1., "weak coupling"), (safe["s"], safe["m2"], safe["g"], "lightest rings with E_U >= 4 m")):
         t = line(s, m2)
         B = t.bending()["B"]
         for m in (510., 1000.):

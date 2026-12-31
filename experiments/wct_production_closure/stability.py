@@ -68,7 +68,7 @@ def main(out, case, **o):
     log = []
     if case == "lump":
         b = Box(v("half", 7.), v("height", 7.), h, s, m2)
-        rational(b, None, n)
+        rational(b, None, n, v("size", 1.6))
         E = []
         for i in range(v("rounds", 60)):
             b.run(v("dt", .05), 40, friction=v("friction", .6))

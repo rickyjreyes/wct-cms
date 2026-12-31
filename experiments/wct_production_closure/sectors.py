@@ -69,6 +69,15 @@ def main(out, what, n, x, h, *rest):
             eps = 2e-3 if p < 2 else 0.                               # p = 0, 1 hold the symmetry modes, which the mesh moves off zero by 1e-4 or less
             rows.append(dict(p=p, below=eps, negative=negatives(K, M, eps)[0], leak=g.gauge_leak))
         r = dict(n=n, x=x, h=h, par=par, E=g.E, R=g.R, rows=rows)
+    elif what == "full":                                              # other couplings, no charge: tail and every sector below it in one go
+        par, s, m2 = int(rest[0]), float(rest[1]), float(rest[2])
+        g, t, B = solve(n, x, h, 5., 6. if x else 2., s, m2)
+        e = tail(g, par)
+        rows = []
+        for p in range(0, e["p0"] + 1):
+            K, M, *_ = g.forms(p, par)
+            rows.append(dict(p=p, below=2e-3 if p < 2 else 0., negative=negatives(K, M, 2e-3 if p < 2 else 0.)[0], leak=g.gauge_leak))
+        r = dict(n=n, x=x, h=h, s=s, m2=m2, par=par, E=g.E, R=g.R, B=B, **e, rows=rows)
     else:
         raise SystemExit(what)
     r["seconds"] = time.time() - t0
