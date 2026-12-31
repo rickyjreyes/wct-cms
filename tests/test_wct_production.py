@@ -25,6 +25,17 @@ import vertices  # noqa: E402
 from coupled_ring_fixed import Repaired  # noqa: E402
 
 
+def same(a, b, rel=1e-8):
+    """Equal up to rounding: other machines differ in the last digits of a fit."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(same(a[k], b[k], rel) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(same(x, y, rel) for x, y in zip(a, b))
+    if isinstance(a, float) and isinstance(b, (int, float)) and not isinstance(b, bool):
+        return abs(a - b) <= rel * max(abs(a), abs(b)) + 1e-12
+    return a == b
+
+
 def stored(f):
     return json.loads((A / f).read_text())
 
@@ -221,7 +232,7 @@ def test_stability_scores_keep_the_frozen_failure():
 def test_stability_scores_follow_from_the_stored_runs(tmp_path):
     import stability_verdicts
     new = stability_verdicts.main(A / "stability", A / "charged_scan/s1_m.1_n6_x0_h.25_far6.json", tmp_path / "v.json")
-    assert json.loads(json.dumps(new)) == stored("verdicts/stability.json")
+    assert same(json.loads(json.dumps(new)), stored("verdicts/stability.json"))
 
 
 def test_compact_states_lie_above_rings():
@@ -326,7 +337,7 @@ def test_solved_rings_buckle_only_near_the_boundary(tmp_path):
     from boundary_rings import summary
     sh.copytree(A / "boundary", tmp_path / "b")
     new = summary(tmp_path / "b")
-    assert json.loads(json.dumps(new)) == stored("boundary/summary.json")
+    assert same(json.loads(json.dumps(new)), stored("boundary/summary.json"))
     s0 = {v["m2"]: v["s0"] for v in stored("theory/stiffness_boundary.json")}
     at = {(d["n"], d["m2"]): d["crossing"] for d in new}
     assert at[6, .1]["s"] > at[10, .1]["s"] > s0[.1]                   # smaller rings need a larger s
