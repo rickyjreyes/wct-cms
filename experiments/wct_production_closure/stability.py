@@ -1,6 +1,7 @@
 """Three-dimensional evolution runs of Protocol G (G6, G7): python stability.py out.json case [options as key=value].
 
-cases  mode     length-keeping displacement with p waves, amplitude amp * R, in or out of the plane; frequency by a fit to the measured Fourier component
+cases  ring     the ring relaxed on the three-dimensional mesh, to compare its energy with lumps
+       mode     length-keeping displacement with p waves, amplitude amp * R, in or out of the plane; frequency by a fit to the measured Fourier component
        kick     random smooth velocities with a given share of the rest energy
        lump     friction descent from a compact configuration of given degree (rational-map start), or from rings side by side
 All runs: gauge field A included, photon left out (its share of the energy is below 1%); no symmetry imposed; the outer layer is held.
@@ -75,10 +76,17 @@ def main(out, case, **o):
         c = [float((w * a).sum() / w.sum()) for a in b.x]
         I = np.array([[float((w * (p - q) * (r - u)).sum() / w.sum()) for r, u in zip(b.x, c)] for p, q in zip(b.x, c)])
         r = dict(case=case, n=n, h=h, s=s, m2=m2, energies=E, E=E[-1][1], kinetic=E[-1][0], degree=E[-1][2], per_turn=E[-1][1] / n, moments=np.linalg.eigvalsh(I).tolist())
+    elif case == "ring":                                              # the ring on the same mesh as the lumps, for a fair comparison
+        g = ring(n, .16, s, m2)
+        b = Box(v("half", round((g.R + 4.2) / h) * h), v("height", 4.2), h, s, m2)
+        b.fill(g)
+        E = b.relax(v("relax", 24.), v("dt", .05))
+        e = b.energies()
+        r = dict(case=case, n=n, h=h, s=s, m2=m2, E=float(e[1]), axial=g.E, axial_h=.16, degree=float(e[2]), per_turn=float(e[1] / n), R=g.R, relaxed=[E[0], E[-1]])
     else:
         g = ring(n, .2, s, m2)
         R = g.R
-        b = Box(v("half", round((R + 5.) / h) * h), v("height", 5.), h, s, m2)
+        b = Box(v("half", round((R + 4.4) / h) * h), v("height", 4.25), h, s, m2)
         b.fill(g)
         E = b.relax(v("relax", 40.))
         rest = b.energies()[1]
