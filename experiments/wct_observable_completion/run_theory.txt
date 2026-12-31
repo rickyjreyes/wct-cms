@@ -32,3 +32,7 @@ ring_statistics.py tail T/../statistics/tail_I.json I 250            (I = 11 to 
 ring_statistics.py coverage T/../statistics/coverage_I.json I 60     (I = 21 to 24)
 momentum_test.py T/../empirical/momentum_f1.json FILES               (test F1; 12 dimuon extracts of Protocol C)
 pair_limits.py T/../empirical/pair_limits_f2.json                    (item F2)
+self_field.py T/ring_scales.json T/../statistics/photon_boxes.json T/self_field.json
+summary.py T/../statistics
+experiments.py T/../statistics T/../experiments.json
+observable_figures.py T/../figures

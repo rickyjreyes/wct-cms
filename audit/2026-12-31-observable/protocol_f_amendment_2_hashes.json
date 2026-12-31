@@ -1,0 +1,6 @@
+{
+ "experiments/wct_observable_completion/reports/PROTOCOL_F_AMENDMENT_2.md": "f717a1ea2b67ef7f2aeb4f0ad65f9ffd595a24fd7cbf49f1d21022d2ee100e5b",
+ "experiments/wct_observable_completion/self_field.py": "4e336260064e862d87d1d3e64e5f3407e72b3cd360ee59cf24f238bdfc1fa125",
+ "audit/2026-12-31-observable/registry_amendment_2.json": "e098cf2ba0bc37f49385c70b95664529e5c0c9e3248393c8b9282817ce4ebbe9",
+ "audit/2026-12-31-observable/theory/self_field.json": "323bcb3bea16ac477a083ba9c41934c60c45c4e4ff845da6d671ed0f527c5970"
+}
