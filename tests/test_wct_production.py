@@ -238,9 +238,12 @@ def test_negative_directions_at_other_couplings():
         assert v["every_sector"], k
         if v["B"] < 0:
             assert v["negative"]                                       # the ring buckles where the line has negative bending stiffness
-        elif k not in ("full_n6_s.3_e", "full_n6_s.3_e_h.125"):
+        elif k not in ("full_n6_s.3_e", "full_n6_s.3_e_h.125", "full_n10_s.3_e"):
             assert not v["negative"], k
     assert r["full_n6_s.3_e"]["negative"] and not r["full_n6_s.3_e_h.1"]["negative"]   # coarse mesh only
+    assert r["full_n10_s.3_e"]["negative"] == {"2": 1} and not r["full_n10_s.3_e_h.075"]["negative"]               # the prediction for mesh 0.1 failed
+    low = stored("boundary/low_n10_m.1.json")["rows"][-1]              # s = 0.1: the count on one coarse mesh missed two waves
+    assert "2" not in r["full_n10_s.1_e"]["negative"] and low["s"] == .1 and all(m["2+"] < 0 and m["2-"] < 0 for m in low["meshes"])
 
 
 def test_bending_stiffness_boundary():
@@ -336,6 +339,15 @@ def test_solved_rings_buckle_only_near_the_boundary(tmp_path):
         for r in d["rows"]:
             low = min(v[0] for v in r["levels"].values())
             assert low < 0 if r["B"] < -.05 else True, (d["n"], r["s"])
+
+
+def test_energy_drift_of_the_kick_is_the_missing_wall_term():
+    steps = [stored(f"stability/diag_kick03_dt{x}.json")["energy_change_max"] for x in (".06", ".03", ".015")]
+    assert abs(steps[2] / steps[1] - 1) < .05                          # not the time step
+    log = stored("stability/diag_wall_kick03_dt.03.json")["log"]
+    old, full = [m["K"] + m["V"] for m in log], [m["K"] + m["V"] + m["wall"] for m in log]
+    drift = lambda e: max(abs(v / e[0] - 1) for v in e)
+    assert abs(drift(old) - steps[1]) < 1e-9 and drift(full) < 1e-5
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
