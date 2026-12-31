@@ -57,6 +57,7 @@
 | K = 1.2 for the charged quantum | official cross-sections give 1.02 with these densities |
 | "3.55 n m" as a lower bound | only the least of a sample |
 | Level energies of a few GeV | the same |
+| No level of a ring with n ≥ 4 can radiate σ | wrong at n = 4, (s, m₂) = (1, 0.1): the three-wave levels lie above m |
 | G1 and G2 at the frozen mesh h = 0.2 | failed; mesh too coarse and modes mislabelled (Amendment 2) |
 | G1 on the amended meshes, 4 of 6 ratios | failed; passes only with a rule chosen afterwards (Amendment 4) |
 | G2 without charge under Amendment 2 | failed; passes with one finer mesh (Amendment 3) |

@@ -12,7 +12,7 @@ from energy_bound import per_turn  # noqa: E402
 from rates import ee  # noqa: E402
 
 A = Path(__file__).resolve().parents[2] / "audit/2026-12-31-production"
-BLUE, ORANGE, AQUA, INK, GRID, SOFT = "#257de0", "#f47230", "#00b894", "#333333", "#e6e6e6", "#777777"
+BLUE, ORANGE, AQUA, VIOLET, INK, GRID, SOFT = "#257de0", "#f47230", "#00b894", "#8a4fc7", "#333333", "#e6e6e6", "#777777"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#999999", "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6, "axes.axisbelow": True, "axes.titlesize": 10, "axes.titlelocation": "left", "legend.frameon": False})
 
@@ -114,7 +114,7 @@ def stability(out):
     a.plot([n for n, _ in G], ring, "-o", color=BLUE, ms=6, mec="white", mew=1, lw=1.8, label="ring")
     q = [(n, w) for n, v in G if n > 2 for w in v["compact"] if w["h"] == .2]
     a.plot([n for n, w in q], [w["lump"] / n for n, w in q], "s", color=ORANGE, ms=7, mec="white", mew=1, label="other state, from a compact start")
-    a.set(xlabel="turns n", ylabel="energy per turn (F/g), mesh 0.2", title="Splitting costs energy, other shapes too")
+    a.set(xlabel="turns n", ylabel="energy per turn (F/g), mesh 0.2", title="Splitting costs energy, other shapes too", ylim=(97, 116))
     a.legend()
     for k, col, lab in (("kick10", ORANGE, "10% of the rest energy"), ("kick03", AQUA, "3%"), ("kick01", BLUE, "1%")):
         fine = f"stability/{k}_h.2.json"
@@ -138,17 +138,16 @@ def boundary(out):
     for d in load("boundary/summary.json"):
         if d["m2"] != .1:
             continue
-        col, mk = {4: (INK, "D"), 6: (ORANGE, "s"), 10: (BLUE, "o"), 20: (AQUA, "^")}[d["n"]]
-        a_p = {"2+": 7.2, "2-": 12., "3+": 72., "3-": 57.6, "4-": 240., "4+": 3600 / 17}
-        r = [v for v in d["rows"] if v["s"] >= .19]
-        unit = [next(q["thin"]["2+"] for f in ("", "fine_") if (A / f"boundary/{f}n{d['n']}_m.1.json").exists() for q in load(f"boundary/{f}n{d['n']}_m.1.json")["rows"] if q["s"] == v["s"]) / 7.2 / v["B"] for v in r]
-        y = [min(v["levels"][k][0] / (a_p[k] * u) for k in a_p) for v, u in zip(r, unit)]
+        col, mk = {4: (VIOLET, "D"), 6: (ORANGE, "s"), 10: (BLUE, "o"), 20: (AQUA, "^")}[d["n"]]
+        r = [v for v in d["rows"] if .19 <= v["s"] <= .6]
+        thin = {q["s"]: q["thin"]["2+"] / 7.2 / q["B"] for f in (A / "boundary").glob(f"*n{d['n']}_m.1.json") for q in json.loads(f.read_text())["rows"]}
+        unit = [thin[v["s"]] for v in r]
+        y = [v["levels"]["2+"][0] / (7.2 * u) for v, u in zip(r, unit)]
         b.plot([v["s"] for v in r], y, "-" + mk, color=col, lw=1.6, ms=6, mec="white", mew=1, label=f"{d['n']} turns")
-    s = [.2, .25, .3, .4]
-    q = {(v["s"], v["m2"], v["mesh"], v["box"]): v["B"] for v in load("theory/stiffness.json")}
-    b.plot(s, [q[.2, .1, 200, 12.], q[.25, .1, 200, 12.], .597, 1.117], color=INK, lw=1.2, ls=(0, (4, 3)), label="infinite ring")
+    line = sorted({v["s"]: v["B"] for d in load("boundary/summary.json") if d["m2"] == .1 for v in d["rows"] if .19 <= v["s"] <= .6}.items())
+    b.plot([s for s, _ in line], [B for _, B in line], color=INK, lw=1.2, ls=(0, (4, 3)), label="infinite ring")
     b.axhline(0, color=SOFT, lw=1)
-    b.set(xlabel="s (m₂ = 0.1)", ylabel="softest level, as a bending stiffness", title="Solved rings, m₂ = 0.1: below zero they buckle")
+    b.set(xlabel="s (m₂ = 0.1)", ylabel="oval level 2⁺, as a bending stiffness", title="Solved rings, m₂ = 0.1: below zero they buckle")
     b.legend()
     save(fig, out, "boundary")
 

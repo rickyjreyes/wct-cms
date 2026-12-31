@@ -87,7 +87,7 @@ Lightest rings in the scan, thin-ring order (tens of percent at n = 4), m = 0.51
 | | 6 | 10.9 TeV | 40 GeV | 51 GeV | 108 GeV | 121 GeV | 2 × 10⁻¹⁹ s, 2 × 10⁻²² s |
 | | 10 | 18.1 TeV | 16 GeV | 20 GeV | 42 GeV | 46 GeV | 3 × 10⁻¹⁸ s, 2 × 10⁻²¹ s |
 
-Everything scales with m. The levels decay promptly by photons and lepton pairs, with no displaced vertex.
+Everything scales with m. The levels decay promptly by photons and lepton pairs, with no displaced vertex. Exception: in the first row E(3⁻) and E(3⁺) lie above m, so these two can also radiate σ and are broader than the photon width says.
 
 ## 4.5 How well can the coupling-free relations identify a ring?
 
