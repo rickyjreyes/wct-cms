@@ -13,7 +13,7 @@ def drift(v):
     """Evolution run in numbers: conserved quantities, cut, lattice degree, integer ring number."""
     log = v["log"]
     e = [m["K"] + m["V"] for m in log]
-    turns = sorted({m["turns"] for m in log if m.get("turns") is not None})
+    turns = sorted({int(q) for m in log if m.get("turns") is not None for q in np.ravel(m["turns"])})         # two counts per sample, both must agree
     return dict(h=v["h"], reached=log[-1]["t"], added=(e[0] - v["rest"]) / v["rest"], energy_change_max=v["energy_change_max"], degree_change=float(max(abs(m["degree"] - log[0]["degree"]) for m in log)), turns=turns, gap=v["gap"],
                 gauss=max(m["gauss"] for m in log), radius=[min(m["radius"] for m in log), max(m["radius"] for m in log)])
 

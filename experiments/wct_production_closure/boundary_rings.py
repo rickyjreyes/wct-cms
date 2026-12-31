@@ -68,11 +68,14 @@ def summary(folder):
         rows = [best[k] for k in sorted(best) if k[:2] == (n, m2)]
         cross = None
         for a, b in zip(rows, rows[1:]):
-            low = min(LEVELS, key=lambda k: a["levels"][k][0])        # the level that is still negative at the smaller s
-            (u, du), (v, dv) = a["levels"][low], b["levels"][low]
-            if u < 0 <= v and all(q[0] > 0 for q in b["levels"].values()):
-                w = b["s"] - a["s"]
-                cross = dict(level=low, s=a["s"] - u * w / (v - u), error=w * (abs(v) * du + abs(u) * dv) / (v - u) ** 2, between=[a["s"], b["s"]])
+            gone = [k for k in LEVELS if a["levels"][k][0] < 0]
+            if gone and all(q[0] > 0 for q in b["levels"].values()):  # every level must be positive: the one that crosses zero at the largest s decides
+                w, at = b["s"] - a["s"], []
+                for k in gone:
+                    (u, du), (v, dv) = a["levels"][k], b["levels"][k]
+                    at.append((a["s"] - u * w / (v - u), w * (abs(v) * du + abs(u) * dv) / (v - u) ** 2, k))
+                z = max(at)
+                cross = dict(level=z[2], s=z[0], error=z[1], between=[a["s"], b["s"]])
         out.append(dict(n=n, m2=m2, rows=rows, crossing=cross))
     (Path(folder) / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     return out

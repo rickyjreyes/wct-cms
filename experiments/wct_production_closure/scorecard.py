@@ -61,7 +61,7 @@ def main(out):
     was = first["G5"]
     T += ["## Failures kept", "",
           "| What failed | Where it is stored | Cause, found afterwards |", "|---|---|---|",
-          "| Frozen solver with charge | `audit/…/coupled/`, `verdicts/G1_G2.json` | one face on the axis missing in the photon operator: shifts too large by up to 2.5 times, no convergence |",
+          "| Frozen solver with charge | `charged/`, `charged/failed_no_axis_face/`, `verdicts/G1_G2.json` in the [audit folder](../../../audit/2026-12-31-production) | one face on the axis missing in the photon operator: shifts too large by up to 2.5 times, no convergence |",
           "| Frozen mesh h = 0.2 | the same | the mesh pins rings of 14 and 20 turns |",
           "| Extrapolation rule of Amendment 2, no charge | `verdicts/amended.json`, G2 | h = 0.2 is too coarse for 20 turns |",
           "| G1 on the amended runs | `verdicts/amended.json`, G1 | it divides by those same uncharged levels |",

@@ -29,7 +29,7 @@ This is a statement about the mesh. In a finite-dimensional system a strict mini
 
 @@FULL@@
 
-At s = 0.3 the six-turn ring has one or two negative directions on coarse meshes and none at h = 0.1. It is stable in the limit of a fine mesh; the coarse mesh pins it. At s = 0.1 the ten-turn ring has negative directions with three to six waves in both planes, as the negative bending stiffness demands.
+At s = 0.3 the rings with six and ten turns have one or two negative directions on coarser meshes and none on the finest. They are stable in the limit of a fine mesh; a coarse mesh softens the oval 2⁺. For ten turns I had predicted none already at h = 0.1. That prediction failed and is recorded in [Amendment 5](PROTOCOL_G_AMENDMENT_5.md). At s = 0.1 the ten-turn ring has negative directions with three to six waves in both planes, as the negative bending stiffness demands.
 
 ## 3.3 Where rings buckle: the admissible region
 
@@ -56,7 +56,7 @@ Two things follow for B < 0:
 | no level can emit a σ pair or V | n ≥ 4 at the lightest couplings | numerical |
 | σ rate calculable | E_U at least about 4m, see [1.7](01_production.md) | estimate |
 
-**What has actually been counted or evolved:** every sector at (s, m₂) = (1, 0.1), (3, 0.1), (1.8, 0.9), (1, 1) and (0.3, 0.1); time evolution at (1, 0.1) only. The rest of the region is inferred from the sign of B. It is not verified point by point.
+**What has actually been counted or evolved:** every sector at (s, m₂) = (1, 0.1), (3, 0.1), (1.8, 0.9), (1, 1), (0.3, 0.1), (1, 10), (3, 3) and (10, 0.1), each for six or ten turns; time evolution at (1, 0.1) only. The rest of the region is inferred from the sign of B. It is not verified point by point.
 
 ## 3.4 Time evolution in three dimensions
 
