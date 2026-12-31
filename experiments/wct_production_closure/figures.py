@@ -38,7 +38,7 @@ def production(out):
         a.plot(m[y > 1e-6], y[y > 1e-6], color=col, lw=2)
     x = np.r_[np.linspace(100, 1400, 60), np.linspace(1405, 1499.9, 80)]
     a.plot(x, 1e3 * ee(3000., x), color=ORANGE, lw=2)
-    for x0, y0, lab in ((540, .009, "pp, 13.6 TeV"), (1900, .12, "pp, 100 TeV"), (105, 1.3, "e⁺e⁻, 3 TeV")):
+    for x0, y0, lab in ((190, .16, "pp, 13.6 TeV"), (1900, .12, "pp, 100 TeV"), (105, 1.3, "e⁺e⁻, 3 TeV")):
         a.text(x0, y0, lab, fontsize=8)
     a.axvspan(90, 510, color="#eeeeee", lw=0)
     a.text(100, 2.2e-4, "excluded\n(published CMS limit)", fontsize=8, color=SOFT)
@@ -96,8 +96,26 @@ def charged(out):
     save(fig, out, "charged")
 
 
+def stability(out):
+    r = load("verdicts/stability.json")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.5))
+    n = sorted(int(k) for k in r["axial"] if int(k) > 1)
+    a.plot(n, [r["axial"][str(k)] / k for k in n], "-o", color=BLUE, ms=6, mec="white", mew=1, lw=1.8, label="ring")
+    q = [v for k, v in r["G7"].items() if k.startswith("lump") and v["s"] == 1 and v["h"] == .25 and v["n"] in (1, 4)]
+    a.plot([v["n"] for v in q], [v["per_turn"] for v in q], "s", color=ORANGE, ms=7, mec="white", mew=1, label="compact lump")
+    a.set(xlabel="winding number n", ylabel="energy per turn (F/g)", title="Splitting costs energy")
+    a.legend()
+    for k, col, lab in (("kick10", ORANGE, "10% of the rest energy"), ("kick03", AQUA, "3%"), ("kick01", BLUE, "1%")):
+        if (A / f"stability/{k}.json").exists():
+            v = load(f"stability/{k}.json")
+            b.plot([m["t"] for m in v["log"]], [m["radius"] / v["log"][0]["radius"] for m in v["log"]], color=col, lw=1.6, label=lab)
+    b.set(xlabel="time (1/gF)", ylabel="mean radius / start", title="Six-turn ring after a random kick")
+    b.legend()
+    save(fig, out, "stability")
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for f in sys.argv[2:] or ("production", "floor", "charged"):
+    for f in sys.argv[2:] or ("production", "floor", "charged", "stability"):
         globals()[f](out)

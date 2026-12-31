@@ -13,7 +13,7 @@ import time
 import numpy as np
 from scipy.optimize import least_squares
 
-from evolve import Box, ring, wave
+from ring3d import Box, ring, wave
 
 
 def frequency(t, y, guess):
@@ -93,7 +93,6 @@ def main(out, case, **o):
         if case == "mode":
             p, amp, plane = v("p", 2), v("amp", .05), bool(v("plane", 1))
             b0 = b.f.copy()
-            f0 = b.f.copy()
             b.fill(g)
             base = b.f.copy()
             b.fill(g, shift=wave(R, p, amp * R, plane))

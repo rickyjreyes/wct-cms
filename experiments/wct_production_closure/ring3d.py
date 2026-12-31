@@ -1,13 +1,11 @@
-"""Python side of evolve.c: initial data from the axially symmetric solution, disturbances, time evolution, diagnostics.
+"""Python side of ring3d.c: initial data from the axially symmetric solution, disturbances, time evolution, diagnostics.
 
 disturb(): the ring is moved bodily by a smooth map x -> x + u(x), fields pulled back (n(x) = n0(x - u), A_i = d_i psi_j A0_j), so gauge fields stay consistent.
 kick(): random smooth velocities with n.v = 0 and no phi charge, so Gauss's law holds from the start.
 measure(): energy, degree, Gauss's law, and the line |sigma|^2-weighted position in every angular bin, Fourier transformed in the angle.
 """
 import ctypes as ct
-import json
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -29,8 +27,8 @@ _L = []
 
 def lib():
     if not _L:
-        so = Path(tempfile.mkdtemp()) / "evolve.so"
-        subprocess.run(["gcc", "-O3", "-march=native", "-fopenmp", "-fno-math-errno", "-shared", "-fPIC", "-o", str(so), str(HERE / "evolve.c"), "-lm"], check=True)
+        so = Path(tempfile.mkdtemp()) / "ring3d.so"
+        subprocess.run(["gcc", "-O3", "-march=native", "-fopenmp", "-fno-math-errno", "-shared", "-fPIC", "-o", str(so), str(HERE / "ring3d.c"), "-lm"], check=True)
         L = ct.CDLL(str(so))
         L.gauss.restype = ct.c_double
         _L.append(L)

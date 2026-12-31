@@ -147,10 +147,10 @@ def test_lean_receipt():
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
 def test_evolution_conserves(rings):
-    import evolve
+    import ring3d
     short = []
     for h in (.4, .3):
-        b = evolve.Box(6., 4.2 if h == .3 else 4., h, 1., .1)
+        b = ring3d.Box(6., 4.2 if h == .3 else 4., h, 1., .1)
         b.fill(rings[0.])
         short.append(4 - abs(b.energies()[2]))
     assert short[0] / short[1] == pytest.approx((4 / 3) ** 2, rel=.2)  # the lattice misses part of the degree, as h^2

@@ -14,7 +14,7 @@ This is **not** physical closure. The charge, the mass scale and the ring-pair r
 | Least energy for a ring pair | proved: above n × the energy where the action stops being valid. With the published limit: above 3.6 n TeV | proof, and a numerical scan |
 | Rate of ring pairs | cannot follow from the action | obstruction, proved |
 | Field coefficients F_p, G_p, k_p | closed forms for every number of waves | proved |
-| Relations between levels without a coupling | 5E²(3⁺) = 66E²(2⁻) − 60E²(2⁺), 5E²(3⁻) = 48E²(2⁻) − 40E²(2⁺) and six more | proved to leading order, confirmed by the coupled equations |
+| Relations between levels without a coupling | 5E²(3⁺) = 66E²(2⁻) − 60E²(2⁺), 5E²(3⁻) = 48E²(2⁻) − 40E²(2⁺) and four more | proved to leading order, confirmed by the coupled equations |
 | Stability | strict energy minimum in every angular sector on the mesh; survives finite kicks | numerical |
 | Earlier 5σ projections | withdrawn: rings light enough are excluded | |
 

@@ -10,12 +10,10 @@ Two-photon production has no such ceiling (every J contributes); only its thresh
 """
 import json
 import sys
-from pathlib import Path
 
 import numpy as np
-from scipy.integrate import quad
 from scipy.optimize import brentq
-from scipy.stats import norm, poisson
+from scipy.stats import poisson
 
 from rates import GEV2_PB, MACHINES, PDF, QUARK, ee, pp
 
@@ -71,7 +69,7 @@ def reach(kind, rs, L, need, eps, pdf):
 
 def ceiling_pp(pdf, rs, floor, n=300):
     """fb. Unitarity ceiling on one-boson production of a pair above the invariant mass 'floor'."""
-    S, t0 = rs ** 2, (floor / rs) ** 2
+    t0 = (floor / rs) ** 2
     if t0 >= 1:
         return 0.
     u, w = np.polynomial.legendre.leggauss(n)
